@@ -1,0 +1,37 @@
+import YangMills.OS.WilsonPeriodicDLR
+-- Finite-region DLR equations, prescribed exteriors and spatial decay.
+#print axioms YangMills.OS.SpatialGraph.Thermo.partition_pos
+#print axioms YangMills.OS.SpatialGraph.Thermo.resample_eq
+#print axioms YangMills.OS.SpatialGraph.Thermo.resample_outside
+#print axioms YangMills.OS.SpatialGraph.Thermo.gibbs_lawOn
+#print axioms YangMills.OS.SpatialGraph.Thermo.LawOn.haar_map
+#print axioms YangMills.OS.SpatialGraph.Thermo.LawOn.setIntegral
+#print axioms YangMills.OS.SpatialGraph.Thermo.LawOn.conditional
+#print axioms YangMills.OS.SpatialGraph.Thermo.LawOn.conditional_complex
+#print axioms YangMills.OS.SpatialGraph.Thermo.gibbs_conditional
+#print axioms YangMills.OS.SpatialGraph.Thermo.measurable_gibbs
+#print axioms YangMills.OS.SpatialGraph.Thermo.specification_outside
+#print axioms YangMills.OS.SpatialGraph.Thermo.specification_proper
+#print axioms YangMills.OS.SpatialGraph.Thermo.specification_tower
+#print axioms YangMills.OS.SpatialGraph.Thermo.LawOn.specification_restrict
+#print axioms YangMills.OS.SpatialGraph.Thermo.gibbs_conditional_integrable
+#print axioms YangMills.OS.SpatialGraph.Thermo.DLR.conditional_integrable
+#print axioms YangMills.OS.SpatialGraph.Thermo.resample_tower
+#print axioms YangMills.OS.SpatialGraph.Thermo.dlr_iff_localLaw
+#print axioms YangMills.OS.SpatialGraph.Thermo.unique_dlr
+#print axioms YangMills.OS.SpatialGraph.Thermo.DLR.exhaustion
+#print axioms YangMills.OS.SpatialGraph.Thermo.DLR.boundary_rate
+#print axioms YangMills.OS.SpatialGraph.Thermo.DLR.positive_local
+#print axioms YangMills.OS.SpatialGraph.Thermo.DLR.translations
+#print axioms YangMills.OS.SpatialGraph.Thermo.DLR.conditional_complex
+#print axioms YangMills.OS.SpatialGraph.Thermo.BallLaw.boundary_decay_of_activity
+#print axioms YangMills.OS.SpatialGraph.Thermo.stepFactor_le
+#print axioms YangMills.OS.SpatialGraph.Thermo.lengthBound_range
+#print axioms YangMills.OS.SpatialGraph.Thermo.DLR.rate_complex
+#print axioms YangMills.OS.SpatialGraph.Thermo.DLR.spatial_words
+#print axioms YangMills.OS.SpatialGraph.Thermo.DLR.square_fluctuation
+#print axioms YangMills.OS.SpatialGraph.Thermo.volume_conditional
+#print axioms YangMills.OS.SpatialGraph.Thermo.Limit.dlr
+#print axioms YangMills.OS.SpatialGraph.Thermo.Limit.conditional
+#print axioms YangMills.OS.SpatialGraph.sun_3d_gibbs
+#print axioms YangMills.OS.SpatialGraph.sun_3d_dlr

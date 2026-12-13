@@ -1,0 +1,36 @@
+'YangMills.OS.SpatialGraph.ground_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.torus_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.disconnected_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.sun_graph_cluster_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.sun_3d_uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.window_49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.stationary_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Stationary.massive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.quad_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.amp_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.volume_massive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.limit_of_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Limit.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Limit.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Limit.haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Limit.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Limit.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.quad_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Limit.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.closure_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.gauge_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.no_full_intertwiner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.small_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.plaquette_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.massive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Limit.infiniteOS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.DLR.rate_real' depends on axioms: [propext, Classical.choice, Quot.sound]

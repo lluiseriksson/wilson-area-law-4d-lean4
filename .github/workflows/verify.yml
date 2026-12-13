@@ -1,0 +1,32 @@
+name: verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          python -m pip install --upgrade pip
+          python -m pip install "pytest>=8"
+      - name: Zero-float exact verifier
+        run: python3 -W error verify/verify_zero_float.py
+      - name: Test suite
+        run: pytest -W error
+      - name: Package check (35 theorem rows, PDF, evidence, manifest)
+        run: python3 -W error verify/check_package.py
+      - name: Strict SHA-256 manifest
+        run: sha256sum --strict --quiet --check SHA256SUMS && wc -l SHA256SUMS

@@ -1,0 +1,1237 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[sc]{mathpazo}
+\usepackage[scale=0.88]{tgheros}
+\usepackage[scale=0.91]{tgcursor}
+\usepackage{microtype,booktabs,tikz,fancyhdr,titlesec}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[a4paper,textwidth=154mm,textheight=239mm,centering,headheight=15pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[pdfencoding=auto,psdextra]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{ink}{HTML}{182F45}
+\definecolor{sea}{HTML}{006C69}
+\definecolor{rust}{HTML}{A04426}
+\definecolor{wash}{HTML}{E8F4F2}
+\definecolor{grayblue}{HTML}{425D73}
+\hypersetup{colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea,pdfauthor={Lluís Eriksson},
+pdftitle={The Wilson area law at strong coupling in four dimensions},
+pdfsubject={Gibbs uniqueness, physical reconstruction and center twists for SU(k) in Lean 4}}
+\title{The Wilson area law at strong coupling in four dimensions}
+\author{Lluís Eriksson\\ Östersund, Sweden\\ editor@airr.science}
+\date{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{grayblue}Lluís Eriksson}
+\fancyhead[R]{\small\sffamily\color{grayblue}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[C]{\sffamily\small\color{grayblue}\thepage}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\sffamily\color{sea}\thesection}{.65em}{}
+\titlespacing{\section}{0pt}{1.4ex}{1.1ex}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\linespread{1.105}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcounter{result}
+\newcommand{\result}[3]{\par\addvspace{8pt}\refstepcounter{result}\label{th:#2}%
+\noindent\textbf{\color{ink}Theorem \theresult\enspace #3.}\hspace{.55em}{\color{sea}\sffamily\small [#1]}\enspace\ignorespaces}
+\newcommand{\prooftext}{\par\noindent\textit{Proof.}\enspace\ignorespaces}
+\newcommand{\done}{\unskip\nobreak\hfill\(\color{sea}\square\)\par}
+\newcommand{\lead}[1]{\par\addvspace{5pt}\noindent{\sffamily\bfseries\color{sea}#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\G}{\mathrm{SU}(k)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\X}{\mathcal X}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\mexp}[1]{\mu[#1]}
+\newcommand{\pt}{\partial R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.15em #1}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\color{sea}MATHEMATICAL PHYSICS\enspace / \enspace FORMAL PROOFS}\par
+\vspace{7pt}
+\noindent{\fontsize{23}{26}\selectfont\bfseries\color{ink}The Wilson area law at strong coupling\\in four dimensions\par}
+\vspace{5pt}
+\noindent{\large\color{grayblue}Gibbs uniqueness, physical reconstruction and center twists in Lean 4}\par
+\vspace{9pt}
+\noindent{\large Lluís Eriksson}\par
+\vspace{2pt}
+\noindent{\small\color{grayblue}Östersund, Sweden\enspace\textperiodcentered\enspace\href{mailto:editor@airr.science}{\nolinkurl{editor@airr.science}}}\par
+\vspace{8pt}
+\hrule
+\vspace{7pt}
+\begin{abstract}
+\noindent
+For the Wilson action with normalized fundamental trace on \(\Z^3\times\Z\),
+we give a Lean 4 formalization at fixed lattice spacing for every
+\(k\ge2\) and \(0<\beta\le\tfrac14\log(393/392)\).
+The unique \(\G\) Gibbs probability is the weak limit along every
+exhaustion by finite site sets with arbitrary prescribed exteriors.
+The same law arises from spatial tori with stationary infinite time.
+It has full hypercubic symmetry and exponential spacetime clustering
+of continuous local observables. Its physical Osterwalder--Schrader
+space has a joint energy gap of at least \(\log 2\).
+For a coordinate rectangle of sides \(a,b\), the modulus of the mean
+normalized complex trace is at most \((6\beta/\log 2)^{ab}\).
+We prove this directly from the conditional equations. Center twists
+assign one charge to each projected cell. A plaquette insertion can
+remove at most one charge, and a simultaneous estimate on all moments
+of a local action removes the need to sum over spanning surfaces.
+The resulting decay exponent is at least five in lattice units.
+\end{abstract}
+\section{One probability for three questions}
+Three questions arise when passing from finite lattices to an infinite field.
+A Gibbs construction determines conditional probabilities inside finite
+regions. A transfer construction distinguishes time and yields a Hilbert
+space. A Wilson loop tests what happens when two side lengths grow
+together. Here the identification of the first two laws lets us answer
+all three questions with the same expectation.
+\par
+For example, consider two loops of perimeter sixteen. A \(7\times1\)
+rectangle and a \(4\times4\) square have the respective bounds
+\(e^{-35}\) and \(e^{-80}\). The proof counts seven and sixteen cells
+even though there are only sixteen letters in each word. The distinction
+comes from where the word crosses each of a family of cuts, illustrated
+in Section~\ref{sec:cuts}.
+\par
+Two estimates drive the proof. A comparison of independent
+fields controls how much an exterior can influence an observable.
+It also gives ordinary covariance decay. A second estimate removes
+the six plaquettes through one link and controls the phase of a
+complex trace. It counts area even for thin loops.
+\par
+All lengths use lattice spacing one. The coupling multiplies
+\(\re\tr(U_p)/k\) with a positive sign in the exponent. The result
+concerns pure gauge fields at small positive \(\beta\).
+Weak coupling, the continuum limit and the Clay Yang--Mills existence
+and mass gap problem remain open \cite{clay}.
+\newpage
+\section{Main theorem and context}
+Let \(G=\G\), \(\Lambda=\Z^3\times\Z\), and \(\X=G^{\Lambda\times\{1,2,3,4\}}\).
+An entry \(w_i(x)\) gives transport along the positive link from \(x\) to
+\(x+e_i\). For a coordinate rectangle \(R=R(x;i,j;a,b)\), start at \(x\)
+and take \(a,b,a,b\) steps in directions \(i,j,-i,-j\), respectively.
+Write \(W_R=k^{-1}\tr U_{\pt}\) for the trace of the ordered product,
+using inverse matrices on reversed links. Throughout,
+\[
+ k\in\N,\quad k\ge2,\qquad
+ 0<\beta\le\beta_*=\tfrac14\log(393/392),\qquad
+ q=\frac{6\beta}{\log 2},\quad \sigma(\beta)=-\log q .
+\]
+\result{R10}{sun_3d_area_law}{Wilson state and area law}
+There is a Borel probability \(\mu\) on \(\X\), unique among probabilities
+satisfying the Wilson Dobrushin--Lanford--Ruelle (DLR) equations of
+Section~\ref{sec:spec}. The stationary spatially periodic sequence of
+Section~\ref{sec:torus} converges weakly to \(\mu\). This law is invariant
+under translations, permutations of all four axes and their independent
+reflections. Simultaneously for all \(x\in\Lambda\), \(i\ne j\) and
+\(a,b\in\N=\{0,1,\ldots\}\),
+\begin{equation}\label{eq:area}
+ \boxed{\displaystyle
+ |\mexp{W_R}|\le q^{ab}=\exp(-\sigma(\beta)ab),\qquad \sigma(\beta)\ge5 .}
+\end{equation}
+For \(a=b=1\), \(\re\mexp{W_R}>0\).
+The same law and periodic limit admit the physical reconstruction of
+Sections~\ref{sec:physical}--\ref{sec:joint}, including the joint energy
+gap \(\log 2\) as a lower bound and cluster decomposition.
+\par
+The proof concludes in Section~\ref{sec:positive}. Theorems~10--13
+give the additional exhaustion and correlation statements. The
+absolute value in \eqref{eq:area} is taken \emph{after} integration.
+Here \(\sigma\) denotes a lower bound on the decay rate furnished by an
+upper envelope. Existence or equality of an asymptotic string tension
+would require further arguments.
+\lead{Scope of the spectral assertion}
+A gap in lattice time units concerns the joint approximate spectrum
+defined in Section~\ref{sec:joint}. It yields a uniform time estimate
+on the vacuum complement. In a purely spatial direction the evolution
+is unitary, and clustering there is a statement about matrix elements.
+No dispersion relation or convergence of finite volume Hamiltonians
+is assumed.
+\lead{Historical setting}
+Wilson introduced the lattice confinement criterion \cite{wilson}.
+Osterwalder and Seiler treated positivity and strong coupling
+\cite{seiler78}. Seiler's monograph develops the constructive theory
+\cite{seiler82}. The reflection framework originates with Osterwalder
+and Schrader \cite{os}, and Lüscher constructed a positive transfer
+matrix for lattice gauge theories \cite{luscher}. Fröhlich and Spencer's
+massless phase analysis concerns Abelian theories and spin systems
+\cite{fs}. It illustrates the importance of specifying the group and
+coupling regime.
+\par
+The contribution here is a formal proof with explicit constants and
+one common law. We make no priority claim for the strong coupling
+phenomena or optimality claim for the interval.
+\newpage
+\section{The finite specification}\label{sec:spec}
+Sites carry blocks \(w(x)=(w_i(x))_{i=1}^4\). The fourth direction
+is time. The countable product \(\X\) is compact metrizable, with its
+product Borel structure. The norm on continuous functions is the supremum
+norm. A support \(S\) of a local test is a finite set of sites whose
+blocks determine the test. Put
+\[
+ P_{ij}(x)=w_i(x)w_j(x+e_i)w_i(x+e_j)^{-1}w_j(x)^{-1},
+ \qquad p_{ij}(x)=k^{-1}\re\tr P_{ij}(x).
+\]
+Since \(P_{ji}=P_{ij}^{-1}\), the real score does not depend on the order
+of the two distinct axes. Define
+\[
+ U_x=\sum_{i<j}p_{ij}(x),\quad
+ D_x=\{x,x+e_1,\ldots,x+e_4\},\quad A_z=\{x:z\in D_x\}.
+\]
+\result{R7}{action_bound}{Local action}
+For every field and every site, \(|U_x|\le6\).
+\prooftext Each diagonal entry of a unitary matrix has modulus at most
+one. There are six unordered planes, each contributing at most one in
+absolute value. The displayed product also shows that \(D_x\)
+supports \(U_x\).\done
+
+For finite \(A\subset\Lambda\), set \(H_A=\sum_{x\in A}U_x\).
+For a finite region \(B\) put \(A(B)=\bigcup_{z\in B}A_z\).
+This is a set union. It includes a base just once even when several
+of its links meet \(B\). Some summands in \(H_{A(B)}\) depend entirely
+on the exterior. These cancel in the conditional probabilities.
+Let \(w[u]\) replace the blocks in \(B\) by \(u\in(G^4)^B\), keeping
+all others fixed. Write \(du\) for product probability Haar measure.
+\result{R8}{resample_eq}{Prescribed exterior}
+For any continuous real \(F\), the interior expectation under the
+prescribed Wilson law is
+\begin{equation}\label{eq:gamma}
+ \gamma_B F(w)=
+ \frac{\int F(w[u])e^{\beta H_{A(B)}(w[u])}\,du}
+      {Z_B(w)},\qquad
+ Z_B(w)=\int e^{\beta H_{A(B)}(w[u])}\,du .
+\end{equation}
+\prooftext Tilt product Haar by the Boltzmann factor, normalize and
+push forward by \(u\mapsto w[u]\). Integration against this image is
+\eqref{eq:gamma}. The denominator is at least
+\(e^{-6|\beta||A(B)|}\). Both integrals are continuous by compactness
+and joint continuity. For \(B=\varnothing\) the law is the point mass
+at \(w\).\done
+\lead{Conditional equation}
+Let \(\F_{B^c}\) be the sigma algebra of exterior blocks, equivalently
+the pullback of the Borel sigma algebra by clearing \(B\) to identities.
+A probability \(\nu\) is DLR if for all finite \(B\) and each continuous
+real \(F\),
+\[
+ \gamma_B F=\mathbb E_\nu[F\mid\F_{B^c}]\qquad \nu\text{-almost surely}.
+\]
+The null set may depend on \(B,F\). This is the specification
+viewpoint of \cite{georgii}.
+\newpage
+\section{A local equation and its converse}
+For \(b\in G^4\) let \(b_z w\) multiply the block at \(z\) on the left.
+The identity at \(z\) for a probability \(\nu\) is
+\begin{equation}\label{eq:local}
+ \nu[e^{-\beta H_{A_z}(w)}F(b_z w)]
+ =\nu[e^{-\beta H_{A_z}(w)}F(w)]
+ \qquad (b\in G^4,\ F\in C(\X,\R)).
+\end{equation}
+The negative sign removes the incident action. A law
+\(\gamma_B(w,\cdot)\) has this property for each \(z\in B\) by left
+Haar invariance, since \(H_{A(B)}-H_{A_z}\) ignores the block at \(z\).
+\result{R8}{dlr_iff_localLaw}{Equivalence}
+A probability is DLR if and only if it satisfies \eqref{eq:local}
+at every site.
+\prooftext Apply the DLR equation to each side at the singleton
+\(\{z\}\) and integrate to get \eqref{eq:local}. Conversely, suppose
+the identities hold on a finite \(B\). Put \(H=H_{A(B)}\) and
+\(d\eta=e^{-\beta H}\,d\nu/\nu[e^{-\beta H}]\).
+For each \(z\in B\), absorb \(e^{-\beta(H-H_{A_z})}\) in the test.
+Thus \(\eta\) is invariant under left translations of each interior
+block, first on continuous tests and hence as a measure. Composing and
+averaging over product Haar gives
+\[
+ \eta[J]=\int\!\int J(w[u])\,du\,d\eta(w)
+\]
+for bounded Borel \(J\), using right invariance to replace the translated
+block. For \(C\in\F_{B^c}\) take \(J=\id_C e^{\beta H}F\). The inner
+integral equals \(\id_C(w) Z_B(w)\gamma_B F(w)\). Replacing \(F\)
+by \(\gamma_B F\) gives the same answer because resampling depends
+only on the exterior. Undoing the tilt gives equality of the two
+\(\nu\)-integrals on \(C\), as required.\done
+\result{R8}{specification_tower}{Consistency}
+For \(B\subseteq D\) finite, sampling \(D\) and then \(B\) gives
+\(\gamma_D\) for every initial configuration.
+\prooftext The preceding argument only used the identities on \(B\),
+which hold under \(\gamma_D(w,\cdot)\). Take \(C=\X\). Equality on
+continuous tests determines probability measures. The kernels are
+measurable by continuity on continuous tests and a monotone class
+argument. They fix every exterior event pointwise.\done
+\result{R8}{DLR.conditional_integrable}{Integrable tests}
+The conditional equation holds for each Bochner integrable test with
+values in a real Banach space, in particular for complex tests.
+\prooftext For each exterior event the restricted measure is preserved
+by the kernel, by the proof of Theorem~4 and measure determination.
+For simple tests, clearing the interior before resampling gives
+exterior measurability. Invariance makes kernel averaging an \(L^1\)
+contraction, so simple approximation gives the identity for Bochner
+integrable tests. Null sets have kernel mass zero almost surely by
+invariance, so changing representatives preserves the identity.
+The argument applies also under \(\gamma_D(w,\cdot)\) for \(B\subseteq D\).\done
+\newpage
+\section{Comparison by exchange of two fields}\label{sec:exchange}
+Write \(|x|_1=\sum_i|x_i|\), \(B_r=\{x:|x|_1\le r\}\) and
+\[
+ d_r(x)=\lfloor (r-|x|_1)_+/2\rfloor,\quad
+ \delta=e^{24\beta}-1,\qquad \rho=25\delta .
+\]
+An interaction \(D_y\) has diameter at most two, so its sites have
+depths differing by at most one. A site belongs to five such sets.
+\result{R7}{BallLaw.boundary_decay}{Boundary comparison}
+Suppose \(\lambda,\nu\) satisfy \eqref{eq:local} on \(B_r\).
+Let \(F,G_0\) be continuous real tests supported on \(S,T\) with
+\(d_r\ge n\) on \(S\) and \(d_r=0\) on \(T\). Then
+\begin{equation}\label{eq:two}
+ |\lambda[FG_0]-\nu[F]\lambda[G_0]|
+ \le 2\norm F_\infty\norm{G_0}_\infty |S|\,2^{-n}.
+\end{equation}
+\prooftext We prove the strengthened R8 version with \(\rho^n\) in
+place of \(2^{-n}\). Integrate \((F(w)-F(v))G_0(w)\) under
+\(\lambda\otimes\nu\). Remove \(H_A\) in both fields, with
+\(A=A([-r,r]^4\cap\Lambda)\). The resulting finite measure
+\(d\eta=e^{-\beta(H_A(w)+H_A(v))}d\lambda(w)d\nu(v)\)
+allows arbitrary exchanges of the two blocks at sites of \(B_r\).
+Indeed the extra removed terms ignore any particular such site
+once its five bases are removed. Haar averaging as in Theorem~4
+gives independent blocks under the normalized tilted measure.
+\par
+Restore the two densities with factors
+\[
+ 1+u_y=\exp(12\beta+\beta U_y(w)+\beta U_y(v)),\qquad 0\le u_y\le\delta .
+\]
+The product integrates to \(e^{12\beta|A|}\) under \(\eta\).
+Expanding gives nonnegative weights indexed by active sets \(I\subseteq A\).
+Mark all sites of depth zero and propagate the mark across any active
+\(D_y\) meeting a marked site. Exchange every unmarked site.
+These sites lie in \(B_r\). Each active factor sees either a complete
+exchange or none. Unless a mark reaches \(S\), the integrand changes
+sign, so that term integrates to zero.
+\par
+A connection from \(S\) to depth zero needs at least \(n\) distinct
+active interactions along a shortest path. Starting at a site, each
+step chooses at most five bases and five next sites. For any specified
+\(n\) distinct bases, the sum of weights requiring their presence is
+bounded pointwise by \(\delta^n\prod_{y\in A}(1+u_y)\), by expanding
+the remaining factors. A union bound over the first \(n\) steps costs
+at most \(|S|25^n\). This includes \(n=0\). Divide by the common
+mass and bound the contrast by twice the product of the norms. Finally,
+\[
+ 0<\rho\le25((393/392)^6-1)\le 2/5<1/2 .
+\]
+The second inequality follows by clearing integer denominators.\done
+\newpage
+\section{Uniqueness and all prescribed exteriors}
+The exchange argument uses two independent samples. Its connection
+estimate is related to disagreement percolation \cite{maes}. Here
+connectivity refers to an expansion of the Boltzmann weight. There is
+no requirement that two group valued links agree with positive
+probability under independent sampling.
+\result{R7}{LocalLaw.unique}{Uniqueness from the local equation}
+Two probabilities satisfying \eqref{eq:local} everywhere coincide.
+\prooftext Put \(R_S=\max_{x\in S}|x|_1\), with \(R_\varnothing=0\).
+Use \(G_0=1\) on the empty support and \(r=R_S+2n\) in
+\eqref{eq:two}. As \(n\to\infty\) the means of each local continuous
+test agree. Such functions form a unital point separating algebra.
+Stone--Weierstrass and measure determination give equality.\done
+\result{R8}{unique_dlr}{Existence and uniqueness}
+There exists exactly one DLR probability \(\mu\) on \(\X\).
+\prooftext Take increasing cubes with the identity exterior. Compactness
+of probabilities in the weak topology gives a convergent subsequence.
+At fixed \(z,b,F\), both integrands of \eqref{eq:local} are continuous
+and bounded. The equality holds eventually and hence at the limit.
+Apply Theorems~4 and 8. This proof assumes no translation symmetry.\done
+\result{R8}{DLR.exhaustion}{Full weak convergence}
+Let \(B_j\subset\Lambda\) be finite, with every site belonging to
+\(B_j\) eventually. For \emph{every} sequence \(w_j\in\X\),
+\[
+                     \gamma_{B_j}(w_j,\cdot)\ \Longrightarrow\ \mu .
+\]
+\prooftext Every subsequence has a weakly convergent further subsequence.
+Eventual inclusion survives both selections, so the preceding proof
+identifies any such limit with \(\mu\). A subsequence remaining outside
+an open neighborhood of \(\mu\) is therefore impossible.\done
+\result{R8}{DLR.boundary_rate}{Uniform error}
+If \(B_{R_S+2n}\subseteq D\) and \(F\) is a continuous real test on
+\(S\), then for every exterior \(w\)
+\[
+ |\gamma_D F(w)-\mu[F]|\le 2\norm F_\infty |S|\,2^{-n}.
+\]
+\prooftext The prescribed law satisfies the local equations on \(D\).
+Repeat Theorem~7's comparison at the indicated finite radius.\done
+\lead{What an exhaustion permits}
+For example, one can add a different isolated site to each expanding
+cube, then drop it at the next step. Nestedness, connectivity and
+convergence of the exteriors play no role. Merely requiring the union
+to cover \(\Lambda\) would allow a fixed small region on infinitely
+many indices and would invalidate the proof.
+\newpage
+\section{Exponential clustering in spacetime}
+Write \((\tau_z w)_i(x)=w_i(x+z)\). Translating \eqref{eq:local}
+carries \(A_x\) to \(A_{x+z}\) and the multiplier to the translated site.
+Thus the image of \(\mu\) again solves \eqref{eq:local}, so Theorem~8
+implies translation invariance. Define the bilinear covariance by
+\[
+ C(F,G_0;z)=\mexp{F\,(G_0\circ\tau_z)}-\mexp F\mexp{G_0}.
+\]
+Use \(b(F)=\norm{\re F}_\infty+\norm{\im F}_\infty\) for complex tests.
+We may conjugate either test explicitly. Define
+\[
+ m=-\tfrac12\log\rho,\qquad \xi=m^{-1},
+ \qquad 0<\xi\le\frac{2}{\log(5/2)} .
+\]
+\result{R8}{DLR.rate_complex}{Coupling dependent rate}
+For continuous complex tests supported on \(S,T\) and every \(z\in\Lambda\),
+\begin{equation}\label{eq:cluster}
+ |C(F,G_0;z)|\le 2b(F)b(G_0)|S|\,
+  e^{m(R_T+R_S+1)}\,e^{-|z|_1/\xi}.
+\end{equation}
+\prooftext First take real tests. Set \(d=|z|_1\),
+\(r=(d-R_T)_+\) and \(n=\lfloor(d-R_T-R_S)_+/2\rfloor\).
+Every site in \(T+z\) has depth zero, while \(S\) has depth at least
+\(n\). Use \(\lambda=\nu=\mu\) in the strengthened comparison,
+with the second test translated. By invariance it has its original mean.
+Since \(d\le 2n+R_T+R_S+1\), the factor \(\rho^n=e^{-2mn}\)
+gives the claimed exponential. Expand real and imaginary parts and
+add the four bounds. This includes negative times and overlapping
+supports.\done
+\result{R7}{Limit.cluster_complex}{Separate observable constants}
+For the periodic limit identified below, put \(m_0=(\log 2)/2\) and
+\(c_S(F)=2b(F)(|S|+1)e^{m_0(R_S+1)}\). Then
+\[
+ |C(F,G_0;z)|\le c_S(F)c_T(G_0)e^{-m_0|z|_1}.
+\]
+\prooftext Use \eqref{eq:two} with the same \(n\) and the looser
+\(d\le2n+R_T+R_S+2\). Enlarge \(2|S|\) to
+\(4(|S|+1)(|T|+1)\) and sum over the real components.\done
+\lead{Uniform approximation}
+The footprint of a finite oriented word is the set of positive link bases
+stored in its letters, so both results apply to complex Wilson words.
+An arbitrary continuous test is a uniform limit of local ones.
+The covariance changes by at most twice the approximation error in
+one slot times the norm of the other, uniformly in \(z\). This gives
+qualitative mixing for continuous tests. The local prefactors need
+not stay bounded under approximation.
+\newpage
+\section{Stationary spatial tori}\label{sec:torus}
+We describe the second sequence, which will supply reflection
+positivity. Work on \((\Z/N\Z)^3\), \(N\ge2\). A spatial slice \(X\)
+has one variable per positive spatial edge \(e\). Write \(s(X)\) for
+the sum of the three spatial face scores per site over the torus.
+For a vertex field \(a\), set \((a\cdot Y)_e=a_{\mathrm{src}(e)}
+Y_e a_{\mathrm{dst}(e)}^{-1}\). With \(p(g)=k^{-1}\re\tr g\) put
+\[
+ K(X,Y)=\exp\left(\tfrac{\beta}{2}(s(X)+s(Y))
+      +\beta\sum_e p(X_eY_e^{-1})\right).
+\]
+The layer from \(X\) to \(Y\) with time links \(a\) has kernel
+\(K(X,a\cdot Y)\). Indeed \(X_e(a\cdot Y)_e^{-1}\) travels around
+the mixed square. Spatial traces are invariant under vertex gauges.
+
+\lead{Normalization}
+On slice \(L^2\) with product probability Haar, \(K\) is compact
+and symmetric. Its entries are strictly positive. Its operator is
+positive since the mixed exponent is a sum of products of matching
+real matrix coordinates with coefficient \(\beta/k\). The exponential
+series gives a sum of positive Gram kernels, multiplied on each side
+by the same positive slice factor. Thus its norm \(\lambda>0\) is
+an eigenvalue. Taking absolute values in the maximizing Rayleigh
+quotient gives a nonnegative maximizer, and the eigenvalue equation
+makes it continuous and strictly positive. Any real eigenvector at
+\(\lambda\) changing sign would strictly improve under absolute value,
+so the eigenline is simple. Its unit positive vector \(\psi\) is gauge
+and translation invariant by symmetry.
+\par
+Write \(Q=K/\lambda\). For any time window \([l,r]\subset\Z\) take
+the density
+\begin{equation}\label{eq:path}
+ \psi(X_l)\prod_{h=l}^{r-1}Q(X_h,a_h\cdot X_{h+1})\,\psi(X_r)
+\end{equation}
+with respect to all slice and frame Haar factors. Integrating out
+either end shortens the window by \(Q\psi=\psi\), symmetry and Haar
+invariance. For a single slice the mass is \(\int\psi^2=1\).
+Consistency determines a stationary two-sided process. Equivalently,
+take a weak limit of padded windows and use the exact finite marginals.
+Read spatial indices modulo \(N\) to get the law \(\nu_N\) on \(\X\).
+\lead{The cut}
+Conditioning on a middle slice splits the two tails. Reversing the past
+inverts each intervening frame since
+\(K(X,a\cdot Y)=K(Y,a^{-1}\cdot X)\). In particular the two half
+weights for spatial faces at the cut sum to the full spatial score.
+There is no periodic identification in time.
+\newpage
+\section{Identifying the two limits}
+A periodic field reveals each link at infinitely many sites. Thus
+conditioning on the whole exterior in the covering lattice would
+already determine the interior. To compare \(\nu_N\) with \(\mu\) we
+first work with changes of variables on the torus.
+\result{R7}{Limit.localLaw}{Local equation at a periodic limit}
+Any subsequential periodic limit with the stationary window properties
+above satisfies \eqref{eq:local}.
+\prooftext At \(z=0\), translate the three outgoing spatial variables
+and the outgoing time variable by \(b\). In a finite window containing
+both adjacent layers strictly inside its endpoints, the two Perron
+factors stay fixed. Only plaquettes with bases in \(A_0\) can change.
+For sufficiently large \(N\) their distinct spatial bases remain distinct
+modulo \(N\). By \eqref{eq:path} the change of log density equals the
+change of \(\beta H_{A_0}\). Multiplication by the negative exponential
+in \eqref{eq:local} therefore gives Haar invariance for the change.
+On the cover this translates every periodic image of the block.
+On any fixed finite support it agrees with the single block translation
+once \(N\) is large enough. Pass to the weak limit for continuous local
+tests, then use uniform approximation for all continuous tests.
+Translation invariance supplies every \(z\).\done
+\result{R7}{Limit.volume_rate}{Actual torus side}
+For a continuous real test on \(S\),
+\[
+ N>2(R_S+2n+2)\quad\Longrightarrow\quad
+ |\nu_N[F]-\mu[F]|\le 2\norm F_\infty |S|\,2^{-n}.
+\]
+\prooftext Put \(r=R_S+2n\). Keep the field on the coordinate cube
+\([-(r+2),r+2]^4\) and fill the rest by identities. The strict
+inequality makes the spatial embedding injective there. For \(z\in B_r\)
+the entire union of the \(D_y\) with \(y\in A_z\) lies in the cube.
+The torus change now acts on the retained field at \(z\) alone.
+Apply Theorem~7 with \(G_0=1\) to this truncated law and \(\mu\).
+The truncation leaves \(F\) unchanged.\done
+\result{R7}{sun_3d_unique_clustering}{Full periodic sequence}
+The sequence \(\nu_{j+2}\) converges weakly to the unique solution of
+\eqref{eq:local}. Its continuous real expectations converge, and its
+limit has a single choice of nonnegative clustering costs for all local
+real tests, with exponent \(m_0>0\).
+\prooftext By compactness, Theorems~14 and 8 identify every subsequential
+limit. Alternatively, Theorem~15 and uniform approximation give
+convergence directly. Choose one support per local test in Theorem~13
+and cost zero for nonlocal tests. The stationary reflection estimates
+proved below pass to this full limit since the integrands are continuous.
+For the additional variance field in the formal limit witness, the
+comparison in Section~\ref{sec:high} applied to the squared centered spatial trace
+bounds its variance below by \(e^{-196\beta}\) times the Haar variance.
+Indeed the Haar mean minimizes the Haar squared error over constants.
+The Haar mean is zero since a nontrivial central scalar preserves
+Haar measure and multiplies the complex trace by that scalar.
+This realizes the identity index in the formal limit witness.\done
+\newpage
+\section{Hypercubic symmetry on directed links}
+Let \(b(x)=d+Mx\), \(M=P D\), where \(d\in\Lambda\), \(P\) permutes
+all four axes and \(D\) is diagonal with entries \(\epsilon_i\in\{-1,1\}\).
+The pullback reads the transport along the image edge. For \(y=b(x)\),
+\begin{equation}\label{eq:frame}
+ (b^*w)_i(x)=
+ \begin{cases}
+ w_{P i}(y),&\epsilon_i=1,\\
+ w_{P i}(y-e_{P i})^{-1},&\epsilon_i=-1 .
+ \end{cases}
+\end{equation}
+In particular a reflected time link at \(t\) reads the inverse at
+\(-t-1\). Omitting the shift would disconnect consecutive letters.
+
+\result{R9}{DLR.hypercubic}{Full lattice symmetry}
+For every such \(b\), the map \(b^*\) preserves the DLR probability
+on the full Borel sigma algebra.
+\prooftext We already have translations. For a permutation alone,
+write \(2U_x=\sum_i\sum_{j\ne i}p_{ij}(x)\). Permutations reindex
+the ordered pairs, the five bases of \(A_x\) and the four components
+of \(b_x\) in \eqref{eq:local}. Thus the permuted image solves the
+same equations, and uniqueness applies.
+\par
+For time reversal, split a field into two halves \(w^-,w^+\).
+The positive half reads spatial slices at \(t\ge0\) and the intervening
+outgoing time links. The negative half reads spatial slices at \(-t\)
+and inverse time links at \(-t-1\), \(t\ge0\). They share the slice
+at zero. By the reversal identity for \eqref{eq:path},
+\[
+          \mexp{f(w^-)g(w^+)}=\mexp{g(w^-)f(w^+)}
+\]
+for continuous real half tests. Indeed it holds at finite \(N\) first
+for finite windows, then by uniform approximation, and finally by weak
+convergence. The two halves recover the entire field. Finite sums of
+products as above form a separating unital algebra, so the equality
+determines the reflected Borel law. Conjugate time reversal by axis
+permutations to reflect any single axis. Composition gives all signs
+and translations in \eqref{eq:frame}.\done
+
+\result{R9}{LatticeFrame.word_mean}{Word means}
+For a list \(l\) of oriented letters, write \(W_l\) for its complex
+normalized trace. Then \(\mu[W_{bl}]=\mu[W_l]\).
+\prooftext A letter stores a positive base, an axis and a sign.
+When \(\epsilon_i=-1\), replace its base by \(y-e_{Pi}\) and toggle
+its sign. Otherwise use \(y\) and keep the sign. Use axis \(Pi\) in
+both cases. By \eqref{eq:frame} the new letter evaluates to the old
+one on \(b^*w\), even for a negative input letter. Multiply in list
+order and use Theorem~17. Closure of the word is unnecessary.\done
+
+The group of linear parts has \(4!\,2^4=384\) elements. This discrete
+symmetry includes changes of time axis and asserts no continuous
+rotation invariance.
+\lead{Why the reflection argument is separate}
+Under a permutation the four links at a site remain a single block.
+Reflect just the first axis and the image of the first outgoing link
+is now stored a site away from the images of the other three.
+Consequently block resampling does not simply commute with that
+reflection. Reversibility at the time cut avoids this issue.
+\newpage
+\section{The reflected form and the factor one half}\label{sec:time}
+For real continuous half tests define
+\[
+ B_n(f,g)=\mexp{f(w^-)g((\tau_{ne_4}w)^+)},\quad
+ \bar f=\mexp{f(w^+)},\qquad C_n(f)=B_n(f,f)-\bar f^2 .
+\]
+We derive the transfer estimate entering the physical theorem. Its
+constant comes from a second exchange argument on spatial links of
+successive slices. The bound \eqref{eq:cluster} alone has a different rate.
+\lead{The finite transfer}
+On a spatial torus let \(P_g\) average the vertex gauge action.
+This orthogonal projection commutes with \(Q\). Integrating a frame
+in the empty layer gives \(QP_g\). On invariant functions the transfer
+is \(Q\) with unit vacuum \(\psi\).
+For a continuous invariant slice test \(h\), set \(u=h\psi\) and
+\(v=u-\pair{\psi}{u}\psi\). Then
+\begin{equation}\label{eq:finite}
+ 0\le\pair v{Q^n v}
+ \le 2\norm h_\infty^2\,|E_N|\,[196(e^{4\beta}-1)]^n ,
+\end{equation}
+where \(E_N\) is the edge set of a slice.
+\par
+Indeed write the covariance using two paths with kernel \(Q\), with
+test \((h(X_0)-h(Y_0))h(X_n)\). Each layer has one score in
+\([-1,1]\) per spatial edge and one per spatial face, the latter
+averaging the face at its two ends. A doubled score \(s+s'\) yields
+activity \(e^{\beta(2+s+s')}-1\in[0,e^{4\beta}-1]\).
+Retain both endpoint factors \(\psi\) in each path. Mark all links at
+time zero and propagate through active supports. If none at time \(n\)
+is reached, exchanging marked links negates the test while swapping
+the entire initial slices and leaving the final slices fixed. The
+endpoint density and product Haar are unchanged.
+\par
+Each step changes time by at most one. A fixed edge can occur in
+at most \(4\cdot3\) spatial face labels, by specifying one of four
+positions and the other axis, which fixes the base. This deliberately
+loose count remains valid on small tori. Counting possible next edges
+gives load at most \(1+4(4\cdot3)=49\). Two adjacent layers and two
+slices per support multiply this by four. Counting from the last slice
+as in Section~\ref{sec:exchange} proves \eqref{eq:finite}.
+\lead{Removal of the volume factor}
+Since \(196(e^{4\beta}-1)\le196/392=1/2\), the spectral measure
+of \(v\) gives no mass to \((1/2,1]\). Any mass on
+\([1/2+\epsilon,1]\) would contradict \eqref{eq:finite} as \(n\)
+grows. The vectors \(h\psi\) are total in the invariant subspace by
+positivity of \(\psi\), continuity and gauge averaging. Thus on its
+vacuum complement \(Q\) has norm at most \(1/2\), uniformly in \(N\).
+\newpage
+\section{Physical reconstruction}\label{sec:physical}
+For a half test on a finite window, let \(A_f(X)\) be its forward
+amplitude at the cut, integrating the future layers in \eqref{eq:path}
+with the final \(\psi\) and no initial \(\psi\). Thus
+\(A_1=\psi\), \(|A_f|\le\norm f_\infty\psi\).
+Reversibility and conditioning give \(B_0^N(f,g)=\pair{A_f}{A_g}\)
+at finite \(N\). For \(n\ge1\) insert \(n\) empty layers, giving
+\(\pair{A_f}{(QP_g)^n A_g}\). The vacuum coefficient is
+\(\pair{\psi}{A_f}\). Section~\ref{sec:time} therefore gives, by
+approximation and passage to the limit,
+\begin{equation}\label{eq:reflect}
+ B_n(f,f)\ge0,\qquad 0\le C_n(f)\le2^{-n} C_0(f)\quad(n\ge0).
+\end{equation}
+Indeed, write \(A_f=\bar f_N\psi+u_f\) with \(u_f\perp\psi\).
+The centered form at \(n\ge1\) is
+\(\pair{P_g u_f}{Q^n P_g u_f}\le2^{-n}\norm{u_f}^2\).
+There is no loss of a step for unrestricted tests because the first
+projection commutes with \(Q\) and fixes \(\psi\).
+
+\lead{Physical tests}
+At the cut let a vertex field change \(X_0\) to \(a\cdot X_0\)
+and the outgoing temporal field \(b_0\) to \(ab_0\), fixing the
+remaining layers. Write \(\mathcal P\) for the real continuous half
+tests invariant under every such change. Every test delayed by one
+step lies in \(\mathcal P\).
+\result{R7}{sun_3d_unique_os}{Physical completion of the unique limit}
+The full periodic limit, unique under \eqref{eq:local}, has a physical
+Osterwalder--Schrader (OS) reconstruction. The complex space is the
+completion of the \(B_0\) quotient on \(\mathcal P\), and also of the
+\(B_1\) quotient on all half tests. With unit vacuum \(\Omega\), its
+one step transfer \(T\) is positive, self-adjoint and injective,
+\[
+ T\Omega=\Omega,\qquad 0<\norm{T-P_\Omega}\le\tfrac12,\qquad
+ P_\Omega v=\pair{\Omega}{v}\Omega .
+\]
+Spatial translations act faithfully by commuting unitaries. The
+Hamiltonian and its gap are described in Section~\ref{sec:joint}.
+\prooftext Start with the real separated completion for \(B_0\) on
+\emph{all} tests and write \(j\) for its dense map. Stationarity gives
+\(B_0(f,\mathrm{delay}\,g)=B_1(f,g)=B_0(\mathrm{delay}\,f,g)\).
+Since \(0\le B_1\le B_0\) as quadratic forms, Cauchy--Schwarz gives
+a positive self-adjoint contraction \(T_0\) implementing delay. It
+fixes \(j1\). Equation~\eqref{eq:reflect} gives the norm bound on its
+orthogonal complement. Spatial translations preserve the form and
+commute with delay. Put \(K=\overline{j\mathcal P}\). Delay maps into
+\(K\), so \(T_0\) kills \(K^\perp\). It remains to show that \(T_0\) is injective on \(K\).
+
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1cm,>=Stealth,font=\small]
+\draw[sea,very thick] (0,-.55)--(0,.65) node[above] {site cut};
+\draw[rust,thick,densely dashed] (.5,-.55)--(.5,.65) node[above right] {link cut};
+\foreach \x in {-2,-1,0,1,2}{
+  \fill[ink] (\x,0) circle (2pt);
+  \node[below=2pt,fill=white,inner sep=1pt] at (\x,0) {\(\x\)};
+}
+\foreach \x in {-2,-1,0,1}
+ \draw[ink,->] (\x+.06,0)--(\x+.94,0);
+\node[left] at (-2.15,0) {past};
+\node[right] at (2.15,0) {future};
+\end{tikzpicture}
+\par\small The site cut shares slice zero. The link cut leaves one intervening layer.
+\end{center}
+\newpage
+\section{Strict positivity at the cut}\label{sec:strict}
+\noindent\textit{Proof of Theorem 19, continued.}
+Injectivity at each finite volume by itself would be insufficient.
+We give the uniform estimate that proves it after completion.
+For \(u\) a fixed monomial in real and imaginary spatial matrix entries
+at the cut and \(g\) a continuous test of the tail (including the first
+outgoing time links), for each \(\epsilon>0\) there is a finite
+\(C_{\epsilon,u}\) such that
+\begin{equation}\label{eq:control}
+ |B_0(f,ug)|^2
+ \le(\epsilon B_0(f,f)+C_{\epsilon,u}B_1(f,f))\norm g_\infty^2
+ \quad(f\in\mathcal P).
+\end{equation}
+\lead{One coordinate}
+At finite side write \(\mathfrak q(h)=\pair h{Qh}\) on the real slice
+space. For a single coordinate \(c\), the kernel
+\(Q(X,Y)e^{-s c(X)c(Y)}\) is positive semidefinite for
+\(0<s\le\beta/k\). One matching coordinate in the Gram exponent has
+had its coefficient reduced by \(s\). For \(s\le1\) the exponential
+differs from \(1-s c(X)c(Y)\) by at most \(s^2\), since \(|c|\le1\).
+The integral error against \(h(X)h(Y)Q(X,Y)\) is bounded by
+\(s^2\mathfrak q(|h|)\le s^2\norm h_2^2\). Hence
+\[
+ \mathfrak q(ch)\le s\norm h_2^2+s^{-1}\mathfrak q(h).
+\]
+Choose \(s\le\epsilon/2\) for the last coordinate and tolerance
+\(s\epsilon/2\) for the preceding product. Iteration yields
+\(\mathfrak q(uh)\le\epsilon\norm h_2^2+C_{\epsilon,u}\mathfrak q(h)\)
+independently of side and time window.
+\lead{A tail test}
+For a physical \(f\), changing the first frame shows \(A_f\) is
+invariant, so \(\mathfrak q(A_f)=B_1^N(f,f)\).
+For \(ug\), substitute \(Y'=a\cdot Y\) in the first layer.
+This writes \(A_{ug}=u\,Qd\) with \(d(Y')\) the frame average of
+the remaining integral at \(a^{-1}\cdot Y'\), including \(g\).
+The absolute value of this integral is at most
+\(\norm g_\infty\psi(Y')\), by the Perron equation and gauge
+invariance. Thus \(\norm d_2\le\norm g_\infty\).
+By \(Q^2\le Q\),
+\[
+ |\pair{A_f}{u Qd}|^2\le\mathfrak q(uA_f)\norm g_\infty^2 .
+\]
+Approximate in time by freezing later layers, preserving boundary
+invariance. Take the spatial limit to obtain \eqref{eq:control}.
+\par
+Extend the inequality by density in its first slot to \(v\in K\).
+If \(\pair v{T_0 v}=0\), send \(\epsilon\) to zero. Then \(v\) is
+orthogonal to every \(j(ug)\). These products span a separating unital
+algebra, uniformly dense in the half tests. Hence \(v=0\).
+\lead{Order of limits}
+The constant can deteriorate with the monomial degree and with
+\(\epsilon\). This causes no uniformity problem. Fix both before
+taking either volume limit, then approximate \(v\) at that fixed
+tolerance. Only after the one step term vanishes do we let
+\(\epsilon\) decrease. Density is used last.
+\newpage
+\section{Two quotients and one evolution}
+\noindent\textit{Conclusion of the proof of Theorem 19.}
+We now have \(\ker T_0=K^\perp\) and
+\(\overline{\operatorname{ran}T_0}=K\). Complexify \(K\) to \(\HH\)
+and let \(T\) extend its restricted transfer. Write \(\Omega=j1\)
+and let \(V(a)\) implement the spatial shift by \(a\in\Z^3\).
+For physical \(f\) and arbitrary \(g\), respectively, put
+\[
+ Jf=jf,\qquad J_{\rm l}g=T^{1/2}P_K jg .
+\]
+The two Gram forms are exactly \(B_0\) and \(B_1\). Extend these
+maps to finite complex combinations, with the inner product conjugate
+linear in the first slot. Quotient by zero norm and complete. Both
+isometries are onto since \(T^{1/2}\) has dense range. Both send the
+constant one to \(\Omega\).
+\par
+Every continuous nonnegative local test positive somewhere has positive
+mean. In \eqref{eq:gamma} take its support for the region and use
+full support of Haar and the strictly positive density for each exterior.
+The real trace \(p\) of a spatial unit square at zero is nonconstant
+(vary a single link between \(I\) and a nontrivial scalar center element).
+Thus \(Jp-\bar p\Omega\ne0\). Strict positivity gives
+\(\norm{T-P_\Omega}>0\). A nonzero translation acting identically
+would fix that centered vector under all multiples, contradicting
+Theorem~12 at time zero. This also proves faithfulness.\done
+\lead{The discarded sector}
+For a single open spatial link \(X_e\) at the cut take
+\(f=p_0(X_e)-p_0(bX_e)\), \(p_0=k^{-1}\re\tr\), with nontrivial
+central \(b\). Its \(B_0\) norm is positive by local support, while
+gauge averaging at the source gives zero by Haar invariance.
+Indeed its amplitude is \(f\psi\), so \(B_1(f,f)=0\) and \(T_0jf=0\).
+No self-adjoint Hamiltonian can exponentiate to \(T_0\) on this whole
+space. Even a nonzero delayed test can have zero reflected norm.
+\lead{Changing the cut}
+For a frame \(b(x)=d+Mx\) define
+\[
+ B^b_{a,n}(f,g)=\mexp{f((b^*w)^-)\,
+             g((b^*\tau_{M(a,n)}w)^+)} .
+\]
+\result{R9}{Reconstruction.frame_pair}{Site reflection}
+For \(f,g\in\mathcal P\), \(\pair{Jf}{V(a)T^nJg}=B^b_{a,n}(f,g)\).
+\prooftext Equation~\eqref{eq:frame} gives \(b^*\tau_{Mz}=\tau_z b^*\).
+Apply Theorem~17 and the shift and delay identities for \(j\).\done
+\result{R9}{Reconstruction.frame_link_pair}{Link reflection}
+For all half tests, \(\pair{J_{\rm l}f}{V(a)T^nJ_{\rm l}g}=B^b_{a,n+1}(f,g)\).
+\prooftext Combine the two commuting half powers into a further \(T\).
+The projection drops out since \(T_0\) kills \(K^\perp\). Use the same
+change of frame.\done
+\newpage
+\section{Joint energy and a physical excitation}\label{sec:joint}
+Write \(T(t)=T^t\) for \(t\ge0\), with \(T(0)=I\), and \(E(a,t)=V(a)T(t)\).
+The field times are still integers. Fractional time is an operator
+on the reconstructed space.
+\result{R9}{sun_3d_euclidean_os}{Euclidean reconstruction}
+The unique DLR law and its full periodic limit admit the preceding
+frame identities and the following spectral and clustering conclusions.
+The self-adjoint \(H=-\log T\) is nonnegative and unbounded on a
+dense proper domain. It kills \(\Omega\), and for domain vectors
+\(v\perp\Omega\),
+\[
+ \re\pair v{Hv}\ge(\log 2)\norm v^2,\qquad
+ \norm{E(a,t)v}\le e^{-(\log 2)t}\norm v .
+\]
+The second bound extends to all \(v\perp\Omega\). In particular
+the fixed space of \(T\) is exactly \(\C\Omega\). For the joint
+approximate spectrum the vacuum point occurs, and
+\[
+  (\chi,\mathcal E)\in\operatorname{JointSpec}(V,H)
+  \ \Longrightarrow\
+  (\chi,\mathcal E)=(\id,0)\ \text{or}\ \mathcal E\ge\log 2 .
+\]
+Here \(\chi\) is a circle character of \(\Z^3\). A single sequence
+of unit domain vectors must approximate the energy and every
+translation eigenvalue. The system has the clustering properties in
+Theorems~23--25 below. The mixed unit square \(W\) in the first
+spatial and time axes satisfies \(\mu[|W-c|^2]>0\) for every \(c\in\C\).
+\prooftext By injectivity there is no spectral mass at zero for \(T\).
+Spectral calculus gives \(H\), the strongly continuous Euclidean
+semigroup and the unitary group \(e^{-itH}\). Equivalently, the latter
+has derivative \(-i e^{-itH}Hv\) on the domain, characterized by
+differentiability at zero. All commute with spatial translations,
+which preserve the domain. The complement spectrum of \(T\) lies
+in \([0,1/2]\), giving both bounds. For a joint approximating sequence
+\(u_j\) with \(\mathcal E<\log 2\), project
+\((H-\mathcal E)u_j\to0\) off the vacuum. The gap forces
+\((I-P_\Omega)u_j\to0\), whence \(\mathcal E=0\) and \(\chi(a)=1\)
+for every \(a\). The constant vacuum sequence realizes this point.
+\par
+For the spatial square \(p\) let \(v=Jp-\bar p\Omega\).
+Theorem~19 and \eqref{eq:reflect} give the nonzero excitation
+\[
+ 0<\pair v{T^n v}=C_n(p)\le 2^{-n}C_0(p)\qquad(n\ge0).
+\]
+For \(n>0\) strictness follows from injectivity of \(T^{n/2}\).
+The same values hold in each frame. This changes the interpretation
+of the cut and displacement together. It does not conjugate a spatial
+unitary into a time contraction. The mixed square assertion follows
+from local support by varying a single link. We establish unboundedness
+next and prove the cluster assertions separately.
+\newpage
+\section{High energies and joint clustering}\label{sec:high}
+\noindent\textit{Unboundedness in Theorem 22.}
+Choose nonnegative continuous class functions \(h_j\) on \(G\),
+of Haar \(L^2\) norm one, with disjoint supports. Such functions
+come from disjoint intervals of the real trace, whose range contains
+a nondegenerate interval by varying two diagonal phases oppositely.
+Haar has full support. Then \(a_j=\int h_j\,dg\to0\) by Bessel's
+inequality. Put \(f_j=h_j(P_{12}(0))\) on the cut. For \(D=e^{196\beta}\),
+\[
+ \norm{Jf_j}^2\ge D^{-1},\qquad
+ \pair{Jf_j}{TJf_j}\le D a_j\,\bar f_j .
+\]
+Indeed, changing one distinguished link changes at most six face
+scores, each by at most two. Conditional on the remaining links, the
+density relative to Haar is bounded between \(e^{-12\beta}\) and
+\(e^{12\beta}\), by the singleton formula and Fubini. Haar on the link
+induces Haar on its square. Apply the lower bound to \(h_j^2\), and
+the upper to \(h_j\) with the other factor one slice away. This gives
+even the displayed looser constants used in the periodic proof.
+Since \(\bar f_j\le\norm{Jf_j}\), the transfer Rayleigh quotients
+approach zero. A finite upper bound \(H\le C I\) would give
+\(T\ge e^{-C}I\). Self-adjointness now implies a proper domain.
+\result{R9}{Reconstruction.joint_rate}{Local matrix elements}
+For physical \(f,g\) put \(F(w)=f(w^-)\), \(G_0(w)=g(w^+)\).
+If these have supports \(S,T'\), then
+\(\pair{Jf}{E(a,n)Jg}-\pair{Jf}{\Omega}\pair{\Omega}{Jg}\)
+satisfies \eqref{eq:cluster} with \(z=(a,n)\) and supports \(S,T'\).
+\prooftext Theorem~20 in the original frame identifies this difference
+with \(C(F,G_0;z)\). For \(p\) both supports can be
+\(\{0,e_1,e_2\}\), giving the bound \(6e^{3m}e^{-m(|a|_1+n)}\)
+for the centered excitation.\done
+\result{R9}{Reconstruction.joint_clustering}{Cluster decomposition}
+For every \(x,y\in\HH\), as \(|a|_1+t\to\infty\), \(t\ge0\),
+\[
+ \pair x{E(a,t)y}\longrightarrow\pair x\Omega\pair\Omega y .
+\]
+\prooftext Continuous mixing gives the integer time assertion on
+generators. Contractivity and density give all vectors. Write
+\(t=n+s\), \(0\le s<1\). Integer time convergence is uniform on the
+compact orbit \(\{T(s)y:0\le s\le1\}\) by a finite net and contractivity.
+The vacuum coefficient is constant on that orbit.\done
+\result{R9}{JointClustering.spatial_eigen}{Spatial eigenvectors}
+Every eigenvector of \(V(a)\), \(a\ne0\), lies on the vacuum line.
+\prooftext A nonzero centered component would have a matrix coefficient
+of constant positive modulus along multiples of \(a\), contradicting
+Theorem~24. This completes the cluster assertions of Theorem~22.\done
+\newpage
+\section{Center twists and projected cells}\label{sec:cuts}
+Fix \(i\ne j\) and \(\omega=e^{2\pi\mathrm i/k}\).
+Then \(\omega I\) is central in \(G\), with determinant one and
+\(\omega\ne1\). For any set \(D\) of sites, let \(\theta_D\)
+multiply outgoing \(i\)-links based in \(D\) by \(\omega I\).
+Let \(N_D(l)\) count such letters of a word \(l\) with orientation
+signs. A backward letter contributes at the base of its positive link.
+\result{R10}{Center.word_twist}{Signed crossings}
+For every field and word, \(W_l(\theta_D w)=\omega^{N_D(l)}W_l(w)\).
+\prooftext A forward traversal gains the scalar \(\omega\), a reverse
+traversal gains its inverse. Move these scalars through the ordered
+product and take the normalized trace.\done
+\par
+For a projected cell \(c=(u,v)\in\Z^2\), use the sheet
+\[
+ D_c=\{y:y_i=u,\ y_j\le v\},\qquad \pi y=(y_i,y_j).
+\]
+Call a complex test \(F\) \emph{charged on} a finite set \(S\) of cells
+if it is continuous, local, bounded by one in modulus, an eigenfunction
+of each \(\theta_{\{z\}}\), and \(F\circ\theta_{D_c}=\omega F\)
+for every \(c\in S\). We allow the zero test. A single link eigenvalue can depend on the link
+but is independent of the field.
+\result{R10}{Center.rectangle_charged}{Rectangle charges}
+The word \(W_R\) is charged on the \(ab\) cells
+\[
+ S_R=\{(x_i+s,x_j+t):0\le s<a,\ 0\le t<b,\ s,t\in\Z\}.
+\]
+\prooftext Unitarity gives the norm bound. Single link eigenvalues
+follow from Theorem~26. For a cell in \(S_R\) the bottom contains
+exactly one crossing at \(x_i+s\), and the top is above the cut.
+The other sides have axis \(j\). Thus the signed count is one.\done
+
+\begin{center}
+\begin{tikzpicture}[x=8.5mm,y=8.5mm,>=Stealth,thick,font=\small]
+ \fill[wash] (0,0) rectangle (5,3);
+ \fill[sea!28] (2,1) rectangle (3,2);
+ \draw[step=1,thin,grayblue!45] (0,0) grid (5,3);
+ \draw[ink,very thick,->] (0,0)--(5,0);
+ \draw[ink,very thick,->] (5,0)--(5,3);
+ \draw[ink,very thick,->] (5,3)--(0,3);
+ \draw[ink,very thick,->] (0,3)--(0,0);
+ \draw[rust,densely dashed] (2.5,-.65)--(2.5,1.5);
+ \fill[rust] (2.5,1.5) circle (2pt);
+ \foreach \h in {0,1} \draw[rust,line width=1.6pt,->] (2,\h)--(3,\h);
+ \node[below left] at (0,0) {\(x\)};
+ \node[rust,above] at (2.5,1.55) {\(c\)};
+ \node[below] at (4.4,0) {\(i\)};
+ \node[left] at (0,1.5) {\(j\)};
+ \begin{scope}[xshift=6cm]
+ \node[anchor=west,text width=70mm,align=left,font=\small\sffamily] at (0,1.3)
+ {\textbf{\color{ink}A single sheet in projection}\\[4pt]
+ The marked cell has lower corner \((x_i+2,x_j+1)\).
+ Both red links are twisted. Only the lower link belongs to the loop.
+ The sheet extends downwards and through both omitted coordinates.};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\newpage
+\section{Detecting a charged link}
+The sheets test transformation of observables. We never assume that the
+Gibbs law is invariant under a sheet twist. The change of measure used
+below takes place at just one link.
+\result{R10}{Center.Charged.detect}{Detection}
+If \(S\ne\varnothing\) and a test charged on \(S\) is nonzero somewhere,
+there exist \(z\) and \(\alpha\ne1\) such that
+\(F(\theta_{\{z\}}w)=\alpha F(w)\) for every \(w\).
+\prooftext If all single link eigenvalues were one, every finite
+product of their twists would preserve \(F\). On a finite support
+of \(F\), any sheet twist has exactly such a finite realization,
+by intersecting its bases with the support. A sheet for \(c\in S\)
+therefore gives \(F=\omega F\), a contradiction.\done
+\result{R10}{Center.Charged.face}{Cost of an insertion}
+Let \(L=k^{-1}\tr P_{id}(y)\), \(d\ne i\).
+If \(F\) is charged on \(S\), each of \(FL,F\overline L\) is charged
+on \(S\setminus\{\pi y\}\).
+\prooftext The plaquette crossing count is
+\(\id_{D_c}(y)-\id_{D_c}(y+e_d)\).
+It vanishes identically for \(d\ne j\). For \(d=j\) it can be
+nonzero only if \(y_i=u\) and \(y_j=v\), even if the plaquette
+lies in another parallel plane. Thus every other sheet eigenvalue
+is retained. Single link eigenvalues multiply, conjugating the
+second when appropriate, and the remaining conditions are preserved
+by products.\done
+\lead{The incident action}
+For the link \((z,i)\), put
+\[
+ K_z=\sum_{d\ne i}(p_{id}(z)+p_{id}(z-e_d)),
+ \qquad X_z=-\beta K_z .
+\]
+There are six terms and \(|K_z|\le6\). These are exactly the terms
+of \(H_{A_z}\) involving this link. If the stored plane order is
+reversed use \(p_{di}=p_{id}\). Consequently \(H_{A_z}-K_z\)
+is fixed by \(\theta_{\{z\}}\).
+\result{R10}{Center.tilt_zero}{Vanishing tilted mean}
+For any continuous complex \(F\) with the eigenvalue
+\(\alpha\ne1\) at \(z\) as in Theorem~28,
+\begin{equation}\label{eq:zero}
+                       \mexp{e^{X_z}F}=0 .
+\end{equation}
+\prooftext Choose the block multiplier in \eqref{eq:local} equal to
+\(\omega I\) in direction \(i\) and the identity elsewhere. Use
+\(e^{\beta(H_{A_z}-K_z)}F\) as the test, separating its real and
+imaginary parts. The weight simplifies to \(e^{-\beta K_z}\) on both
+sides. The equality is \(\alpha\mexp{e^{X_z}F}=\mexp{e^{X_z}F}\).
+Cancel the nonzero scalar \(\alpha-1\).\done
+\par
+This cancellation divides no upper bound by \(|1-\omega|\). It is
+the reason this step has no loss as \(k\) grows.
+\newpage
+\section{The moment induction}
+One might try to expand the entire interaction and enumerate surfaces.
+A smaller induction suffices. We keep every power of the local tilt,
+allowing the link to change when passing to the constant term.
+Write \(r=\log 2\), so \(q=6\beta/r\). The elementary estimates
+\[
+ \log(393/392)\le1/392,\qquad
+ \log2=2\sum_{j\ge0}\frac{(1/3)^{2j+1}}{2j+1}
+ >2(1/3+1/81)=56/81
+\]
+give \(0<q\le (3/784)(81/56)<1/180\). In particular \(|X_z|\le r\).
+\result{R10}{Center.charge_moments}{Uniform tilted moments}
+For every \(n\le |S|\), every \(F\) charged on \(S\), every base \(z\)
+and every integer \(h\ge0\),
+\begin{equation}\label{eq:moments}
+                  |\mexp{X_z^h F}|\le r^h q^n .
+\end{equation}
+\prooftext Induct on \(n\) with all other arguments free. At zero,
+use \(|F|\le1\) and \(|X_z|\le r\). Assume the estimate at \(n\),
+and suppose \(|S|\ge n+1\).
+\lead{Positive powers first}
+In \(X_z^{h+1}F\) expand one copy of \(X_z\) into the six incident
+scores. Each score is \((L+\overline L)/2\) for the corresponding
+normalized word. Theorem~29 gives at least \(n\) remaining cells for
+each product test. Apply the induction hypothesis to power \(h\) at
+the same link. The half sum costs one, whence
+\[
+ |\mexp{X_z^{h+1}F}|\le6\beta\,r^h q^n=r^{h+1}q^{n+1}.
+\]
+\lead{Then the constant term}
+If \(F=0\) the result holds. Otherwise use Theorem~28 to find a
+link \(y\) with nontrivial eigenvalue. Equation~\eqref{eq:zero} at
+\(y\) gives
+\[
+ |\mexp F|
+ \le\sum_{\ell=1}^{\infty}\frac{|\mexp{X_y^\ell F}|}{\ell!}
+ \le q^{n+1}\sum_{\ell=1}^{\infty}\frac{r^\ell}{\ell!}
+ =q^{n+1}.
+\]
+Termwise integration follows from the summable uniform majorant
+\(r^\ell/\ell!\). Every positive power at \(y\) was already bounded at
+level \(n+1\). The choice \(e^r-1=1\) leaves the prefactor unchanged.
+This proves the induction without a circular estimate.\done
+\result{R10}{DLR.rectangle_power}{Power bound}
+For every coordinate rectangle, \(|\mu[W_R]|\le q^{ab}\).
+\prooftext Use Theorem~27 and \eqref{eq:moments} at \(n=ab,h=0\).
+If a side vanishes the walk retraces itself, so \(W_R=1\) and the
+bound is exact. Theorem~18 gives the same inequality in every signed
+frame.\done
+\newpage
+\section{String tension bound and a nonzero example}\label{sec:positive}
+\result{R10}{stringTension_lower}{Exponent in lattice units}
+The exponent \(\sigma(\beta)=-\log(6\beta/\log2)\) is at least five
+throughout the window, including \(\beta=\beta_*\).
+\prooftext The previous estimates give \(-\log q\ge\log180\).
+In the exponential series for \(e\), the tail starting with \(1/4!\)
+is bounded by \(5/96\) by a geometric comparison. Thus \(e<11/4\)
+and \(e^5<(11/4)^5<180\).\done
+\result{R10}{DLR.unit_rectangle_positive}{Strict unit mean}
+For every base and pair of distinct axes, \(\re\mu[W_{1\times1}]>0\).
+\prooftext At a fixed link, each of the six incident complex plaquette
+words has single link exponent \(1\) or \(-1\). Both phases differ
+from one, also when \(k=2\). Apply Theorem~30, take real parts and sum.
+Then
+\[
+ \mexp{e^{-\beta K_z}K_z}=0,\qquad
+ \mexp{K_z}=\mexp{(1-e^{-\beta K_z})K_z}>0 .
+\]
+The integrand on the right is nonnegative for either sign of \(K_z\).
+It is continuous, local and positive at the identity field where
+\(K_z=6\), so local support gives strict positivity. By Theorems~17
+and 18 all six real means equal the desired one.\done
+\result{R10}{su3_area_law}{Three colors at the endpoint}
+For \(k=3,\ \beta=\beta_*\) the same unique hypercubic limit has
+\(|\mu[W_R]|\le e^{-5ab}\). The mixed unit square \(W\) has strictly
+positive real mean and \(\mu[|W-\mu[W]|^2]>0\).
+\prooftext Apply Theorems~32--34 and take \(c=\mu[W]\) in
+Theorem~22. The endpoint is positive since \(393>392\).\done
+\lead{Proof of Theorem 1}
+Use Theorems~9 and 16 for the single law, Theorem~17 for its symmetry
+and Theorems~19--25 for its physical system. Theorem~32 and
+\(q^{ab}=\exp(-\sigma(\beta)ab)\) give \eqref{eq:area} with
+Theorem~33. Theorem~34 supplies the strict lower statement.\done
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Rectangle & Perimeter & Area & Bound on \(|\mu[W_R]|\)\\
+\midrule
+Mixed \(1\times1\) & 4 & 1 & \(1/180\)\\
+Spatial \(7\times1\) & 16 & 7 & \(e^{-35}\)\\
+Spatial \(4\times4\) & 16 & 16 & \(e^{-80}\)\\
+Time reflected \(2\times3\) & 10 & 6 & \(180^{-6}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bounds apply at every base. We obtain neither a matching large
+loop lower bound nor strict positivity for general sizes.
+\newpage
+\section{Comparison and formal evidence}
+\lead{Other routes to decay}
+Chatterjee relates confinement to unbroken center symmetry and gives
+a correlation criterion under boundary conditions \cite{chat}. Our
+rectangle proof uses the center directly on charged tests. It needs
+the local identity but no correlation criterion. In particular,
+a sheet labels crossings even though the law need not be sheet
+invariant. Shen, Zhu and Zhu obtain strong coupling results from
+Langevin dynamics \cite{shen}. With rank \(k\), a convention
+\(k\beta'\re\tr P\) gives \(\beta=k^2\beta'\) in our notation.
+Numerical intervals require this conversion. Cao, Nissim and Sheffield
+use loop equations for \(\mathrm U(N)\) \cite{cao}. The scalar twists
+here belong to the finite center of \(\G\).
+\lead{What was formalized}
+Lean 4 and Mathlib provide the logic and mathematical library
+\cite{lean,mathlib}. For wider context on formalization in physics
+see \cite{hep}. The four revisions are successive commits in one
+history. Each theorem heading carries its source revision. The
+cumulative endpoint is \code{sun_3d_area_law} in the namespace
+\code{YangMills.OS.SpatialGraph}. The number three counts spatial axes.
+\begin{center}
+\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Key & Git prefix & Modules & Theorems in this paper\\
+\midrule
+R7 & \code{5a697c5} &165& 2, 7, 8, 13--16, 19\\
+R8 & \code{a0fb0b0} &179& 3--6, 9--12\\
+R9 & \code{7388977} &189& 17, 18, 20--25\\
+R10& \code{654580a}&198& 1, 26--35\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Correspondence}
+The prose specializes general lemmas to the standing assumptions.
+The formal \code{Limit} records weak convergence, symmetries,
+reflection bounds and a quantitative variance witness.
+\code{EuclideanOS} packages results stated separately here. The
+argument for Theorem~7 retains R8's sharper activity. The discussion
+of high energies uses a direct conditional comparison in the identified
+law. The formal proof first compares the periodic Perron factors.
+For the Hamiltonian the text uses spectral calculus notation. The
+formal witnesses include the semigroup and strong generator identities.
+The proof of Theorem~1 combines theorems whose additional consequences,
+including Theorem~10, can be applied to its DLR witness.
+\lead{Data and code availability}
+The accompanying archive contains the full hashes and a
+statement concordance in \code{STATEMENT_CONCORDANCE.md}.
+Each directory under \code{lean/} contains the corresponding entry
+module, all project imports and dependency pins. The \code{verify/}
+directory includes printed types, definitions, axiom reports and exact
+finite checks. External dependencies include Lean 4.29.0-rc6, a release
+candidate, and the Mathlib revision in the manifest. The review corollary
+\code{WilsonReview.commonLaw} in \code{verify/Joint.lean} applies
+the exhaustion, covariance and power bounds to the R10 witness.
+The kernel checks formal declarations. The translation to mathematical prose remains
+subject to review.
+\newpage
+\markboth{References}{}
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{4pt}
+\bibitem{wilson} K.~G. Wilson.
+Confinement of quarks. \emph{Physical Review D} \textbf{10} (1974),
+2445--2459. \doi{10.1103/PhysRevD.10.2445}.
+\bibitem{seiler78} K. Osterwalder and E. Seiler.
+Gauge field theories on a lattice. \emph{Annals of Physics} \textbf{110}
+(1978), 440--471. \doi{10.1016/0003-4916(78)90039-8}.
+\bibitem{seiler82} E. Seiler.
+\emph{Gauge Theories as a Problem of Constructive Quantum Field Theory
+and Statistical Mechanics}. Lecture Notes in Physics \textbf{159}.
+Springer, Berlin, 1982. \doi{10.1007/3-540-11559-5}.
+\bibitem{os} K. Osterwalder and R. Schrader.
+Axioms for Euclidean Green's functions.
+\emph{Communications in Mathematical Physics} \textbf{31} (1973),
+83--112. \href{https://projecteuclid.org/euclid.cmp/1103858969}{Project Euclid}.
+\bibitem{luscher} M. Lüscher.
+Construction of a selfadjoint, strictly positive transfer matrix for
+Euclidean lattice gauge theories. \emph{Communications in Mathematical
+Physics} \textbf{54} (1977), 283--292. \doi{10.1007/BF01614090}.
+\bibitem{fs} J. Fröhlich and T. Spencer.
+Massless phases and symmetry restoration in abelian gauge theories and
+spin systems. \emph{Communications in Mathematical Physics}
+\textbf{83} (1982), 411--454. \doi{10.1007/BF01213610}.
+\bibitem{georgii} H.-O. Georgii.
+\emph{Gibbs Measures and Phase Transitions}, second edition.
+De Gruyter, Berlin, 2011. \doi{10.1515/9783110250329}.
+\bibitem{maes} J. van den Berg and C. Maes.
+Disagreement percolation in the study of Markov fields.
+\emph{Annals of Probability} \textbf{22} (1994), 749--763.
+\doi{10.1214/aop/1176988728}.
+\bibitem{chat} S. Chatterjee.
+A probabilistic mechanism for quark confinement.
+\emph{Communications in Mathematical Physics} \textbf{385} (2021),
+1007--1039. \doi{10.1007/s00220-021-04086-y}.
+\bibitem{shen} H. Shen, R. Zhu and X. Zhu.
+A stochastic analysis approach to lattice Yang--Mills at strong coupling.
+\emph{Communications in Mathematical Physics} \textbf{400} (2023),
+805--851. \doi{10.1007/s00220-022-04609-1}.
+\bibitem{cao} S. Cao, R. Nissim and S. Sheffield.
+Expanded regimes of area law for lattice Yang--Mills theories.
+Preprint, 2025. \arx{2505.16585}.
+\bibitem{lean} L. de Moura and S. Ullrich.
+The Lean 4 theorem prover and programming language.
+In \emph{Automated Deduction, CADE 28}, Lecture Notes in Computer Science
+\textbf{12699}, Springer, 2021, 625--635.
+\doi{10.1007/978-3-030-79876-5_37}.
+\bibitem{mathlib} The mathlib Community.
+The Lean mathematical library. In \emph{Certified Programs and Proofs},
+CPP 2020, ACM, 2020. \doi{10.1145/3372885.3373824}.
+\bibitem{hep} J. Tooby-Smith.
+HepLean: Digitalising high energy physics.
+\emph{Computer Physics Communications} \textbf{308} (2025),
+109457. \doi{10.1016/j.cpc.2024.109457}.
+\bibitem{clay} Clay Mathematics Institute.
+\href{https://www.claymath.org/millennium/yang-mills-the-maths-gap/}{Yang--Mills
+and the mass gap}. Millennium Prize Problems. See the official problem
+description by A. Jaffe and E. Witten.
+\end{thebibliography}
+\end{document}

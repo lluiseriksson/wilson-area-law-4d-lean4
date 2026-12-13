@@ -1,0 +1,9 @@
+import YangMills.OS.WilsonPeriodicDLR
+#check YangMills.OS.SpatialGraph.Thermo.resample_eq
+#check YangMills.OS.SpatialGraph.Thermo.dlr_iff_localLaw
+#check YangMills.OS.SpatialGraph.Thermo.specification_tower
+#check YangMills.OS.SpatialGraph.Thermo.DLR.conditional_integrable
+#check YangMills.OS.SpatialGraph.Thermo.unique_dlr
+#check YangMills.OS.SpatialGraph.Thermo.DLR.exhaustion
+#check YangMills.OS.SpatialGraph.Thermo.DLR.boundary_rate
+#check YangMills.OS.SpatialGraph.Thermo.DLR.rate_complex

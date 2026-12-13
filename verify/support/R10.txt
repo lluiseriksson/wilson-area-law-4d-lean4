@@ -1,0 +1,264 @@
+YangMills.OS.SpatialGraph.Thermo.norm_wilsonWord_le {k : ℕ} [NeZero k]
+  (ls : List YangMills.OS.SpatialGraph.Thermo.Letter) (w : YangMills.OS.SpatialGraph.Thermo.Config k) :
+  ‖(YangMills.OS.SpatialGraph.Thermo.wilsonWord k ls) w‖ ≤ 1
+YangMills.OS.SpatialGraph.Thermo.Center.link_twist {k : ℕ} [NeZero k] (i : YangMills.OS.SpatialGraph.Thermo.Axis)
+  (s : Set YangMills.OS.SpatialGraph.Thermo.Point) (w : YangMills.OS.SpatialGraph.Thermo.Config k)
+  (x : YangMills.OS.SpatialGraph.Thermo.Point) (d : YangMills.OS.SpatialGraph.Thermo.Axis) :
+  YangMills.OS.SpatialGraph.Thermo.linkAt (YangMills.OS.SpatialGraph.Thermo.Center.twist i s * w) x d =
+    YangMills.scalarCenterElement k ^ YangMills.OS.SpatialGraph.Thermo.Center.hit i s x d *
+      YangMills.OS.SpatialGraph.Thermo.linkAt w x d
+YangMills.OS.SpatialGraph.Thermo.Center.transport_twist {k : ℕ} [NeZero k] (i : YangMills.OS.SpatialGraph.Thermo.Axis)
+  (s : Set YangMills.OS.SpatialGraph.Thermo.Point) (w : YangMills.OS.SpatialGraph.Thermo.Config k)
+  (ls : List YangMills.OS.SpatialGraph.Thermo.Letter) :
+  YangMills.OS.SpatialGraph.Thermo.transport ls (YangMills.OS.SpatialGraph.Thermo.Center.twist i s * w) =
+    YangMills.scalarCenterElement k ^ YangMills.OS.SpatialGraph.Thermo.Center.flux i s ls *
+      YangMills.OS.SpatialGraph.Thermo.transport ls w
+YangMills.OS.SpatialGraph.Thermo.Center.word_twist {k : ℕ} [NeZero k] (i : YangMills.OS.SpatialGraph.Thermo.Axis)
+  (s : Set YangMills.OS.SpatialGraph.Thermo.Point) (w : YangMills.OS.SpatialGraph.Thermo.Config k)
+  (ls : List YangMills.OS.SpatialGraph.Thermo.Letter) :
+  (YangMills.OS.SpatialGraph.Thermo.wilsonWord k ls) (YangMills.OS.SpatialGraph.Thermo.Center.twist i s * w) =
+    YangMills.rootOfUnity k ^ YangMills.OS.SpatialGraph.Thermo.Center.flux i s ls *
+      (YangMills.OS.SpatialGraph.Thermo.wilsonWord k ls) w
+YangMills.OS.SpatialGraph.Thermo.Center.square_flux (i d : YangMills.OS.SpatialGraph.Thermo.Axis) (hd : d ≠ i)
+  (s : Set YangMills.OS.SpatialGraph.Thermo.Point) (x : YangMills.OS.SpatialGraph.Thermo.Point) :
+  YangMills.OS.SpatialGraph.Thermo.Center.flux i s (YangMills.OS.SpatialGraph.Thermo.Center.square x i d) =
+    YangMills.OS.SpatialGraph.Thermo.Center.hit i s x i -
+      YangMills.OS.SpatialGraph.Thermo.Center.hit i s (x + YangMills.OS.SpatialGraph.Thermo.basis d) i
+YangMills.OS.SpatialGraph.Thermo.Center.square_misses (i j d : YangMills.OS.SpatialGraph.Thermo.Axis) (hd : d ≠ i)
+  (x : YangMills.OS.SpatialGraph.Thermo.Point) (p : YangMills.OS.SpatialGraph.Thermo.Center.Cell)
+  (hp : p ≠ YangMills.OS.SpatialGraph.Thermo.Center.projection i j x) :
+  YangMills.OS.SpatialGraph.Thermo.Center.flux i (YangMills.OS.SpatialGraph.Thermo.Center.sheet i j p)
+      (YangMills.OS.SpatialGraph.Thermo.Center.square x i d) =
+    0
+YangMills.OS.SpatialGraph.Thermo.Center.square_score {k : ℕ} [NeZero k] (w : YangMills.OS.SpatialGraph.Thermo.Config k)
+  (x : YangMills.OS.SpatialGraph.Thermo.Point) (i d : YangMills.OS.SpatialGraph.Thermo.Axis) (hd : d ≠ i) :
+  YangMills.OS.SpatialGraph.Thermo.faceScore w x i d =
+    ((YangMills.OS.SpatialGraph.Thermo.wilsonWord k (YangMills.OS.SpatialGraph.Thermo.Center.square x i d)) w).re
+YangMills.OS.SpatialGraph.Thermo.Center.word_eigen {k : ℕ} [NeZero k] (i : YangMills.OS.SpatialGraph.Thermo.Axis)
+  (ls : List YangMills.OS.SpatialGraph.Thermo.Letter) :
+  YangMills.OS.SpatialGraph.Thermo.Center.EigenTest i ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k ls)
+YangMills.OS.SpatialGraph.Thermo.Center.Charged.detect {k : ℕ} [NeZero k] {i j : YangMills.OS.SpatialGraph.Thermo.Axis}
+  {S : Finset YangMills.OS.SpatialGraph.Thermo.Center.Cell} {F : YangMills.OS.SpatialGraph.Thermo.Config k → ℂ}
+  (hf : YangMills.OS.SpatialGraph.Thermo.Center.Charged i j S F) (hk : 2 ≤ k) (hs : S.Nonempty)
+  {w : YangMills.OS.SpatialGraph.Thermo.Config k} (hw : F w ≠ 0) :
+  ∃ z c,
+    c ≠ 1 ∧
+      ∀ (v : YangMills.OS.SpatialGraph.Thermo.Config k),
+        F (YangMills.OS.SpatialGraph.Thermo.Center.twist i {z} * v) = c * F v
+YangMills.OS.SpatialGraph.Thermo.Center.Charged.face {k : ℕ} [NeZero k] {i j : YangMills.OS.SpatialGraph.Thermo.Axis}
+  {S : Finset YangMills.OS.SpatialGraph.Thermo.Center.Cell} {F : YangMills.OS.SpatialGraph.Thermo.Config k → ℂ}
+  (hf : YangMills.OS.SpatialGraph.Thermo.Center.Charged i j S F) (y : YangMills.OS.SpatialGraph.Thermo.Point)
+  {d : YangMills.OS.SpatialGraph.Thermo.Axis} (hd : d ≠ i) :
+  have W := YangMills.OS.SpatialGraph.Thermo.wilsonWord k (YangMills.OS.SpatialGraph.Thermo.Center.square y i d);
+  (YangMills.OS.SpatialGraph.Thermo.Center.Charged i j
+      (S.erase (YangMills.OS.SpatialGraph.Thermo.Center.projection i j y)) fun w => F w * W w) ∧
+    YangMills.OS.SpatialGraph.Thermo.Center.Charged i j
+      (S.erase (YangMills.OS.SpatialGraph.Thermo.Center.projection i j y)) fun w => F w * (starRingEnd ℂ) (W w)
+YangMills.OS.SpatialGraph.Thermo.Center.incident_bound {k : ℕ} [NeZero k] (i : YangMills.OS.SpatialGraph.Thermo.Axis)
+  (z : YangMills.OS.SpatialGraph.Thermo.Point) (w : YangMills.OS.SpatialGraph.Thermo.Config k) :
+  |YangMills.OS.SpatialGraph.Thermo.Center.incidentAction i z w| ≤ 6
+YangMills.OS.SpatialGraph.Thermo.Center.incident_change {k : ℕ} [NeZero k] (i : YangMills.OS.SpatialGraph.Thermo.Axis)
+  (z : YangMills.OS.SpatialGraph.Thermo.Point) (w : YangMills.OS.SpatialGraph.Thermo.Config k) :
+  have v := YangMills.OS.SpatialGraph.Thermo.Center.twist i {z} * w;
+  YangMills.OS.SpatialGraph.Thermo.energy (YangMills.OS.SpatialGraph.Thermo.roots z) v -
+      YangMills.OS.SpatialGraph.Thermo.Center.incidentAction i z v =
+    YangMills.OS.SpatialGraph.Thermo.energy (YangMills.OS.SpatialGraph.Thermo.roots z) w -
+      YangMills.OS.SpatialGraph.Thermo.Center.incidentAction i z w
+YangMills.OS.SpatialGraph.Thermo.Center.incident_tilt {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.SpatialGraph.Thermo.LocalLaw β μ) (i : YangMills.OS.SpatialGraph.Thermo.Axis)
+  (z : YangMills.OS.SpatialGraph.Thermo.Point) {F : YangMills.OS.SpatialGraph.Thermo.Config k → ℝ} (hf : Continuous F) :
+  (YangMills.OS.TwoSided.expect μ fun w =>
+      Real.exp (-(β * YangMills.OS.SpatialGraph.Thermo.Center.incidentAction i z w)) *
+        F (YangMills.OS.SpatialGraph.Thermo.Center.twist i {z} * w)) =
+    YangMills.OS.TwoSided.expect μ fun w =>
+      Real.exp (-(β * YangMills.OS.SpatialGraph.Thermo.Center.incidentAction i z w)) * F w
+YangMills.OS.SpatialGraph.Thermo.Center.tilt_zero {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.SpatialGraph.Thermo.LocalLaw β μ) {i : YangMills.OS.SpatialGraph.Thermo.Axis}
+  {z : YangMills.OS.SpatialGraph.Thermo.Point} {F : YangMills.OS.SpatialGraph.Thermo.Config k → ℂ} (hf : Continuous F)
+  {c : ℂ} (hc : c ≠ 1)
+  (he :
+    ∀ (w : YangMills.OS.SpatialGraph.Thermo.Config k),
+      F (YangMills.OS.SpatialGraph.Thermo.Center.twist i {z} * w) = c * F w) :
+  (YangMills.OS.SpatialGraph.Thermo.meanℂ μ fun w =>
+      Complex.exp (YangMills.OS.SpatialGraph.Thermo.Center.tilt β i z w) * F w) =
+    0
+YangMills.OS.SpatialGraph.Thermo.Center.tilt_series {X : Type} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X]
+  [BorelSpace X] {ν : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure ν] {F T : X → ℂ} (hf : Continuous F)
+  (ht : Continuous T) (hF : ∀ (x : X), ‖F x‖ ≤ 1) (hT : ∀ (x : X), ‖T x‖ ≤ Real.log 2)
+  (hz : ∫ (x : X), Complex.exp (T x) * F x ∂ν = 0) {R : ℝ}
+  (hm : ∀ (m : ℕ), 0 < m → ‖∫ (x : X), T x ^ m * F x ∂ν‖ ≤ Real.log 2 ^ m * R) : ‖∫ (x : X), F x ∂ν‖ ≤ R
+YangMills.OS.SpatialGraph.Thermo.Center.incident_moment {k : ℕ} [NeZero k]
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  {i j : YangMills.OS.SpatialGraph.Thermo.Axis} {F H : YangMills.OS.SpatialGraph.Thermo.Config k → ℂ}
+  {S : Finset YangMills.OS.SpatialGraph.Thermo.Center.Cell} {n : ℕ} {R : ℝ} (hh : Continuous H)
+  (hf : YangMills.OS.SpatialGraph.Thermo.Center.Charged i j S F) (hs : n + 1 ≤ S.card)
+  (ih :
+    ∀ {U : Finset YangMills.OS.SpatialGraph.Thermo.Center.Cell} {G : YangMills.OS.SpatialGraph.Thermo.Config k → ℂ},
+      n ≤ U.card →
+        YangMills.OS.SpatialGraph.Thermo.Center.Charged i j U G →
+          ‖YangMills.OS.SpatialGraph.Thermo.meanℂ μ fun w => H w * G w‖ ≤ R)
+  (z : YangMills.OS.SpatialGraph.Thermo.Point) :
+  ‖YangMills.OS.SpatialGraph.Thermo.meanℂ μ fun w =>
+        H w * F w * ↑(YangMills.OS.SpatialGraph.Thermo.Center.incidentAction i z w)‖ ≤
+    6 * R
+YangMills.OS.SpatialGraph.Thermo.Center.charge_moments {β : ℝ} {k : ℕ} [NeZero k]
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.SpatialGraph.Thermo.LocalLaw β μ) (hk : 2 ≤ k) (hb : 0 < β) (hw : β ≤ Real.log (393 / 392) / 4)
+  (i j : YangMills.OS.SpatialGraph.Thermo.Axis) (n : ℕ) {S : Finset YangMills.OS.SpatialGraph.Thermo.Center.Cell}
+  {F : YangMills.OS.SpatialGraph.Thermo.Config k → ℂ} (hs : n ≤ S.card)
+  (hf : YangMills.OS.SpatialGraph.Thermo.Center.Charged i j S F) (z : YangMills.OS.SpatialGraph.Thermo.Point) (m : ℕ) :
+  ‖YangMills.OS.SpatialGraph.Thermo.meanℂ μ fun w => YangMills.OS.SpatialGraph.Thermo.Center.tilt β i z w ^ m * F w‖ ≤
+    Real.log 2 ^ m * YangMills.OS.SpatialGraph.Thermo.areaFactor β ^ n
+YangMills.OS.SpatialGraph.Thermo.Center.charge_decay {β : ℝ} {k : ℕ} [NeZero k]
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  {i j : YangMills.OS.SpatialGraph.Thermo.Axis} {F : YangMills.OS.SpatialGraph.Thermo.Config k → ℂ}
+  {S : Finset YangMills.OS.SpatialGraph.Thermo.Center.Cell} (h : YangMills.OS.SpatialGraph.Thermo.LocalLaw β μ)
+  (hk : 2 ≤ k) (hb : 0 < β) (hw : β ≤ Real.log (393 / 392) / 4)
+  (hf : YangMills.OS.SpatialGraph.Thermo.Center.Charged i j S F) :
+  ‖YangMills.OS.SpatialGraph.Thermo.meanℂ μ F‖ ≤ YangMills.OS.SpatialGraph.Thermo.areaFactor β ^ S.card
+YangMills.OS.SpatialGraph.Thermo.areaFactor_pos {β : ℝ} (hb : 0 < β) : 0 < YangMills.OS.SpatialGraph.Thermo.areaFactor β
+YangMills.OS.SpatialGraph.Thermo.areaFactor_le {β : ℝ} (hw : β ≤ Real.log (393 / 392) / 4) :
+  YangMills.OS.SpatialGraph.Thermo.areaFactor β ≤ 1 / 180
+YangMills.OS.SpatialGraph.Thermo.stringTension_lower {β : ℝ} (hb : 0 < β) (hw : β ≤ Real.log (393 / 392) / 4) :
+  5 ≤ YangMills.OS.SpatialGraph.Thermo.stringTensionBound β
+YangMills.OS.SpatialGraph.Thermo.stringTension_pos {β : ℝ} (hb : 0 < β) (hw : β ≤ Real.log (393 / 392) / 4) :
+  0 < YangMills.OS.SpatialGraph.Thermo.stringTensionBound β
+YangMills.OS.SpatialGraph.Thermo.rectangle_unit (x : YangMills.OS.SpatialGraph.Thermo.Point)
+  (i j : YangMills.OS.SpatialGraph.Thermo.Axis) :
+  YangMills.OS.SpatialGraph.Thermo.rectangleWord x i j 1 1 = YangMills.OS.SpatialGraph.Thermo.Center.square x i j
+YangMills.OS.SpatialGraph.Thermo.rectangle_closed (x : YangMills.OS.SpatialGraph.Thermo.Point)
+  (i j : YangMills.OS.SpatialGraph.Thermo.Axis) (a b : ℕ) :
+  YangMills.OS.SpatialGraph.Thermo.Walks x x (YangMills.OS.SpatialGraph.Thermo.rectangleWord x i j a b)
+YangMills.OS.SpatialGraph.Thermo.rectangle_length (x : YangMills.OS.SpatialGraph.Thermo.Point)
+  (i j : YangMills.OS.SpatialGraph.Thermo.Axis) (a b : ℕ) :
+  (YangMills.OS.SpatialGraph.Thermo.rectangleWord x i j a b).length = 2 * (a + b)
+YangMills.OS.SpatialGraph.Thermo.rectangle_area (x : YangMills.OS.SpatialGraph.Thermo.Point)
+  (i j : YangMills.OS.SpatialGraph.Thermo.Axis) (a b : ℕ) :
+  (YangMills.OS.SpatialGraph.Thermo.rectangleCells x i j a b).card = a * b
+YangMills.OS.SpatialGraph.Thermo.Center.rectangle_flux (x : YangMills.OS.SpatialGraph.Thermo.Point)
+  {i j : YangMills.OS.SpatialGraph.Thermo.Axis} (hij : i ≠ j) (a b : ℕ)
+  {p : YangMills.OS.SpatialGraph.Thermo.Center.Cell}
+  (hp : p ∈ YangMills.OS.SpatialGraph.Thermo.rectangleCells x i j a b) :
+  YangMills.OS.SpatialGraph.Thermo.Center.flux i (YangMills.OS.SpatialGraph.Thermo.Center.sheet i j p)
+      (YangMills.OS.SpatialGraph.Thermo.rectangleWord x i j a b) =
+    1
+YangMills.OS.SpatialGraph.Thermo.Center.rectangle_charged {k : ℕ} [NeZero k]
+  (x : YangMills.OS.SpatialGraph.Thermo.Point) {i j : YangMills.OS.SpatialGraph.Thermo.Axis} (hij : i ≠ j) (a b : ℕ) :
+  YangMills.OS.SpatialGraph.Thermo.Center.Charged i j (YangMills.OS.SpatialGraph.Thermo.rectangleCells x i j a b)
+    ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k (YangMills.OS.SpatialGraph.Thermo.rectangleWord x i j a b))
+YangMills.OS.SpatialGraph.Thermo.DLR.rectangle_power {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.SpatialGraph.Thermo.DLR β μ) (hk : 2 ≤ k) (hb : 0 < β) (hw : β ≤ Real.log (393 / 392) / 4)
+  (x : YangMills.OS.SpatialGraph.Thermo.Point) {i j : YangMills.OS.SpatialGraph.Thermo.Axis} (hij : i ≠ j) (a b : ℕ) :
+  ‖YangMills.OS.SpatialGraph.Thermo.meanℂ μ
+        ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k (YangMills.OS.SpatialGraph.Thermo.rectangleWord x i j a b))‖ ≤
+    YangMills.OS.SpatialGraph.Thermo.areaFactor β ^ (a * b)
+YangMills.OS.SpatialGraph.Thermo.DLR.area_law {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.SpatialGraph.Thermo.DLR β μ) (hk : 2 ≤ k) (hb : 0 < β) (hw : β ≤ Real.log (393 / 392) / 4)
+  (x : YangMills.OS.SpatialGraph.Thermo.Point) {i j : YangMills.OS.SpatialGraph.Thermo.Axis} (hij : i ≠ j) (a b : ℕ) :
+  ‖YangMills.OS.SpatialGraph.Thermo.meanℂ μ
+        ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k (YangMills.OS.SpatialGraph.Thermo.rectangleWord x i j a b))‖ ≤
+    Real.exp (-YangMills.OS.SpatialGraph.Thermo.stringTensionBound β * ↑(a * b))
+YangMills.OS.SpatialGraph.Thermo.DLR.area_law_frame {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.SpatialGraph.Thermo.DLR β μ) (hk : 2 ≤ k) (hb : 0 < β) (hw : β ≤ Real.log (393 / 392) / 4)
+  (f : YangMills.OS.SpatialGraph.Thermo.LatticeFrame) (x : YangMills.OS.SpatialGraph.Thermo.Point)
+  {i j : YangMills.OS.SpatialGraph.Thermo.Axis} (hij : i ≠ j) (a b : ℕ) :
+  ‖YangMills.OS.SpatialGraph.Thermo.meanℂ μ
+        ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k
+            (List.map f.letter (YangMills.OS.SpatialGraph.Thermo.rectangleWord x i j a b)))‖ ≤
+    Real.exp (-YangMills.OS.SpatialGraph.Thermo.stringTensionBound β * ↑(a * b))
+YangMills.OS.SpatialGraph.Thermo.Center.incident_tilt_zero {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.SpatialGraph.Thermo.LocalLaw β μ) (hk : 2 ≤ k) (i : YangMills.OS.SpatialGraph.Thermo.Axis)
+  (z : YangMills.OS.SpatialGraph.Thermo.Point) :
+  (YangMills.OS.TwoSided.expect μ fun w =>
+      Real.exp (-(β * YangMills.OS.SpatialGraph.Thermo.Center.incidentAction i z w)) *
+        YangMills.OS.SpatialGraph.Thermo.Center.incidentAction i z w) =
+    0
+YangMills.OS.SpatialGraph.Thermo.Center.incident_positive {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.SpatialGraph.Thermo.DLR β μ) (hk : 2 ≤ k) (hb : 0 < β) (i : YangMills.OS.SpatialGraph.Thermo.Axis)
+  (z : YangMills.OS.SpatialGraph.Thermo.Point) :
+  0 < YangMills.OS.TwoSided.expect μ (YangMills.OS.SpatialGraph.Thermo.Center.incidentAction i z)
+YangMills.OS.SpatialGraph.Thermo.Center.square_mean {k : ℕ} [NeZero k]
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (hs : YangMills.OS.SpatialGraph.Thermo.Hypercubic μ) {i j d : YangMills.OS.SpatialGraph.Thermo.Axis} (hij : i ≠ j)
+  (hd : d ≠ i) (x y : YangMills.OS.SpatialGraph.Thermo.Point) :
+  YangMills.OS.SpatialGraph.Thermo.meanℂ μ
+      ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k (YangMills.OS.SpatialGraph.Thermo.Center.square y i d)) =
+    YangMills.OS.SpatialGraph.Thermo.meanℂ μ
+      ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k (YangMills.OS.SpatialGraph.Thermo.Center.square x i j))
+YangMills.OS.SpatialGraph.Thermo.Center.square_positive {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.SpatialGraph.Thermo.DLR β μ) (hs : YangMills.OS.SpatialGraph.Thermo.Hypercubic μ) (hk : 2 ≤ k)
+  (hb : 0 < β) (x : YangMills.OS.SpatialGraph.Thermo.Point) {i j : YangMills.OS.SpatialGraph.Thermo.Axis}
+  (hij : i ≠ j) :
+  0 <
+    (YangMills.OS.SpatialGraph.Thermo.meanℂ μ
+        ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k (YangMills.OS.SpatialGraph.Thermo.Center.square x i j))).re
+YangMills.OS.SpatialGraph.Thermo.DLR.unit_rectangle_positive {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.SpatialGraph.Thermo.DLR β μ) (hk : 2 ≤ k) (hb : 0 < β) (hw : β ≤ Real.log (393 / 392) / 4)
+  (x : YangMills.OS.SpatialGraph.Thermo.Point) {i j : YangMills.OS.SpatialGraph.Thermo.Axis} (hij : i ≠ j) :
+  0 <
+    (YangMills.OS.SpatialGraph.Thermo.meanℂ μ
+        ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k (YangMills.OS.SpatialGraph.Thermo.rectangleWord x i j 1 1))).re
+YangMills.OS.SpatialGraph.Thermo.mixed_rectangle :
+  YangMills.OS.SpatialGraph.Thermo.rectangleWord 0 (some 0) none 1 1 = YangMills.OS.SpatialGraph.Thermo.mixedSquare
+YangMills.OS.SpatialGraph.Thermo.areaEndpoint_pos : 0 < YangMills.OS.SpatialGraph.Thermo.areaEndpoint
+YangMills.OS.SpatialGraph.sun_3d_area_law {k : ℕ} [NeZero k] {β : ℝ} (hk : 2 ≤ k) (hb : 0 < β)
+  (hw : β ≤ Real.log (393 / 392) / 4) :
+  0 < YangMills.OS.SpatialGraph.Thermo.stringTensionBound β ∧
+    5 ≤ YangMills.OS.SpatialGraph.Thermo.stringTensionBound β ∧
+      ∃ μ,
+        ∃ (L : YangMills.OS.SpatialGraph.Thermo.Limit hb id μ),
+          YangMills.OS.SpatialGraph.Thermo.DLR β μ ∧
+            (∀ (ν : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)),
+                YangMills.OS.SpatialGraph.Thermo.DLR β ν ↔ ν = μ) ∧
+              YangMills.OS.SpatialGraph.Thermo.Hypercubic μ ∧
+                (∀ (x : YangMills.OS.SpatialGraph.Thermo.Point) (i j : YangMills.OS.SpatialGraph.Thermo.Axis),
+                    i ≠ j →
+                      ∀ (a b : ℕ),
+                        ‖YangMills.OS.SpatialGraph.Thermo.meanℂ μ
+                              ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k
+                                  (YangMills.OS.SpatialGraph.Thermo.rectangleWord x i j a b))‖ ≤
+                          Real.exp (-YangMills.OS.SpatialGraph.Thermo.stringTensionBound β * ↑(a * b))) ∧
+                  (∀ (x : YangMills.OS.SpatialGraph.Thermo.Point) (i j : YangMills.OS.SpatialGraph.Thermo.Axis),
+                      i ≠ j →
+                        0 <
+                          (YangMills.OS.SpatialGraph.Thermo.meanℂ μ
+                              ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k
+                                  (YangMills.OS.SpatialGraph.Thermo.rectangleWord x i j 1 1))).re) ∧
+                    ∃ H x x_1, ∃ (x_2 : CompleteSpace H), ∃ A, YangMills.OS.SpatialGraph.Thermo.EuclideanOS A L
+YangMills.OS.SpatialGraph.su3_area_law :
+  0 < YangMills.OS.SpatialGraph.Thermo.areaEndpoint ∧
+    5 ≤ YangMills.OS.SpatialGraph.Thermo.stringTensionBound YangMills.OS.SpatialGraph.Thermo.areaEndpoint ∧
+      ∃ μ,
+        ∃ (_ : YangMills.OS.SpatialGraph.Thermo.Limit YangMills.OS.SpatialGraph.Thermo.areaEndpoint_pos id μ),
+          YangMills.OS.SpatialGraph.Thermo.DLR YangMills.OS.SpatialGraph.Thermo.areaEndpoint μ ∧
+            (∀ (ν : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config 3)),
+                YangMills.OS.SpatialGraph.Thermo.DLR YangMills.OS.SpatialGraph.Thermo.areaEndpoint ν ↔ ν = μ) ∧
+              YangMills.OS.SpatialGraph.Thermo.Hypercubic μ ∧
+                0 <
+                    (YangMills.OS.SpatialGraph.Thermo.meanℂ μ
+                        ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord 3
+                            YangMills.OS.SpatialGraph.Thermo.mixedSquare)).re ∧
+                  (0 <
+                      YangMills.OS.TwoSided.expect μ fun w =>
+                        ‖(YangMills.OS.SpatialGraph.Thermo.wilsonWord 3 YangMills.OS.SpatialGraph.Thermo.mixedSquare)
+                                w -
+                              YangMills.OS.SpatialGraph.Thermo.meanℂ μ
+                                ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord 3
+                                    YangMills.OS.SpatialGraph.Thermo.mixedSquare)‖ ^
+                          2) ∧
+                    ∀ (x : YangMills.OS.SpatialGraph.Thermo.Point) (i j : YangMills.OS.SpatialGraph.Thermo.Axis),
+                      i ≠ j →
+                        ∀ (a b : ℕ),
+                          ‖YangMills.OS.SpatialGraph.Thermo.meanℂ μ
+                                ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord 3
+                                    (YangMills.OS.SpatialGraph.Thermo.rectangleWord x i j a b))‖ ≤
+                            Real.exp (-5 * ↑(a * b))

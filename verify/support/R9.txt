@@ -1,0 +1,194 @@
+YangMills.OS.SpatialGraph.Thermo.twice_action {k : ℕ} [NeZero k] (w : YangMills.OS.SpatialGraph.Thermo.Config k)
+  (x : YangMills.OS.SpatialGraph.Thermo.Point) :
+  2 * YangMills.OS.SpatialGraph.Thermo.action x w = ∑ i, ∑ j, YangMills.OS.SpatialGraph.Thermo.faceScore w x i j
+YangMills.OS.SpatialGraph.Thermo.action_permute {k : ℕ} [NeZero k]
+  (p : Equiv.Perm YangMills.OS.SpatialGraph.Thermo.Axis) (w : YangMills.OS.SpatialGraph.Thermo.Config k)
+  (x : YangMills.OS.SpatialGraph.Thermo.Point) :
+  YangMills.OS.SpatialGraph.Thermo.action x (YangMills.OS.SpatialGraph.Thermo.permuteField p w) =
+    YangMills.OS.SpatialGraph.Thermo.action ((YangMills.OS.SpatialGraph.Thermo.permutePoint p) x) w
+YangMills.OS.SpatialGraph.Thermo.LocalLaw.permute {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.SpatialGraph.Thermo.LocalLaw β μ) (p : Equiv.Perm YangMills.OS.SpatialGraph.Thermo.Axis) :
+  YangMills.OS.SpatialGraph.Thermo.LocalLaw β (μ.map ⋯)
+YangMills.OS.SpatialGraph.Thermo.DLR.permutation {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.SpatialGraph.Thermo.DLR β μ) (hb : 0 < β) (hw : β ≤ Real.log (393 / 392) / 4)
+  (p : Equiv.Perm YangMills.OS.SpatialGraph.Thermo.Axis) :
+  MeasureTheory.MeasurePreserving (YangMills.OS.SpatialGraph.Thermo.permuteField p) ↑μ ↑μ
+YangMills.OS.SpatialGraph.Thermo.timeMirror_preserving {k : ℕ} [NeZero k]
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.TwoSided.Massive μ) :
+  MeasureTheory.MeasurePreserving YangMills.OS.SpatialGraph.Thermo.timeMirror ↑μ ↑μ
+YangMills.OS.SpatialGraph.Thermo.link_motion {k : ℕ} (a : YangMills.OS.SpatialGraph.Thermo.Point)
+  (p : Equiv.Perm YangMills.OS.SpatialGraph.Thermo.Axis) (s : Finset YangMills.OS.SpatialGraph.Thermo.Axis)
+  (w : YangMills.OS.SpatialGraph.Thermo.Config k) (x : YangMills.OS.SpatialGraph.Thermo.Point)
+  (i : YangMills.OS.SpatialGraph.Thermo.Axis) :
+  have y := (YangMills.OS.SpatialGraph.Thermo.permutePoint p) (YangMills.OS.SpatialGraph.Thermo.mirrorPoint s x) + a;
+  YangMills.OS.SpatialGraph.Thermo.linkAt (YangMills.OS.SpatialGraph.Thermo.motion a p s w) x i =
+    if i ∈ s then (YangMills.OS.SpatialGraph.Thermo.linkAt w (y - YangMills.OS.SpatialGraph.Thermo.basis (p i)) (p i))⁻¹
+    else YangMills.OS.SpatialGraph.Thermo.linkAt w y (p i)
+YangMills.OS.SpatialGraph.Thermo.Limit.mirrors {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {φ : ℕ → ℕ}
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) (hw : β ≤ Real.log (393 / 392) / 4)
+  (s : Finset YangMills.OS.SpatialGraph.Thermo.Axis) :
+  MeasureTheory.MeasurePreserving (YangMills.OS.SpatialGraph.Thermo.mirrorField s) ↑μ ↑μ
+YangMills.OS.SpatialGraph.Thermo.Limit.hypercubic {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {φ : ℕ → ℕ}
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) (hw : β ≤ Real.log (393 / 392) / 4) :
+  YangMills.OS.SpatialGraph.Thermo.Hypercubic μ
+YangMills.OS.SpatialGraph.Thermo.DLR.hypercubic {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.SpatialGraph.Thermo.DLR β μ) (hk : 2 ≤ k) (hb : 0 < β) (hw : β ≤ Real.log (393 / 392) / 4) :
+  YangMills.OS.SpatialGraph.Thermo.Hypercubic μ
+YangMills.OS.SpatialGraph.Thermo.LatticeFrame.field_shift (b : YangMills.OS.SpatialGraph.Thermo.LatticeFrame) {k : ℕ}
+  (w : YangMills.OS.SpatialGraph.Thermo.Config k) (z : YangMills.OS.SpatialGraph.Thermo.Point) :
+  b.field (YangMills.OS.SpatialGraph.Thermo.spacetimeShift (b.displacement z) w) =
+    YangMills.OS.SpatialGraph.Thermo.spacetimeShift z (b.field w)
+YangMills.OS.SpatialGraph.Thermo.LatticeFrame.transport_map (b : YangMills.OS.SpatialGraph.Thermo.LatticeFrame) {k : ℕ}
+  (w : YangMills.OS.SpatialGraph.Thermo.Config k) (ls : List YangMills.OS.SpatialGraph.Thermo.Letter) :
+  YangMills.OS.SpatialGraph.Thermo.transport (List.map b.letter ls) w =
+    YangMills.OS.SpatialGraph.Thermo.transport ls (b.field w)
+YangMills.OS.SpatialGraph.Thermo.LatticeFrame.word_mean (b : YangMills.OS.SpatialGraph.Thermo.LatticeFrame) {k : ℕ}
+  [NeZero k] {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.SpatialGraph.Thermo.Hypercubic μ) (ls : List YangMills.OS.SpatialGraph.Thermo.Letter) :
+  YangMills.OS.SpatialGraph.Thermo.meanℂ μ ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k (List.map b.letter ls)) =
+    YangMills.OS.SpatialGraph.Thermo.meanℂ μ ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k ls)
+YangMills.OS.SpatialGraph.Thermo.LatticeFrame.pairing_reflected {k : ℕ} [NeZero k]
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (b : YangMills.OS.SpatialGraph.Thermo.LatticeFrame) (h : YangMills.OS.SpatialGraph.Thermo.Hypercubic μ)
+  (f g : YangMills.OS.SpatialGraph.Thermo.Test k) (n : ℕ) :
+  b.pairing μ f g 0 n = YangMills.OS.TwoSided.reflected μ f g n
+YangMills.OS.SpatialGraph.Thermo.DLR.mixing {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {ι : Type} {l : Filter ι}
+  {z : ι → YangMills.OS.SpatialGraph.Thermo.Point} (h : YangMills.OS.SpatialGraph.Thermo.DLR β μ) (hb : 0 < β)
+  (hw : β ≤ Real.log (393 / 392) / 4)
+  (hz : Filter.Tendsto (fun i => YangMills.OS.SpatialGraph.Thermo.length₁ (z i)) l Filter.atTop)
+  (F G : C(YangMills.OS.SpatialGraph.Thermo.Config k, ℝ)) :
+  Filter.Tendsto
+    (fun i => YangMills.OS.TwoSided.expect μ fun w => F w * G (YangMills.OS.SpatialGraph.Thermo.spacetimeShift (z i) w))
+    l (nhds (YangMills.OS.TwoSided.expect μ ⇑F * YangMills.OS.TwoSided.expect μ ⇑G))
+YangMills.OS.SpatialGraph.Thermo.Reconstruction.joint_pair {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H)
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) (f g : ↥(YangMills.OS.SpatialGraph.Thermo.physical k))
+  (a : YangMills.OS.Lattice 3) (n : ℕ) :
+  inner ℂ ((A.J L) f) (((A.system L).euclidean (a, ↑n)) ((A.J L) g)) =
+    ↑(YangMills.OS.TwoSided.expect μ fun w =>
+        (YangMills.OS.SpatialGraph.Thermo.pastTest ↑f) w *
+          (YangMills.OS.SpatialGraph.Thermo.futureTest ↑g) (YangMills.OS.SpatialGraph.Thermo.spacetimeShift (a, ↑n) w))
+YangMills.OS.SpatialGraph.Thermo.Reconstruction.joint_covariance {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H)
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) (f g : ↥(YangMills.OS.SpatialGraph.Thermo.physical k))
+  (a : YangMills.OS.Lattice 3) (n : ℕ) :
+  inner ℂ ((A.J L) f) (((A.system L).euclidean (a, ↑n)) ((A.J L) g)) -
+      inner ℂ ((A.J L) f) (YangMills.OS.osVacuum (A.system L).toOSData) *
+        inner ℂ (YangMills.OS.osVacuum (A.system L).toOSData) ((A.J L) g) =
+    ↑(YangMills.OS.SpatialGraph.Thermo.covariance μ (YangMills.OS.SpatialGraph.Thermo.pastTest ↑f)
+        (YangMills.OS.SpatialGraph.Thermo.futureTest ↑g) (a, ↑n))
+YangMills.OS.SpatialGraph.Thermo.Reconstruction.joint_rate {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H)
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) (hw : β ≤ Real.log (393 / 392) / 4)
+  (f g : ↥(YangMills.OS.SpatialGraph.Thermo.physical k)) {P Q : Finset YangMills.OS.SpatialGraph.Thermo.Point}
+  (hp : YangMills.OS.SpatialGraph.Thermo.OnSites P ⇑(YangMills.OS.SpatialGraph.Thermo.pastTest ↑f))
+  (hq : YangMills.OS.SpatialGraph.Thermo.OnSites Q ⇑(YangMills.OS.SpatialGraph.Thermo.futureTest ↑g))
+  (a : YangMills.OS.Lattice 3) (n : ℕ) :
+  ‖inner ℂ ((A.J L) f) (((A.system L).euclidean (a, ↑n)) ((A.J L) g)) -
+        inner ℂ ((A.J L) f) (YangMills.OS.osVacuum (A.system L).toOSData) *
+          inner ℂ (YangMills.OS.osVacuum (A.system L).toOSData) ((A.J L) g)‖ ≤
+    2 * ‖YangMills.OS.SpatialGraph.Thermo.pastTest ↑f‖ * ‖YangMills.OS.SpatialGraph.Thermo.futureTest ↑g‖ * ↑P.card *
+        Real.exp
+          (YangMills.OS.SpatialGraph.Thermo.decayRate β *
+            (↑(YangMills.OS.SpatialGraph.Thermo.radius Q) + ↑(YangMills.OS.SpatialGraph.Thermo.radius P) + 1)) *
+      Real.exp (-↑(YangMills.OS.SpatialGraph.Thermo.length₁ (a, ↑n)) / YangMills.OS.SpatialGraph.Thermo.lengthBound β)
+YangMills.OS.SpatialGraph.Thermo.Reconstruction.frame_pair {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H)
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) (hw : β ≤ Real.log (393 / 392) / 4)
+  (b : YangMills.OS.SpatialGraph.Thermo.LatticeFrame) (f g : ↥(YangMills.OS.SpatialGraph.Thermo.physical k))
+  (a : YangMills.OS.Lattice 3) (n : ℕ) :
+  inner ℂ ((A.J L) f) (((A.system L).euclidean (a, ↑n)) ((A.J L) g)) = ↑(b.pairing μ (↑f) (↑g) a n)
+YangMills.OS.SpatialGraph.Thermo.Reconstruction.frame_link_pair {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H)
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) (hw : β ≤ Real.log (393 / 392) / 4)
+  (b : YangMills.OS.SpatialGraph.Thermo.LatticeFrame) (f g : YangMills.OS.SpatialGraph.Thermo.Test k)
+  (a : YangMills.OS.Lattice 3) (n : ℕ) :
+  inner ℂ ((A.link L) f) (((A.system L).euclidean (a, ↑n)) ((A.link L) g)) = ↑(b.pairing μ f g a (n + 1))
+YangMills.OS.SpatialOSData.cluster_of_total {ι : Type} {l : Filter ι} {E : Type} [AddCommGroup E] [Module ℂ E] {d : ℕ}
+  (S : YangMills.OS.SpatialOSData E d) (p : ι → YangMills.OS.Lattice d × NNReal) {J : Type}
+  (j : J → YangMills.OS.OSHilbert S.B) (hd : Dense ↑(Submodule.span ℂ (Set.range j)))
+  (h :
+    ∀ (f g : J),
+      Filter.Tendsto (fun i => inner ℂ (j f) ((S.euclidean (p i)) (j g))) l
+        (nhds (inner ℂ (j f) (YangMills.OS.osVacuum S.toOSData) * inner ℂ (YangMills.OS.osVacuum S.toOSData) (j g))))
+  (x y : YangMills.OS.OSHilbert S.B) :
+  Filter.Tendsto (fun i => inner ℂ x ((S.euclidean (p i)) y)) l
+    (nhds (inner ℂ x (YangMills.OS.osVacuum S.toOSData) * inner ℂ (YangMills.OS.osVacuum S.toOSData) y))
+YangMills.OS.SpatialOSData.cluster_fractional {ι : Type} {l : Filter ι} {E : Type} [AddCommGroup E] [Module ℂ E] {d : ℕ}
+  (S : YangMills.OS.SpatialOSData E d) (a : ι → YangMills.OS.Lattice d) (t : ι → NNReal)
+  (h :
+    ∀ (x y : YangMills.OS.OSHilbert S.B),
+      Filter.Tendsto (fun i => inner ℂ x ((S.euclidean (a i, ↑⌊t i⌋₊)) y)) l
+        (nhds (inner ℂ x (YangMills.OS.osVacuum S.toOSData) * inner ℂ (YangMills.OS.osVacuum S.toOSData) y)))
+  (x y : YangMills.OS.OSHilbert S.B) :
+  Filter.Tendsto (fun i => inner ℂ x ((S.euclidean (a i, t i)) y)) l
+    (nhds (inner ℂ x (YangMills.OS.osVacuum S.toOSData) * inner ℂ (YangMills.OS.osVacuum S.toOSData) y))
+YangMills.OS.SpatialOSData.joint_gap.{u_1} {A : Type u_1} [AddCommGroup A] [Module ℂ A] {d : ℕ}
+  (S : YangMills.OS.SpatialOSData A d) {m E : ℝ} (hc : YangMills.OS.OSExpClustering S.toOSData m)
+  {χ : AddChar (YangMills.OS.Lattice d) Circle} (h : S.JointSpectrum χ E) : χ = 0 ∧ E = 0 ∨ m ≤ E
+YangMills.OS.SpatialGraph.Thermo.Reconstruction.joint_clustering {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H)
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) (hw : β ≤ Real.log (393 / 392) / 4) :
+  YangMills.OS.SpatialGraph.Thermo.JointClustering (A.system L)
+YangMills.OS.SpatialGraph.Thermo.JointClustering.spatial_eigen {E : Type} [AddCommGroup E] [Module ℂ E]
+  {S : YangMills.OS.SpatialOSData E 3} (hc : YangMills.OS.SpatialGraph.Thermo.JointClustering S)
+  {a : YangMills.OS.Lattice 3} (ha : a ≠ 0) {v : YangMills.OS.OSHilbert S.B} {c : ℂ} (hv : (S.V a) v = c • v) :
+  v = inner ℂ (YangMills.OS.osVacuum S.toOSData) v • YangMills.OS.osVacuum S.toOSData
+YangMills.OS.SpatialGraph.Thermo.Reconstruction.excitation_ne {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H)
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) : A.excitation L ≠ 0
+YangMills.OS.SpatialGraph.Thermo.Reconstruction.excitation_orth {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H)
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) :
+  inner ℂ (YangMills.OS.osVacuum (A.system L).toOSData) (A.excitation L) = 0
+YangMills.OS.SpatialGraph.Thermo.Reconstruction.excitation_time {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H)
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) (n : ℕ) :
+  inner ℂ (A.excitation L) ((YangMills.OS.osTransfer (A.system L).toOSData ↑n) (A.excitation L)) =
+    ↑(YangMills.OS.TwoSided.connected μ (YangMills.OS.SpatialGraph.Thermo.probe k) n)
+YangMills.OS.SpatialGraph.Thermo.Reconstruction.excitation_rate {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H)
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) (hw : β ≤ Real.log (393 / 392) / 4) (a : YangMills.OS.Lattice 3)
+  (n : ℕ) :
+  ‖inner ℂ (A.excitation L) (((A.system L).euclidean (a, ↑n)) (A.excitation L))‖ ≤
+    YangMills.OS.SpatialGraph.Thermo.squarePrefactor k β *
+      Real.exp (-↑(YangMills.OS.SpatialGraph.Thermo.length₁ (a, ↑n)) / YangMills.OS.SpatialGraph.Thermo.lengthBound β)
+YangMills.OS.SpatialGraph.Thermo.Reconstruction.euclideanOS {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H)
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) (hk : 2 ≤ k) (hw : β ≤ Real.log (393 / 392) / 4) :
+  YangMills.OS.SpatialGraph.Thermo.EuclideanOS A L
+YangMills.OS.SpatialGraph.sun_3d_euclidean_os {k : ℕ} [NeZero k] {β : ℝ} (hk : 2 ≤ k) (hb : 0 < β)
+  (hw : β ≤ Real.log (393 / 392) / 4) :
+  0 < Real.log 2 ∧
+    (0 < YangMills.OS.SpatialGraph.Thermo.lengthBound β ∧
+        YangMills.OS.SpatialGraph.Thermo.lengthBound β ≤ 2 / Real.log (5 / 2)) ∧
+      ∃ μ,
+        ∃ (L : YangMills.OS.SpatialGraph.Thermo.Limit hb id μ),
+          YangMills.OS.SpatialGraph.Thermo.DLR β μ ∧
+            (∀ (ν : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)),
+                YangMills.OS.SpatialGraph.Thermo.DLR β ν ↔ ν = μ) ∧
+              (∀ (c : ℂ),
+                  0 <
+                    YangMills.OS.TwoSided.expect μ fun w =>
+                      ‖(YangMills.OS.SpatialGraph.Thermo.wilsonWord k YangMills.OS.SpatialGraph.Thermo.mixedSquare) w -
+                            c‖ ^
+                        2) ∧
+                ∃ H x x_1, ∃ (x_2 : CompleteSpace H), ∃ A, YangMills.OS.SpatialGraph.Thermo.EuclideanOS A L

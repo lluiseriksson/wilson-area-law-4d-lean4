@@ -1,0 +1,32 @@
+import YangMills.OS.WilsonEuclideanOS
+-- Hypercubic symmetry and joint OS cluster decomposition (M3 R9).
+#print axioms YangMills.OS.SpatialGraph.Thermo.twice_action
+#print axioms YangMills.OS.SpatialGraph.Thermo.action_permute
+#print axioms YangMills.OS.SpatialGraph.Thermo.LocalLaw.permute
+#print axioms YangMills.OS.SpatialGraph.Thermo.DLR.permutation
+#print axioms YangMills.OS.SpatialGraph.Thermo.timeMirror_preserving
+#print axioms YangMills.OS.SpatialGraph.Thermo.link_motion
+#print axioms YangMills.OS.SpatialGraph.Thermo.Limit.mirrors
+#print axioms YangMills.OS.SpatialGraph.Thermo.Limit.hypercubic
+#print axioms YangMills.OS.SpatialGraph.Thermo.DLR.hypercubic
+#print axioms YangMills.OS.SpatialGraph.Thermo.LatticeFrame.field_shift
+#print axioms YangMills.OS.SpatialGraph.Thermo.LatticeFrame.transport_map
+#print axioms YangMills.OS.SpatialGraph.Thermo.LatticeFrame.word_mean
+#print axioms YangMills.OS.SpatialGraph.Thermo.LatticeFrame.pairing_reflected
+#print axioms YangMills.OS.SpatialGraph.Thermo.DLR.mixing
+#print axioms YangMills.OS.SpatialGraph.Thermo.Reconstruction.joint_pair
+#print axioms YangMills.OS.SpatialGraph.Thermo.Reconstruction.joint_covariance
+#print axioms YangMills.OS.SpatialGraph.Thermo.Reconstruction.joint_rate
+#print axioms YangMills.OS.SpatialGraph.Thermo.Reconstruction.frame_pair
+#print axioms YangMills.OS.SpatialGraph.Thermo.Reconstruction.frame_link_pair
+#print axioms YangMills.OS.SpatialOSData.cluster_of_total
+#print axioms YangMills.OS.SpatialOSData.cluster_fractional
+#print axioms YangMills.OS.SpatialOSData.joint_gap
+#print axioms YangMills.OS.SpatialGraph.Thermo.Reconstruction.joint_clustering
+#print axioms YangMills.OS.SpatialGraph.Thermo.JointClustering.spatial_eigen
+#print axioms YangMills.OS.SpatialGraph.Thermo.Reconstruction.excitation_ne
+#print axioms YangMills.OS.SpatialGraph.Thermo.Reconstruction.excitation_orth
+#print axioms YangMills.OS.SpatialGraph.Thermo.Reconstruction.excitation_time
+#print axioms YangMills.OS.SpatialGraph.Thermo.Reconstruction.excitation_rate
+#print axioms YangMills.OS.SpatialGraph.Thermo.Reconstruction.euclideanOS
+#print axioms YangMills.OS.SpatialGraph.sun_3d_euclidean_os

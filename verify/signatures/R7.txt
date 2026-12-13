@@ -1,0 +1,69 @@
+YangMills.OS.SpatialGraph.Thermo.action_bound {k : ℕ} [NeZero k] (a : YangMills.OS.SpatialGraph.Thermo.Point)
+  (w : YangMills.OS.SpatialGraph.Thermo.Config k) : |YangMills.OS.SpatialGraph.Thermo.action a w| ≤ 6
+YangMills.OS.SpatialGraph.Thermo.BallLaw.boundary_decay {k r n : ℕ} [NeZero k] {β : ℝ}
+  {μ ν : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  {S T : Finset YangMills.OS.SpatialGraph.Thermo.Point} {F G : C(YangMills.OS.SpatialGraph.Thermo.Config k, ℝ)}
+  (h : YangMills.OS.SpatialGraph.Thermo.BallLaw β μ r) (g : YangMills.OS.SpatialGraph.Thermo.BallLaw β ν r) (hb : 0 < β)
+  (hw : β ≤ Real.log (393 / 392) / 4) (hs : YangMills.OS.SpatialGraph.Thermo.OnSites S ⇑F)
+  (ht : YangMills.OS.SpatialGraph.Thermo.OnSites T ⇑G) (hin : ∀ x ∈ S, n ≤ YangMills.OS.SpatialGraph.Thermo.depth r x)
+  (hout : ∀ x ∈ T, YangMills.OS.SpatialGraph.Thermo.depth r x = 0) :
+  |(YangMills.OS.TwoSided.expect μ fun w => F w * G w) -
+        YangMills.OS.TwoSided.expect ν ⇑F * YangMills.OS.TwoSided.expect μ ⇑G| ≤
+    2 * ‖F‖ * ‖G‖ * ↑S.card * (1 / 2) ^ n
+YangMills.OS.SpatialGraph.Thermo.LocalLaw.unique {k : ℕ} [NeZero k] {β : ℝ}
+  {μ ν : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.SpatialGraph.Thermo.LocalLaw β μ) (g : YangMills.OS.SpatialGraph.Thermo.LocalLaw β ν) (hb : 0 < β)
+  (hw : β ≤ Real.log (393 / 392) / 4) : μ = ν
+YangMills.OS.SpatialGraph.Thermo.Limit.cluster_complex {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  {S T : Finset YangMills.OS.SpatialGraph.Thermo.Point} {F G : C(YangMills.OS.SpatialGraph.Thermo.Config k, ℂ)}
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) (hw : β ≤ Real.log (393 / 392) / 4)
+  (hs : YangMills.OS.SpatialGraph.Thermo.OnSitesℂ S ⇑F) (ht : YangMills.OS.SpatialGraph.Thermo.OnSitesℂ T ⇑G)
+  (z : YangMills.OS.SpatialGraph.Thermo.Point) :
+  ‖(YangMills.OS.SpatialGraph.Thermo.meanℂ μ fun w => F w * G (YangMills.OS.SpatialGraph.Thermo.spacetimeShift z w)) -
+        YangMills.OS.SpatialGraph.Thermo.meanℂ μ ⇑F * YangMills.OS.SpatialGraph.Thermo.meanℂ μ ⇑G‖ ≤
+    YangMills.OS.SpatialGraph.Thermo.costℂ S F * YangMills.OS.SpatialGraph.Thermo.costℂ T G *
+      Real.exp (-YangMills.OS.SpatialGraph.Thermo.mass₁ * ↑(YangMills.OS.SpatialGraph.Thermo.length₁ z))
+YangMills.OS.SpatialGraph.Thermo.Limit.localLaw {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) : YangMills.OS.SpatialGraph.Thermo.LocalLaw β μ
+YangMills.OS.SpatialGraph.Thermo.Limit.volume_rate {N k n : ℕ} [NeZero N] [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) (hk : 2 ≤ k) (hw : β ≤ Real.log (393 / 392) / 4)
+  {S : Finset YangMills.OS.SpatialGraph.Thermo.Point} {F : C(YangMills.OS.SpatialGraph.Thermo.Config k, ℝ)}
+  (hs : YangMills.OS.SpatialGraph.Thermo.OnSites S ⇑F)
+  (hN : 2 * (YangMills.OS.SpatialGraph.Thermo.radius S + 2 * n + 2) < N) :
+  |YangMills.OS.TwoSided.expect (YangMills.OS.SpatialGraph.Thermo.volume k ⋯ N) ⇑F -
+        YangMills.OS.TwoSided.expect μ ⇑F| ≤
+    2 * ‖F‖ * ↑S.card * (1 / 2) ^ n
+YangMills.OS.SpatialGraph.sun_3d_unique_clustering {k : ℕ} [NeZero k] {β : ℝ} (hk : 2 ≤ k) (hb : 0 < β)
+  (hw : β ≤ Real.log (393 / 392) / 4) :
+  0 < YangMills.OS.SpatialGraph.Thermo.mass₁ ∧
+    ∃ μ,
+      YangMills.OS.SpatialGraph.Thermo.Limit hb id μ ∧
+        (∀ (ν : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)),
+            YangMills.OS.SpatialGraph.Thermo.LocalLaw β ν ↔ ν = μ) ∧
+          (∀ (F : YangMills.OS.SpatialGraph.Thermo.Config k → ℝ),
+              Continuous F →
+                Filter.Tendsto
+                  (fun i => YangMills.OS.TwoSided.expect (YangMills.OS.SpatialGraph.Thermo.volume k ⋯ (i + 2)) F)
+                  Filter.atTop (nhds (YangMills.OS.TwoSided.expect μ F))) ∧
+            ∃ C,
+              (∀ (F : C(YangMills.OS.SpatialGraph.Thermo.Config k, ℝ)), 0 ≤ C F) ∧
+                ∀ (F G : C(YangMills.OS.SpatialGraph.Thermo.Config k, ℝ)),
+                  YangMills.OS.SpatialGraph.Thermo.Local ⇑F →
+                    YangMills.OS.SpatialGraph.Thermo.Local ⇑G →
+                      ∀ (z : YangMills.OS.SpatialGraph.Thermo.Point),
+                        |(YangMills.OS.TwoSided.expect μ fun w =>
+                                F w * G (YangMills.OS.SpatialGraph.Thermo.spacetimeShift z w)) -
+                              YangMills.OS.TwoSided.expect μ ⇑F * YangMills.OS.TwoSided.expect μ ⇑G| ≤
+                          C F * C G *
+                            Real.exp
+                              (-YangMills.OS.SpatialGraph.Thermo.mass₁ * ↑(YangMills.OS.SpatialGraph.Thermo.length₁ z))
+YangMills.OS.SpatialGraph.sun_3d_unique_os {k : ℕ} [NeZero k] {β : ℝ} (hk : 2 ≤ k) (hb : 0 < β)
+  (hw : β ≤ Real.log (393 / 392) / 4) :
+  ∃ μ,
+    ∃ (L : YangMills.OS.SpatialGraph.Thermo.Limit hb id μ),
+      (∀ (ν : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)),
+          YangMills.OS.SpatialGraph.Thermo.LocalLaw β ν ↔ ν = μ) ∧
+        ∃ H x x_1, ∃ (x_2 : CompleteSpace H), ∃ A, YangMills.OS.SpatialGraph.Thermo.InfiniteOS A L

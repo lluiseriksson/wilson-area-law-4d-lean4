@@ -1,0 +1,51 @@
+YangMills.OS.SpatialGraph.Thermo.resample_eq {k : ℕ} (R : Finset YangMills.OS.SpatialGraph.Thermo.Point) [NeZero k]
+  (β : ℝ) (w : YangMills.OS.SpatialGraph.Thermo.Config k) {F : YangMills.OS.SpatialGraph.Thermo.Config k → ℝ}
+  (hf : Continuous F) :
+  YangMills.OS.SpatialGraph.Thermo.resample R β F w =
+    (∫ (u : YangMills.OS.SpatialGraph.Thermo.Interior R k),
+        YangMills.OS.SpatialGraph.Thermo.boltzmann R β (YangMills.OS.SpatialGraph.Thermo.fill R w u) *
+          F (YangMills.OS.SpatialGraph.Thermo.fill R w u) ∂YangMills.OS.SpatialGraph.Thermo.interiorHaar R k) /
+      YangMills.OS.SpatialGraph.Thermo.partition R β w
+YangMills.OS.SpatialGraph.Thermo.dlr_iff_localLaw {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} :
+  YangMills.OS.SpatialGraph.Thermo.DLR β μ ↔ YangMills.OS.SpatialGraph.Thermo.LocalLaw β μ
+YangMills.OS.SpatialGraph.Thermo.specification_tower {R S : Finset YangMills.OS.SpatialGraph.Thermo.Point} (k : ℕ)
+  [NeZero k] (h : R ⊆ S) (β : ℝ) :
+  (YangMills.OS.SpatialGraph.Thermo.specification k R β).comp (YangMills.OS.SpatialGraph.Thermo.specification k S β) =
+    YangMills.OS.SpatialGraph.Thermo.specification k S β
+YangMills.OS.SpatialGraph.Thermo.DLR.conditional_integrable {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {E : Type} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [CompleteSpace E] {F : YangMills.OS.SpatialGraph.Thermo.Config k → E}
+  (h : YangMills.OS.SpatialGraph.Thermo.DLR β μ) (R : Finset YangMills.OS.SpatialGraph.Thermo.Point)
+  (hf : MeasureTheory.Integrable F ↑μ) :
+  (fun w =>
+      ∫ (y : YangMills.OS.SpatialGraph.Thermo.Config k), F y ∂↑(YangMills.OS.SpatialGraph.Thermo.gibbs R β w)) =ᵐ[↑μ]
+    (↑μ)[F | YangMills.OS.SpatialGraph.Thermo.outside R k]
+YangMills.OS.SpatialGraph.Thermo.unique_dlr {β : ℝ} (k : ℕ) [NeZero k] (hb : 0 < β)
+  (hw : β ≤ Real.log (393 / 392) / 4) : ∃! μ, YangMills.OS.SpatialGraph.Thermo.DLR β μ
+YangMills.OS.SpatialGraph.Thermo.DLR.exhaustion {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  {R : ℕ → Finset YangMills.OS.SpatialGraph.Thermo.Point} (h : YangMills.OS.SpatialGraph.Thermo.DLR β μ) (hb : 0 < β)
+  (hw : β ≤ Real.log (393 / 392) / 4) (hr : YangMills.OS.SpatialGraph.Thermo.Exhausts R)
+  (w : ℕ → YangMills.OS.SpatialGraph.Thermo.Config k) :
+  Filter.Tendsto (fun i => YangMills.OS.SpatialGraph.Thermo.gibbs (R i) β (w i)) Filter.atTop (nhds μ)
+YangMills.OS.SpatialGraph.Thermo.DLR.boundary_rate {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  (h : YangMills.OS.SpatialGraph.Thermo.DLR β μ) (hb : 0 < β) (hw : β ≤ Real.log (393 / 392) / 4)
+  {A S : Finset YangMills.OS.SpatialGraph.Thermo.Point} {F : C(YangMills.OS.SpatialGraph.Thermo.Config k, ℝ)}
+  (hs : YangMills.OS.SpatialGraph.Thermo.OnSites S ⇑F) {n : ℕ}
+  (ha :
+    ∀ (z : YangMills.OS.SpatialGraph.Thermo.Point),
+      YangMills.OS.SpatialGraph.Thermo.length₁ z ≤ YangMills.OS.SpatialGraph.Thermo.radius S + 2 * n → z ∈ A)
+  (v : YangMills.OS.SpatialGraph.Thermo.Config k) :
+  |YangMills.OS.SpatialGraph.Thermo.resample A β (⇑F) v - YangMills.OS.TwoSided.expect μ ⇑F| ≤
+    2 * ‖F‖ * ↑S.card * (1 / 2) ^ n
+YangMills.OS.SpatialGraph.Thermo.DLR.rate_complex {k : ℕ} [NeZero k] {β : ℝ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)}
+  {S T : Finset YangMills.OS.SpatialGraph.Thermo.Point} (h : YangMills.OS.SpatialGraph.Thermo.DLR β μ) (hb : 0 < β)
+  (hw : β ≤ Real.log (393 / 392) / 4) {F G : C(YangMills.OS.SpatialGraph.Thermo.Config k, ℂ)}
+  (hs : YangMills.OS.SpatialGraph.Thermo.OnSitesℂ S ⇑F) (ht : YangMills.OS.SpatialGraph.Thermo.OnSitesℂ T ⇑G)
+  (z : YangMills.OS.SpatialGraph.Thermo.Point) :
+  ‖YangMills.OS.SpatialGraph.Thermo.covarianceℂ μ F G z‖ ≤
+    YangMills.OS.SpatialGraph.Thermo.prefactor β S T F G *
+      Real.exp (-↑(YangMills.OS.SpatialGraph.Thermo.length₁ z) / YangMills.OS.SpatialGraph.Thermo.lengthBound β)

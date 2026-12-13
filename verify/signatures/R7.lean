@@ -1,0 +1,9 @@
+import YangMills.OS.WilsonStrongLimit
+#check YangMills.OS.SpatialGraph.Thermo.action_bound
+#check YangMills.OS.SpatialGraph.Thermo.BallLaw.boundary_decay
+#check YangMills.OS.SpatialGraph.Thermo.LocalLaw.unique
+#check YangMills.OS.SpatialGraph.Thermo.Limit.cluster_complex
+#check YangMills.OS.SpatialGraph.Thermo.Limit.localLaw
+#check YangMills.OS.SpatialGraph.Thermo.Limit.volume_rate
+#check YangMills.OS.SpatialGraph.sun_3d_unique_clustering
+#check YangMills.OS.SpatialGraph.sun_3d_unique_os

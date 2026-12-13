@@ -1,0 +1,4 @@
+R7	5a697c598955a5278d40a7cfa565efc472f2321c	spine-m3-r7-uniqueness	YangMills.OS.WilsonStrongLimit	165	41
+R8	a0fb0b002e97a92e221ccbe3a514d4f19bd7b685	spine-m3-r8-dlr-spatial	YangMills.OS.WilsonPeriodicDLR	179	35
+R9	7388977fb9eb7d3e88564e8575c6c61f6210afcd	spine-m3-r9-os-transfer	YangMills.OS.WilsonEuclideanOS	189	30
+R10	654580a0da71e4f3247baea4caaa6422915f0113	spine-m3-r10-area-law	YangMills.OS.WilsonAreaLaw	198	40

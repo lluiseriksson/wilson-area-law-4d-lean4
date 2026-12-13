@@ -1,0 +1,9 @@
+import YangMills.OS.WilsonEuclideanOS
+#check YangMills.OS.SpatialGraph.Thermo.DLR.hypercubic
+#check YangMills.OS.SpatialGraph.Thermo.LatticeFrame.word_mean
+#check YangMills.OS.SpatialGraph.Thermo.Reconstruction.frame_pair
+#check YangMills.OS.SpatialGraph.Thermo.Reconstruction.frame_link_pair
+#check YangMills.OS.SpatialGraph.sun_3d_euclidean_os
+#check YangMills.OS.SpatialGraph.Thermo.Reconstruction.joint_rate
+#check YangMills.OS.SpatialGraph.Thermo.Reconstruction.joint_clustering
+#check YangMills.OS.SpatialGraph.Thermo.JointClustering.spatial_eigen

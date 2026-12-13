@@ -1,0 +1,1104 @@
+@[reducible] def YangMills.OS.Color : ℕ → Type :=
+fun k => ↥(Matrix.specialUnitaryGroup (Fin k) ℂ)
+@[reducible] def YangMills.OS.Lattice : ℕ → Type :=
+fun d => Fin d → ℤ
+@[reducible] def YangMills.OS.OSHilbert.{u} : {A : Type u} →
+  [inst : AddCommGroup A] → [inst_1 : Module ℂ A] → YangMills.OS.OSSesquilinearForm A → Type u :=
+fun {A} [AddCommGroup A] [Module ℂ A] B => UniformSpace.Completion (YangMills.OS.OSPreHilbert B)
+@[reducible] def YangMills.OS.SpatialGraph.Thermo.Config : ℕ → Type :=
+fun k =>
+  YangMills.OS.TwoSided.World (YangMills.OS.SpatialGraph.Thermo.Space k) (YangMills.OS.SpatialGraph.Thermo.TimeLinks k)
+def YangMills.OS.SpatialGraph.Thermo.DLR : {k : ℕ} →
+  [NeZero k] → ℝ → MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k) → Prop :=
+fun {k} [NeZero k] β μ =>
+  ∀ (R : Finset YangMills.OS.SpatialGraph.Thermo.Point) (F : YangMills.OS.SpatialGraph.Thermo.Config k → ℝ),
+    Continuous F →
+      YangMills.OS.SpatialGraph.Thermo.resample R β F =ᵐ[↑μ] (↑μ)[F | YangMills.OS.SpatialGraph.Thermo.outside R k]
+structure YangMills.OS.SpatialGraph.Thermo.EuclideanOS {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H)
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) : Prop
+number of parameters: 12
+fields:
+  YangMills.OS.SpatialGraph.Thermo.EuclideanOS.infinite : YangMills.OS.SpatialGraph.Thermo.InfiniteOS A L
+  YangMills.OS.SpatialGraph.Thermo.EuclideanOS.symmetry : YangMills.OS.SpatialGraph.Thermo.Hypercubic μ
+  YangMills.OS.SpatialGraph.Thermo.EuclideanOS.words : ∀ (b : YangMills.OS.SpatialGraph.Thermo.LatticeFrame)
+      (ls : List YangMills.OS.SpatialGraph.Thermo.Letter),
+      YangMills.OS.SpatialGraph.Thermo.meanℂ μ ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k (List.map b.letter ls)) =
+        YangMills.OS.SpatialGraph.Thermo.meanℂ μ ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k ls)
+  YangMills.OS.SpatialGraph.Thermo.EuclideanOS.reflection : ∀ (b : YangMills.OS.SpatialGraph.Thermo.LatticeFrame)
+      (f : YangMills.OS.SpatialGraph.Thermo.Test k) (n : ℕ), 0 ≤ b.pairing μ f f 0 n
+  YangMills.OS.SpatialGraph.Thermo.EuclideanOS.plaquette : ∀ (b : YangMills.OS.SpatialGraph.Thermo.LatticeFrame)
+      (n : ℕ),
+      0 < b.connectedPair μ (YangMills.OS.SpatialGraph.Thermo.probe k) n ∧
+        b.connectedPair μ (YangMills.OS.SpatialGraph.Thermo.probe k) n ≤
+          b.connectedPair μ (YangMills.OS.SpatialGraph.Thermo.probe k) 0 * (1 / 2) ^ n
+  YangMills.OS.SpatialGraph.Thermo.EuclideanOS.site : ∀ (b : YangMills.OS.SpatialGraph.Thermo.LatticeFrame)
+      (f g : ↥(YangMills.OS.SpatialGraph.Thermo.physical k)) (a : YangMills.OS.Lattice 3) (n : ℕ),
+      inner ℂ ((A.J L) f) (((A.system L).euclidean (a, ↑n)) ((A.J L) g)) = ↑(b.pairing μ (↑f) (↑g) a n)
+  YangMills.OS.SpatialGraph.Thermo.EuclideanOS.link : ∀ (b : YangMills.OS.SpatialGraph.Thermo.LatticeFrame)
+      (f g : YangMills.OS.SpatialGraph.Thermo.Test k) (a : YangMills.OS.Lattice 3) (n : ℕ),
+      inner ℂ ((A.link L) f) (((A.system L).euclidean (a, ↑n)) ((A.link L) g)) = ↑(b.pairing μ f g a (n + 1))
+  YangMills.OS.SpatialGraph.Thermo.EuclideanOS.spectrum : (A.system L).JointSpectrum 0 0 ∧
+      ∀ {χ : AddChar (YangMills.OS.Lattice 3) Circle} {E : ℝ},
+        (A.system L).JointSpectrum χ E → χ = 0 ∧ E = 0 ∨ Real.log 2 ≤ E
+  YangMills.OS.SpatialGraph.Thermo.EuclideanOS.contraction : ∀ (a : YangMills.OS.Lattice 3) (t : NNReal)
+      (v : YangMills.OS.OSHilbert (A.system L).B),
+      inner ℂ (YangMills.OS.osVacuum (A.system L).toOSData) v = 0 →
+        ‖((A.system L).euclidean (a, t)) v‖ ≤ Real.exp (-Real.log 2 * ↑t) * ‖v‖
+  YangMills.OS.SpatialGraph.Thermo.EuclideanOS.cluster : YangMills.OS.SpatialGraph.Thermo.JointClustering (A.system L)
+  YangMills.OS.SpatialGraph.Thermo.EuclideanOS.spatial_eigen : ∀ {a : YangMills.OS.Lattice 3},
+      a ≠ 0 →
+        ∀ {v : YangMills.OS.OSHilbert (A.system L).B} {c : ℂ},
+          ((A.system L).V a) v = c • v →
+            v = inner ℂ (YangMills.OS.osVacuum (A.system L).toOSData) v • YangMills.OS.osVacuum (A.system L).toOSData
+  YangMills.OS.SpatialGraph.Thermo.EuclideanOS.excitation : A.excitation L ≠ 0 ∧
+      inner ℂ (YangMills.OS.osVacuum (A.system L).toOSData) (A.excitation L) = 0 ∧
+        (∀ (n : ℕ),
+            inner ℂ (A.excitation L) ((YangMills.OS.osTransfer (A.system L).toOSData ↑n) (A.excitation L)) =
+              ↑(YangMills.OS.TwoSided.connected μ (YangMills.OS.SpatialGraph.Thermo.probe k) n)) ∧
+          ∀ (a : YangMills.OS.Lattice 3) (n : ℕ),
+            ‖inner ℂ (A.excitation L) (((A.system L).euclidean (a, ↑n)) (A.excitation L))‖ ≤
+              YangMills.OS.SpatialGraph.Thermo.squarePrefactor k β *
+                Real.exp
+                  (-↑(YangMills.OS.SpatialGraph.Thermo.length₁ (a, ↑n)) /
+                    YangMills.OS.SpatialGraph.Thermo.lengthBound β)
+  YangMills.OS.SpatialGraph.Thermo.EuclideanOS.rate : ∀ (f g : ↥(YangMills.OS.SpatialGraph.Thermo.physical k))
+      {P Q : Finset YangMills.OS.SpatialGraph.Thermo.Point},
+      YangMills.OS.SpatialGraph.Thermo.OnSites P ⇑(YangMills.OS.SpatialGraph.Thermo.pastTest ↑f) →
+        YangMills.OS.SpatialGraph.Thermo.OnSites Q ⇑(YangMills.OS.SpatialGraph.Thermo.futureTest ↑g) →
+          ∀ (a : YangMills.OS.Lattice 3) (n : ℕ),
+            ‖inner ℂ ((A.J L) f) (((A.system L).euclidean (a, ↑n)) ((A.J L) g)) -
+                  inner ℂ ((A.J L) f) (YangMills.OS.osVacuum (A.system L).toOSData) *
+                    inner ℂ (YangMills.OS.osVacuum (A.system L).toOSData) ((A.J L) g)‖ ≤
+              2 * ‖YangMills.OS.SpatialGraph.Thermo.pastTest ↑f‖ * ‖YangMills.OS.SpatialGraph.Thermo.futureTest ↑g‖ *
+                    ↑P.card *
+                  Real.exp
+                    (YangMills.OS.SpatialGraph.Thermo.decayRate β *
+                      (↑(YangMills.OS.SpatialGraph.Thermo.radius Q) + ↑(YangMills.OS.SpatialGraph.Thermo.radius P) +
+                        1)) *
+                Real.exp
+                  (-↑(YangMills.OS.SpatialGraph.Thermo.length₁ (a, ↑n)) /
+                    YangMills.OS.SpatialGraph.Thermo.lengthBound β)
+constructor:
+  YangMills.OS.SpatialGraph.Thermo.EuclideanOS.mk {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+    {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {H : Type} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] {A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H}
+    {L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ} (infinite : YangMills.OS.SpatialGraph.Thermo.InfiniteOS A L)
+    (symmetry : YangMills.OS.SpatialGraph.Thermo.Hypercubic μ)
+    (words :
+      ∀ (b : YangMills.OS.SpatialGraph.Thermo.LatticeFrame) (ls : List YangMills.OS.SpatialGraph.Thermo.Letter),
+        YangMills.OS.SpatialGraph.Thermo.meanℂ μ
+            ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k (List.map b.letter ls)) =
+          YangMills.OS.SpatialGraph.Thermo.meanℂ μ ⇑(YangMills.OS.SpatialGraph.Thermo.wilsonWord k ls))
+    (reflection :
+      ∀ (b : YangMills.OS.SpatialGraph.Thermo.LatticeFrame) (f : YangMills.OS.SpatialGraph.Thermo.Test k) (n : ℕ),
+        0 ≤ b.pairing μ f f 0 n)
+    (plaquette :
+      ∀ (b : YangMills.OS.SpatialGraph.Thermo.LatticeFrame) (n : ℕ),
+        0 < b.connectedPair μ (YangMills.OS.SpatialGraph.Thermo.probe k) n ∧
+          b.connectedPair μ (YangMills.OS.SpatialGraph.Thermo.probe k) n ≤
+            b.connectedPair μ (YangMills.OS.SpatialGraph.Thermo.probe k) 0 * (1 / 2) ^ n)
+    (site :
+      ∀ (b : YangMills.OS.SpatialGraph.Thermo.LatticeFrame) (f g : ↥(YangMills.OS.SpatialGraph.Thermo.physical k))
+        (a : YangMills.OS.Lattice 3) (n : ℕ),
+        inner ℂ ((A.J L) f) (((A.system L).euclidean (a, ↑n)) ((A.J L) g)) = ↑(b.pairing μ (↑f) (↑g) a n))
+    (link :
+      ∀ (b : YangMills.OS.SpatialGraph.Thermo.LatticeFrame) (f g : YangMills.OS.SpatialGraph.Thermo.Test k)
+        (a : YangMills.OS.Lattice 3) (n : ℕ),
+        inner ℂ ((A.link L) f) (((A.system L).euclidean (a, ↑n)) ((A.link L) g)) = ↑(b.pairing μ f g a (n + 1)))
+    (spectrum :
+      (A.system L).JointSpectrum 0 0 ∧
+        ∀ {χ : AddChar (YangMills.OS.Lattice 3) Circle} {E : ℝ},
+          (A.system L).JointSpectrum χ E → χ = 0 ∧ E = 0 ∨ Real.log 2 ≤ E)
+    (contraction :
+      ∀ (a : YangMills.OS.Lattice 3) (t : NNReal) (v : YangMills.OS.OSHilbert (A.system L).B),
+        inner ℂ (YangMills.OS.osVacuum (A.system L).toOSData) v = 0 →
+          ‖((A.system L).euclidean (a, t)) v‖ ≤ Real.exp (-Real.log 2 * ↑t) * ‖v‖)
+    (cluster : YangMills.OS.SpatialGraph.Thermo.JointClustering (A.system L))
+    (spatial_eigen :
+      ∀ {a : YangMills.OS.Lattice 3},
+        a ≠ 0 →
+          ∀ {v : YangMills.OS.OSHilbert (A.system L).B} {c : ℂ},
+            ((A.system L).V a) v = c • v →
+              v = inner ℂ (YangMills.OS.osVacuum (A.system L).toOSData) v • YangMills.OS.osVacuum (A.system L).toOSData)
+    (excitation :
+      A.excitation L ≠ 0 ∧
+        inner ℂ (YangMills.OS.osVacuum (A.system L).toOSData) (A.excitation L) = 0 ∧
+          (∀ (n : ℕ),
+              inner ℂ (A.excitation L) ((YangMills.OS.osTransfer (A.system L).toOSData ↑n) (A.excitation L)) =
+                ↑(YangMills.OS.TwoSided.connected μ (YangMills.OS.SpatialGraph.Thermo.probe k) n)) ∧
+            ∀ (a : YangMills.OS.Lattice 3) (n : ℕ),
+              ‖inner ℂ (A.excitation L) (((A.system L).euclidean (a, ↑n)) (A.excitation L))‖ ≤
+                YangMills.OS.SpatialGraph.Thermo.squarePrefactor k β *
+                  Real.exp
+                    (-↑(YangMills.OS.SpatialGraph.Thermo.length₁ (a, ↑n)) /
+                      YangMills.OS.SpatialGraph.Thermo.lengthBound β))
+    (rate :
+      ∀ (f g : ↥(YangMills.OS.SpatialGraph.Thermo.physical k)) {P Q : Finset YangMills.OS.SpatialGraph.Thermo.Point},
+        YangMills.OS.SpatialGraph.Thermo.OnSites P ⇑(YangMills.OS.SpatialGraph.Thermo.pastTest ↑f) →
+          YangMills.OS.SpatialGraph.Thermo.OnSites Q ⇑(YangMills.OS.SpatialGraph.Thermo.futureTest ↑g) →
+            ∀ (a : YangMills.OS.Lattice 3) (n : ℕ),
+              ‖inner ℂ ((A.J L) f) (((A.system L).euclidean (a, ↑n)) ((A.J L) g)) -
+                    inner ℂ ((A.J L) f) (YangMills.OS.osVacuum (A.system L).toOSData) *
+                      inner ℂ (YangMills.OS.osVacuum (A.system L).toOSData) ((A.J L) g)‖ ≤
+                2 * ‖YangMills.OS.SpatialGraph.Thermo.pastTest ↑f‖ * ‖YangMills.OS.SpatialGraph.Thermo.futureTest ↑g‖ *
+                      ↑P.card *
+                    Real.exp
+                      (YangMills.OS.SpatialGraph.Thermo.decayRate β *
+                        (↑(YangMills.OS.SpatialGraph.Thermo.radius Q) + ↑(YangMills.OS.SpatialGraph.Thermo.radius P) +
+                          1)) *
+                  Real.exp
+                    (-↑(YangMills.OS.SpatialGraph.Thermo.length₁ (a, ↑n)) /
+                      YangMills.OS.SpatialGraph.Thermo.lengthBound β)) :
+    YangMills.OS.SpatialGraph.Thermo.EuclideanOS A L
+def YangMills.OS.SpatialGraph.Thermo.Hypercubic : {k : ℕ} →
+  MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k) → Prop :=
+fun {k} μ =>
+  ∀ (a : YangMills.OS.SpatialGraph.Thermo.Point) (p : Equiv.Perm YangMills.OS.SpatialGraph.Thermo.Axis)
+    (s : Finset YangMills.OS.SpatialGraph.Thermo.Axis),
+    MeasureTheory.MeasurePreserving (YangMills.OS.SpatialGraph.Thermo.motion a p s) ↑μ ↑μ
+structure YangMills.OS.SpatialGraph.Thermo.InfiniteOS {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H)
+  (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) : Prop
+number of parameters: 12
+fields:
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.support : A.spaceᗮ = (↑A.T).ker
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.closure_range : (↑A.T).range.topologicalClosure = A.space
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.gauge_mode : ∃ f, A.j f ≠ 0 ∧ A.T (A.j f) = 0 ∧ ∃ g, g ≠ 0 ∧ A.state g = 0
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.full_faithful : Function.Injective (A.fullAction L).V
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.real_pos : 0 < ‖YangMills.OS.projectedTransfer A.transfer A.vac‖ ∧
+      0 < ‖YangMills.OS.projectedTransfer A.T (A.j 1)‖
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.plaquette_pos : ∀ (n : ℕ),
+      0 < YangMills.OS.TwoSided.connected μ (YangMills.OS.SpatialGraph.Thermo.probe k) n
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.site_completion : ∃ B,
+      (B.K = fun f g => ↑(YangMills.OS.TwoSided.reflected μ (↑f) (↑g) 0)) ∧
+        ∃ U, ∀ (f : ↥(YangMills.OS.SpatialGraph.Thermo.physical k)), U (B.vec f) = (A.J L) f
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.link_completion : ∃ B,
+      (B.K = fun f g => ↑(YangMills.OS.TwoSided.reflected μ f g 1)) ∧
+        ∃ U, ∀ (f : YangMills.OS.SpatialGraph.Thermo.Test k), U (B.vec f) = (A.link L) f
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.total : Dense ↑(Submodule.span ℂ (Set.range ⇑(A.J L)))
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.quotient : ∀ (f g : ↥(YangMills.OS.SpatialGraph.Thermo.physical k)),
+      (A.J L) f = (A.J L) g ↔ YangMills.OS.TwoSided.reflected μ (↑f - ↑g) (↑f - ↑g) 0 = 0
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.vacuum : (A.J L) (YangMills.OS.SpatialGraph.Thermo.unitTest k) =
+      YangMills.OS.osVacuum (A.system L).toOSData
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.matrix_element : ∀ (f g : ↥(YangMills.OS.SpatialGraph.Thermo.physical k))
+      (n : ℕ),
+      inner ℂ ((A.J L) f) ((YangMills.OS.osTransfer (A.system L).toOSData ↑n) ((A.J L) g)) =
+        ↑(YangMills.OS.TwoSided.reflected μ (↑f) (↑g) n)
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.translation : ∀ (a : YangMills.OS.Lattice 3)
+      (f : ↥(YangMills.OS.SpatialGraph.Thermo.physical k)),
+      ((A.system L).V a) ((A.J L) f) = (A.J L) ((YangMills.OS.SpatialGraph.Thermo.shift a) f)
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.delay : ∀ (f : ↥(YangMills.OS.SpatialGraph.Thermo.physical k)),
+      (YangMills.OS.osTransfer (A.system L).toOSData 1) ((A.J L) f) =
+        (A.J L) (YangMills.OS.SpatialGraph.Thermo.delayOne f)
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.link_total : Dense ↑(Submodule.span ℂ (Set.range ⇑(A.link L)))
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.link_null : ∀ (f g : YangMills.OS.SpatialGraph.Thermo.Test k),
+      (A.link L) f = (A.link L) g ↔ YangMills.OS.TwoSided.reflected μ (f - g) (f - g) 1 = 0
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.link_vac : (A.link L) 1 = YangMills.OS.osVacuum (A.system L).toOSData
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.link_pair : ∀ (f g : YangMills.OS.SpatialGraph.Thermo.Test k) (n : ℕ),
+      inner ℂ ((A.link L) f) ((YangMills.OS.osTransfer (A.system L).toOSData ↑n) ((A.link L) g)) =
+        ↑(YangMills.OS.TwoSided.reflected μ f g (n + 1))
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.link_shift : ∀ (a : YangMills.OS.Lattice 3)
+      (f : YangMills.OS.SpatialGraph.Thermo.Test k),
+      ((A.system L).V a) ((A.link L) f) = (A.link L) ((YangMills.OS.SpatialGraph.Thermo.shiftTest a) f)
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.link_later : ∀ (f : YangMills.OS.SpatialGraph.Thermo.Test k),
+      (YangMills.OS.osTransfer (A.system L).toOSData 1) ((A.link L) f) = (A.link L) (YangMills.OS.TwoSided.later f)
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.faithful : Function.Injective (A.system L).V
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.fixed : ∀ (v : YangMills.OS.OSHilbert (A.system L).B),
+      (YangMills.OS.osTransfer (A.system L).toOSData 1) v = v ↔
+        v = inner ℂ (YangMills.OS.osVacuum (A.system L).toOSData) v • YangMills.OS.osVacuum (A.system L).toOSData
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.selfAdjoint : IsSelfAdjoint
+      (YangMills.OS.osTransfer (A.system L).toOSData 1)
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.positive : 0 ≤ YangMills.OS.osTransfer (A.system L).toOSData 1
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.injective : Function.Injective
+      ⇑(YangMills.OS.osTransfer (A.system L).toOSData 1)
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.contraction : ‖YangMills.OS.osTransfer (A.system L).toOSData 1‖ ≤ 1
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.gap : 0 <
+        ‖YangMills.OS.projectedTransferC (YangMills.OS.osTransfer (A.system L).toOSData 1)
+            (YangMills.OS.osVacuum (A.system L).toOSData)‖ ∧
+      ‖YangMills.OS.projectedTransferC (YangMills.OS.osTransfer (A.system L).toOSData 1)
+            (YangMills.OS.osVacuum (A.system L).toOSData)‖ ≤
+        1 / 2
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.massive : YangMills.OS.SpatialMassGap (A.system L) (Real.log 2)
+constructor:
+  YangMills.OS.SpatialGraph.Thermo.InfiniteOS.mk {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+    {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {H : Type} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] {A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H}
+    {L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ} (support : A.spaceᗮ = (↑A.T).ker)
+    (closure_range : (↑A.T).range.topologicalClosure = A.space)
+    (gauge_mode : ∃ f, A.j f ≠ 0 ∧ A.T (A.j f) = 0 ∧ ∃ g, g ≠ 0 ∧ A.state g = 0)
+    (full_faithful : Function.Injective (A.fullAction L).V)
+    (real_pos :
+      0 < ‖YangMills.OS.projectedTransfer A.transfer A.vac‖ ∧ 0 < ‖YangMills.OS.projectedTransfer A.T (A.j 1)‖)
+    (plaquette_pos : ∀ (n : ℕ), 0 < YangMills.OS.TwoSided.connected μ (YangMills.OS.SpatialGraph.Thermo.probe k) n)
+    (site_completion :
+      ∃ B,
+        (B.K = fun f g => ↑(YangMills.OS.TwoSided.reflected μ (↑f) (↑g) 0)) ∧
+          ∃ U, ∀ (f : ↥(YangMills.OS.SpatialGraph.Thermo.physical k)), U (B.vec f) = (A.J L) f)
+    (link_completion :
+      ∃ B,
+        (B.K = fun f g => ↑(YangMills.OS.TwoSided.reflected μ f g 1)) ∧
+          ∃ U, ∀ (f : YangMills.OS.SpatialGraph.Thermo.Test k), U (B.vec f) = (A.link L) f)
+    (total : Dense ↑(Submodule.span ℂ (Set.range ⇑(A.J L))))
+    (quotient :
+      ∀ (f g : ↥(YangMills.OS.SpatialGraph.Thermo.physical k)),
+        (A.J L) f = (A.J L) g ↔ YangMills.OS.TwoSided.reflected μ (↑f - ↑g) (↑f - ↑g) 0 = 0)
+    (vacuum : (A.J L) (YangMills.OS.SpatialGraph.Thermo.unitTest k) = YangMills.OS.osVacuum (A.system L).toOSData)
+    (matrix_element :
+      ∀ (f g : ↥(YangMills.OS.SpatialGraph.Thermo.physical k)) (n : ℕ),
+        inner ℂ ((A.J L) f) ((YangMills.OS.osTransfer (A.system L).toOSData ↑n) ((A.J L) g)) =
+          ↑(YangMills.OS.TwoSided.reflected μ (↑f) (↑g) n))
+    (translation :
+      ∀ (a : YangMills.OS.Lattice 3) (f : ↥(YangMills.OS.SpatialGraph.Thermo.physical k)),
+        ((A.system L).V a) ((A.J L) f) = (A.J L) ((YangMills.OS.SpatialGraph.Thermo.shift a) f))
+    (delay :
+      ∀ (f : ↥(YangMills.OS.SpatialGraph.Thermo.physical k)),
+        (YangMills.OS.osTransfer (A.system L).toOSData 1) ((A.J L) f) =
+          (A.J L) (YangMills.OS.SpatialGraph.Thermo.delayOne f))
+    (link_total : Dense ↑(Submodule.span ℂ (Set.range ⇑(A.link L))))
+    (link_null :
+      ∀ (f g : YangMills.OS.SpatialGraph.Thermo.Test k),
+        (A.link L) f = (A.link L) g ↔ YangMills.OS.TwoSided.reflected μ (f - g) (f - g) 1 = 0)
+    (link_vac : (A.link L) 1 = YangMills.OS.osVacuum (A.system L).toOSData)
+    (link_pair :
+      ∀ (f g : YangMills.OS.SpatialGraph.Thermo.Test k) (n : ℕ),
+        inner ℂ ((A.link L) f) ((YangMills.OS.osTransfer (A.system L).toOSData ↑n) ((A.link L) g)) =
+          ↑(YangMills.OS.TwoSided.reflected μ f g (n + 1)))
+    (link_shift :
+      ∀ (a : YangMills.OS.Lattice 3) (f : YangMills.OS.SpatialGraph.Thermo.Test k),
+        ((A.system L).V a) ((A.link L) f) = (A.link L) ((YangMills.OS.SpatialGraph.Thermo.shiftTest a) f))
+    (link_later :
+      ∀ (f : YangMills.OS.SpatialGraph.Thermo.Test k),
+        (YangMills.OS.osTransfer (A.system L).toOSData 1) ((A.link L) f) = (A.link L) (YangMills.OS.TwoSided.later f))
+    (faithful : Function.Injective (A.system L).V)
+    (fixed :
+      ∀ (v : YangMills.OS.OSHilbert (A.system L).B),
+        (YangMills.OS.osTransfer (A.system L).toOSData 1) v = v ↔
+          v = inner ℂ (YangMills.OS.osVacuum (A.system L).toOSData) v • YangMills.OS.osVacuum (A.system L).toOSData)
+    (selfAdjoint : IsSelfAdjoint (YangMills.OS.osTransfer (A.system L).toOSData 1))
+    (positive : 0 ≤ YangMills.OS.osTransfer (A.system L).toOSData 1)
+    (injective : Function.Injective ⇑(YangMills.OS.osTransfer (A.system L).toOSData 1))
+    (contraction : ‖YangMills.OS.osTransfer (A.system L).toOSData 1‖ ≤ 1)
+    (gap :
+      0 <
+          ‖YangMills.OS.projectedTransferC (YangMills.OS.osTransfer (A.system L).toOSData 1)
+              (YangMills.OS.osVacuum (A.system L).toOSData)‖ ∧
+        ‖YangMills.OS.projectedTransferC (YangMills.OS.osTransfer (A.system L).toOSData 1)
+              (YangMills.OS.osVacuum (A.system L).toOSData)‖ ≤
+          1 / 2)
+    (massive : YangMills.OS.SpatialMassGap (A.system L) (Real.log 2)) : YangMills.OS.SpatialGraph.Thermo.InfiniteOS A L
+def YangMills.OS.SpatialGraph.Thermo.JointClustering : {E : Type} →
+  [inst : AddCommGroup E] → [inst_1 : Module ℂ E] → YangMills.OS.SpatialOSData E 3 → Prop :=
+fun {E} [AddCommGroup E] [Module ℂ E] S =>
+  ∀ {ι : Type} {l : Filter ι} (a : ι → YangMills.OS.Lattice 3) (t : ι → NNReal),
+    Filter.Tendsto (fun i => YangMills.OS.SpatialGraph.Thermo.jointLength (a i) (t i)) l Filter.atTop →
+      ∀ (x y : YangMills.OS.OSHilbert S.B),
+        Filter.Tendsto (fun i => inner ℂ x ((S.euclidean (a i, t i)) y)) l
+          (nhds (inner ℂ x (YangMills.OS.osVacuum S.toOSData) * inner ℂ (YangMills.OS.osVacuum S.toOSData) y))
+structure YangMills.OS.SpatialGraph.Thermo.LatticeFrame : Type
+number of parameters: 0
+fields:
+  YangMills.OS.SpatialGraph.Thermo.LatticeFrame.origin : YangMills.OS.SpatialGraph.Thermo.Point
+  YangMills.OS.SpatialGraph.Thermo.LatticeFrame.axes : Equiv.Perm YangMills.OS.SpatialGraph.Thermo.Axis
+  YangMills.OS.SpatialGraph.Thermo.LatticeFrame.reversed : Finset YangMills.OS.SpatialGraph.Thermo.Axis
+constructor:
+  YangMills.OS.SpatialGraph.Thermo.LatticeFrame.mk (origin : YangMills.OS.SpatialGraph.Thermo.Point)
+    (axes : Equiv.Perm YangMills.OS.SpatialGraph.Thermo.Axis)
+    (reversed : Finset YangMills.OS.SpatialGraph.Thermo.Axis) : YangMills.OS.SpatialGraph.Thermo.LatticeFrame
+def YangMills.OS.SpatialGraph.Thermo.LatticeFrame.connectedPair : {k : ℕ} →
+  YangMills.OS.SpatialGraph.Thermo.LatticeFrame →
+    MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k) →
+      YangMills.OS.SpatialGraph.Thermo.Test k → ℕ → ℝ :=
+fun {k} b μ f n =>
+  b.pairing μ f f 0 n - (YangMills.OS.TwoSided.expect μ fun w => f (YangMills.OS.TwoSided.future (b.field w))) ^ 2
+def YangMills.OS.SpatialGraph.Thermo.LatticeFrame.displacement : YangMills.OS.SpatialGraph.Thermo.LatticeFrame →
+  YangMills.OS.SpatialGraph.Thermo.Point → YangMills.OS.SpatialGraph.Thermo.Point :=
+fun b z =>
+  (YangMills.OS.SpatialGraph.Thermo.permutePoint b.axes) (YangMills.OS.SpatialGraph.Thermo.mirrorPoint b.reversed z)
+def YangMills.OS.SpatialGraph.Thermo.LatticeFrame.field : YangMills.OS.SpatialGraph.Thermo.LatticeFrame →
+  {k : ℕ} → YangMills.OS.SpatialGraph.Thermo.Config k → YangMills.OS.SpatialGraph.Thermo.Config k :=
+fun b {k} => YangMills.OS.SpatialGraph.Thermo.motion b.origin b.axes b.reversed
+def YangMills.OS.SpatialGraph.Thermo.LawAt : {k : ℕ} →
+  [NeZero k] →
+    ℝ →
+      MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k) →
+        YangMills.OS.SpatialGraph.Thermo.Point → Prop :=
+fun {k} [NeZero k] β μ z =>
+  ∀ (b : YangMills.OS.SpatialGraph.Thermo.Block k) (F : YangMills.OS.SpatialGraph.Thermo.Config k → ℝ),
+    Continuous F →
+      (YangMills.OS.TwoSided.expect μ fun w =>
+          Real.exp (-(β * YangMills.OS.SpatialGraph.Thermo.energy (YangMills.OS.SpatialGraph.Thermo.roots z) w)) *
+            F (YangMills.OS.SpatialGraph.Thermo.pin z b * w)) =
+        YangMills.OS.TwoSided.expect μ fun w =>
+          Real.exp (-(β * YangMills.OS.SpatialGraph.Thermo.energy (YangMills.OS.SpatialGraph.Thermo.roots z) w)) * F w
+structure YangMills.OS.SpatialGraph.Thermo.Letter : Type
+number of parameters: 0
+fields:
+  YangMills.OS.SpatialGraph.Thermo.Letter.site : YangMills.OS.SpatialGraph.Thermo.Point
+  YangMills.OS.SpatialGraph.Thermo.Letter.direction : Option (Fin 3)
+  YangMills.OS.SpatialGraph.Thermo.Letter.positive : Bool
+constructor:
+  YangMills.OS.SpatialGraph.Thermo.Letter.mk (site : YangMills.OS.SpatialGraph.Thermo.Point)
+    (direction : Option (Fin 3)) (positive : Bool) : YangMills.OS.SpatialGraph.Thermo.Letter
+def YangMills.OS.SpatialGraph.Thermo.Letter.eval : {k : ℕ} →
+  YangMills.OS.SpatialGraph.Thermo.Letter → YangMills.OS.SpatialGraph.Thermo.Config k → YangMills.OS.Color k :=
+fun {k} l w =>
+  have b := YangMills.OS.SpatialGraph.Thermo.read w l.site;
+  have u :=
+    match l.direction with
+    | none => b.2
+    | some i => b.1 i;
+  if l.positive = true then u else u⁻¹
+structure YangMills.OS.SpatialGraph.Thermo.Limit {k : ℕ} [NeZero k] {β : ℝ} (hb : 0 < β) (φ : ℕ → ℕ)
+  (μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)) : Prop
+number of parameters: 6
+fields:
+  YangMills.OS.SpatialGraph.Thermo.Limit.increasing : StrictMono φ
+  YangMills.OS.SpatialGraph.Thermo.Limit.weak : Filter.Tendsto
+      (fun i => YangMills.OS.SpatialGraph.Thermo.volume k ⋯ (φ i + 2)) Filter.atTop (nhds μ)
+  YangMills.OS.SpatialGraph.Thermo.Limit.spatial : YangMills.OS.SpatialGraph.Thermo.Spatial μ
+  YangMills.OS.SpatialGraph.Thermo.Limit.massive : YangMills.OS.TwoSided.Massive μ
+  YangMills.OS.SpatialGraph.Thermo.Limit.variance : YangMills.OS.traceVariance k ≤
+      Real.exp (98 * β) ^ 2 * YangMills.OS.TwoSided.connected μ (YangMills.OS.SpatialGraph.Thermo.probe k) 0
+constructor:
+  YangMills.OS.SpatialGraph.Thermo.Limit.mk {k : ℕ} [NeZero k] {β : ℝ} {hb : 0 < β} {φ : ℕ → ℕ}
+    {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} (increasing : StrictMono φ)
+    (weak : Filter.Tendsto (fun i => YangMills.OS.SpatialGraph.Thermo.volume k ⋯ (φ i + 2)) Filter.atTop (nhds μ))
+    (spatial : YangMills.OS.SpatialGraph.Thermo.Spatial μ) (massive : YangMills.OS.TwoSided.Massive μ)
+    (variance :
+      YangMills.OS.traceVariance k ≤
+        Real.exp (98 * β) ^ 2 * YangMills.OS.TwoSided.connected μ (YangMills.OS.SpatialGraph.Thermo.probe k) 0) :
+    YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ
+def YangMills.OS.SpatialGraph.Thermo.LocalLaw : {k : ℕ} →
+  [NeZero k] → ℝ → MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k) → Prop :=
+fun {k} [NeZero k] β μ => ∀ (z : YangMills.OS.SpatialGraph.Thermo.Point), YangMills.OS.SpatialGraph.Thermo.LawAt β μ z
+def YangMills.OS.SpatialGraph.Thermo.OnSites : {k : ℕ} →
+  Finset YangMills.OS.SpatialGraph.Thermo.Point → (YangMills.OS.SpatialGraph.Thermo.Config k → ℝ) → Prop :=
+fun {k} S F =>
+  ∀ (w v : YangMills.OS.SpatialGraph.Thermo.Config k),
+    (∀ x ∈ S, YangMills.OS.SpatialGraph.Thermo.read w x = YangMills.OS.SpatialGraph.Thermo.read v x) → F w = F v
+@[reducible] def YangMills.OS.SpatialGraph.Thermo.Point : Type :=
+YangMills.OS.Lattice 3 × ℤ
+structure YangMills.OS.SpatialGraph.Thermo.Reconstruction {k : ℕ}
+  (μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)) (H : Type) [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] : Type
+number of parameters: 6
+fields:
+  YangMills.OS.SpatialGraph.Thermo.Reconstruction.j : YangMills.OS.SpatialGraph.Thermo.Test k →ₗ[ℝ] H
+  YangMills.OS.SpatialGraph.Thermo.Reconstruction.T : H →L[ℝ] H
+  YangMills.OS.SpatialGraph.Thermo.Reconstruction.dense : DenseRange ⇑self.j
+  YangMills.OS.SpatialGraph.Thermo.Reconstruction.gap : YangMills.OS.TransferGap self.T (self.j 1) (1 / 2)
+  YangMills.OS.SpatialGraph.Thermo.Reconstruction.time : ∀ (f : YangMills.OS.SpatialGraph.Thermo.Test k),
+      self.T (self.j f) = self.j (YangMills.OS.TwoSided.later f)
+  YangMills.OS.SpatialGraph.Thermo.Reconstruction.pair : ∀ (f g : YangMills.OS.SpatialGraph.Thermo.Test k) (n : ℕ),
+      inner ℝ (self.j f) ((self.T ^ n) (self.j g)) = YangMills.OS.TwoSided.reflected μ f g n
+constructor:
+  YangMills.OS.SpatialGraph.Thermo.Reconstruction.mk {k : ℕ}
+    {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} {H : Type} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] (j : YangMills.OS.SpatialGraph.Thermo.Test k →ₗ[ℝ] H) (T : H →L[ℝ] H)
+    (dense : DenseRange ⇑j) (gap : YangMills.OS.TransferGap T (j 1) (1 / 2))
+    (time : ∀ (f : YangMills.OS.SpatialGraph.Thermo.Test k), T (j f) = j (YangMills.OS.TwoSided.later f))
+    (pair :
+      ∀ (f g : YangMills.OS.SpatialGraph.Thermo.Test k) (n : ℕ),
+        inner ℝ (j f) ((T ^ n) (j g)) = YangMills.OS.TwoSided.reflected μ f g n) :
+    YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H
+def YangMills.OS.SpatialGraph.Thermo.Reconstruction.excitation : {k : ℕ} →
+  [inst : NeZero k] →
+    {β : ℝ} →
+      {hb : 0 < β} →
+        {φ : ℕ → ℕ} →
+          {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} →
+            {H : Type} →
+              [inst_1 : NormedAddCommGroup H] →
+                [inst_2 : InnerProductSpace ℝ H] →
+                  [inst_3 : CompleteSpace H] →
+                    (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H) →
+                      (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) → YangMills.OS.OSHilbert (A.system L).B :=
+fun {k} [NeZero k] {β} {hb} {φ} {μ} {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] A L =>
+  (A.J L) (YangMills.OS.SpatialGraph.Thermo.physicalSquare k) -
+    inner ℂ (YangMills.OS.osVacuum (A.system L).toOSData)
+        ((A.J L) (YangMills.OS.SpatialGraph.Thermo.physicalSquare k)) •
+      YangMills.OS.osVacuum (A.system L).toOSData
+def YangMills.OS.SpatialGraph.Thermo.Reconstruction.space : {k : ℕ} →
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} →
+    {H : Type} →
+      [inst : NormedAddCommGroup H] →
+        [inst_1 : InnerProductSpace ℝ H] →
+          [inst_2 : CompleteSpace H] → YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H → Submodule ℝ H :=
+fun {k} {μ} {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] A =>
+  (A.j ∘ₗ (YangMills.OS.SpatialGraph.Thermo.physical k).subtype).range.topologicalClosure
+def YangMills.OS.SpatialGraph.Thermo.Reconstruction.state : {k : ℕ} →
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} →
+    {H : Type} →
+      [inst : NormedAddCommGroup H] →
+        [inst_1 : InnerProductSpace ℝ H] →
+          [inst_2 : CompleteSpace H] →
+            (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H) →
+              ↥(YangMills.OS.SpatialGraph.Thermo.physical k) →ₗ[ℝ] ↥A.space :=
+fun {k} {μ} {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] A =>
+  LinearMap.codRestrict A.space (A.j ∘ₗ (YangMills.OS.SpatialGraph.Thermo.physical k).subtype) ⋯
+def YangMills.OS.SpatialGraph.Thermo.Reconstruction.transfer : {k : ℕ} →
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} →
+    {H : Type} →
+      [inst : NormedAddCommGroup H] →
+        [inst_1 : InnerProductSpace ℝ H] →
+          [inst_2 : CompleteSpace H] →
+            (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H) → ↥A.space →L[ℝ] ↥A.space :=
+fun {k} {μ} {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] A =>
+  (A.T.comp A.space.subtypeL).codRestrict A.space ⋯
+def YangMills.OS.SpatialGraph.Thermo.Reconstruction.vac : {k : ℕ} →
+  {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} →
+    {H : Type} →
+      [inst : NormedAddCommGroup H] →
+        [inst_1 : InnerProductSpace ℝ H] →
+          [inst_2 : CompleteSpace H] → (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H) → ↥A.space :=
+fun {k} {μ} {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] A => A.state ⟨1, ⋯⟩
+@[reducible] def YangMills.OS.SpatialGraph.Thermo.Test : ℕ → Type :=
+fun k => C(YangMills.OS.SpatialGraph.Thermo.Positive k, ℝ)
+def YangMills.OS.SpatialGraph.Thermo.decayRate : ℝ → ℝ :=
+fun β => -Real.log (YangMills.OS.SpatialGraph.Thermo.stepFactor β) / 2
+def YangMills.OS.SpatialGraph.Thermo.futureTest : {k : ℕ} →
+  YangMills.OS.SpatialGraph.Thermo.Test k → C(YangMills.OS.SpatialGraph.Thermo.Config k, ℝ) :=
+fun {k} f => { toFun := fun w => f (YangMills.OS.TwoSided.future w), continuous_toFun := ⋯ }
+def YangMills.OS.SpatialGraph.Thermo.jointLength : YangMills.OS.Lattice 3 → NNReal → ℝ :=
+fun a t => ↑(∑ j, (a j).natAbs) + ↑t
+def YangMills.OS.SpatialGraph.Thermo.lengthBound : ℝ → ℝ :=
+fun β => (YangMills.OS.SpatialGraph.Thermo.decayRate β)⁻¹
+def YangMills.OS.SpatialGraph.Thermo.length₁ : YangMills.OS.SpatialGraph.Thermo.Point → ℕ :=
+fun x => ∑ i, (x.1 i).natAbs + x.2.natAbs
+def YangMills.OS.SpatialGraph.Thermo.linkAt : {k : ℕ} →
+  YangMills.OS.SpatialGraph.Thermo.Config k →
+    YangMills.OS.SpatialGraph.Thermo.Point → YangMills.OS.SpatialGraph.Thermo.Axis → YangMills.OS.Color k :=
+fun {k} w x => YangMills.OS.SpatialGraph.Thermo.component (YangMills.OS.SpatialGraph.Thermo.read w x)
+def YangMills.OS.SpatialGraph.Thermo.meanℂ : {k : ℕ} →
+  MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k) →
+    (YangMills.OS.SpatialGraph.Thermo.Config k → ℂ) → ℂ :=
+fun {k} μ F => ∫ (w : YangMills.OS.SpatialGraph.Thermo.Config k), F w ∂↑μ
+def YangMills.OS.SpatialGraph.Thermo.mirrorField : {k : ℕ} →
+  Finset YangMills.OS.SpatialGraph.Thermo.Axis →
+    YangMills.OS.SpatialGraph.Thermo.Config k → YangMills.OS.SpatialGraph.Thermo.Config k :=
+fun {k} s w =>
+  YangMills.OS.SpatialGraph.Thermo.assemble fun x =>
+    YangMills.OS.SpatialGraph.Thermo.blockOf fun i =>
+      if i ∈ s then
+        (YangMills.OS.SpatialGraph.Thermo.linkAt w
+            (YangMills.OS.SpatialGraph.Thermo.mirrorPoint s x - YangMills.OS.SpatialGraph.Thermo.basis i) i)⁻¹
+      else YangMills.OS.SpatialGraph.Thermo.linkAt w (YangMills.OS.SpatialGraph.Thermo.mirrorPoint s x) i
+def YangMills.OS.SpatialGraph.Thermo.mirrorPoint : Finset YangMills.OS.SpatialGraph.Thermo.Axis →
+  YangMills.OS.SpatialGraph.Thermo.Point → YangMills.OS.SpatialGraph.Thermo.Point :=
+fun s x =>
+  YangMills.OS.SpatialGraph.Thermo.fromCoords fun i =>
+    if i ∈ s then -YangMills.OS.SpatialGraph.Thermo.coordAt x i else YangMills.OS.SpatialGraph.Thermo.coordAt x i
+def YangMills.OS.SpatialGraph.Thermo.mixedSquare : List YangMills.OS.SpatialGraph.Thermo.Letter :=
+[{ site := 0, direction := some 0, positive := true },
+  { site := (YangMills.OS.SpatialGraph.Thermo.unitDir 0, 0), direction := none, positive := true },
+  { site := YangMills.OS.SpatialGraph.Thermo.up, direction := some 0, positive := false },
+  { site := 0, direction := none, positive := false }]
+def YangMills.OS.SpatialGraph.Thermo.motion : {k : ℕ} →
+  YangMills.OS.SpatialGraph.Thermo.Point →
+    Equiv.Perm YangMills.OS.SpatialGraph.Thermo.Axis →
+      Finset YangMills.OS.SpatialGraph.Thermo.Axis →
+        YangMills.OS.SpatialGraph.Thermo.Config k → YangMills.OS.SpatialGraph.Thermo.Config k :=
+fun {k} a p s =>
+  YangMills.OS.SpatialGraph.Thermo.mirrorField s ∘
+    YangMills.OS.SpatialGraph.Thermo.permuteField p ∘ YangMills.OS.SpatialGraph.Thermo.spacetimeShift a
+def YangMills.OS.SpatialGraph.Thermo.pastTest : {k : ℕ} →
+  [NeZero k] → YangMills.OS.SpatialGraph.Thermo.Test k → C(YangMills.OS.SpatialGraph.Thermo.Config k, ℝ) :=
+fun {k} [NeZero k] f => { toFun := fun w => f (YangMills.OS.TwoSided.past w), continuous_toFun := ⋯ }
+def YangMills.OS.SpatialGraph.Thermo.permuteField : {k : ℕ} →
+  Equiv.Perm YangMills.OS.SpatialGraph.Thermo.Axis →
+    YangMills.OS.SpatialGraph.Thermo.Config k → YangMills.OS.SpatialGraph.Thermo.Config k :=
+fun {k} p w =>
+  YangMills.OS.SpatialGraph.Thermo.assemble fun x =>
+    YangMills.OS.SpatialGraph.Thermo.blockOf fun i =>
+      YangMills.OS.SpatialGraph.Thermo.linkAt w ((YangMills.OS.SpatialGraph.Thermo.permutePoint p) x) (p i)
+def YangMills.OS.SpatialGraph.Thermo.permutePoint : Equiv.Perm YangMills.OS.SpatialGraph.Thermo.Axis →
+  YangMills.OS.SpatialGraph.Thermo.Point ≃+ YangMills.OS.SpatialGraph.Thermo.Point :=
+fun p =>
+  {
+    toFun := fun x =>
+      YangMills.OS.SpatialGraph.Thermo.fromCoords fun i =>
+        YangMills.OS.SpatialGraph.Thermo.coordAt x ((Equiv.symm p) i),
+    invFun := fun x =>
+      YangMills.OS.SpatialGraph.Thermo.fromCoords fun i => YangMills.OS.SpatialGraph.Thermo.coordAt x (p i),
+    left_inv := ⋯, right_inv := ⋯, map_add' := ⋯ }
+def YangMills.OS.SpatialGraph.Thermo.physical : (k : ℕ) → Submodule ℝ (YangMills.OS.SpatialGraph.Thermo.Test k) :=
+fun k =>
+  {
+    carrier :=
+      {f |
+        ∀ (b : YangMills.OS.SpatialGraph.Thermo.TimeLinks k) (x : YangMills.OS.SpatialGraph.Thermo.Space k)
+          (a : YangMills.OS.SpatialGraph.Thermo.TimeLinks k) (y : YangMills.OS.SpatialGraph.Thermo.Space k)
+          (u : ℕ → YangMills.OS.SpatialGraph.Thermo.TimeLinks k × YangMills.OS.SpatialGraph.Thermo.Space k),
+          f (YangMills.OS.SpatialGraph.Thermo.act b x, YangMills.OS.TwoSided.prepend (b * a, y) u) =
+            f (x, YangMills.OS.TwoSided.prepend (a, y) u)},
+    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+def YangMills.OS.SpatialGraph.Thermo.physicalSquare : (k : ℕ) →
+  [NeZero k] → ↥(YangMills.OS.SpatialGraph.Thermo.physical k) :=
+fun k [NeZero k] => ⟨YangMills.OS.SpatialGraph.Thermo.probe k, ⋯⟩
+def YangMills.OS.SpatialGraph.Thermo.probe : (k : ℕ) → [NeZero k] → YangMills.OS.SpatialGraph.Thermo.Test k :=
+fun k [NeZero k] =>
+  { toFun := fun p => YangMills.OS.traceProbe k (YangMills.OS.SpatialGraph.Thermo.square p.1), continuous_toFun := ⋯ }
+def YangMills.OS.SpatialGraph.Thermo.radius : Finset YangMills.OS.SpatialGraph.Thermo.Point → ℕ :=
+fun S => S.sup YangMills.OS.SpatialGraph.Thermo.length₁
+def YangMills.OS.SpatialGraph.Thermo.squarePrefactor : (k : ℕ) → [NeZero k] → ℝ → ℝ :=
+fun k [NeZero k] β =>
+  2 * ‖YangMills.OS.SpatialGraph.Thermo.pastTest (YangMills.OS.SpatialGraph.Thermo.probe k)‖ *
+        ‖YangMills.OS.SpatialGraph.Thermo.futureTest (YangMills.OS.SpatialGraph.Thermo.probe k)‖ *
+      ↑YangMills.OS.SpatialGraph.Thermo.squareSites.card *
+    Real.exp
+      (YangMills.OS.SpatialGraph.Thermo.decayRate β *
+        (↑(YangMills.OS.SpatialGraph.Thermo.radius YangMills.OS.SpatialGraph.Thermo.squareSites) +
+            ↑(YangMills.OS.SpatialGraph.Thermo.radius YangMills.OS.SpatialGraph.Thermo.squareSites) +
+          1))
+def YangMills.OS.SpatialGraph.Thermo.squareSites : Finset YangMills.OS.SpatialGraph.Thermo.Point :=
+{0, (YangMills.OS.SpatialGraph.Thermo.unitDir 0, 0), (YangMills.OS.SpatialGraph.Thermo.unitDir 1, 0)}
+def YangMills.OS.SpatialGraph.Thermo.transport : {k : ℕ} →
+  List YangMills.OS.SpatialGraph.Thermo.Letter → YangMills.OS.SpatialGraph.Thermo.Config k → YangMills.OS.Color k :=
+fun {k} x x_1 =>
+  List.brecOn (motive := fun x => YangMills.OS.SpatialGraph.Thermo.Config k → YangMills.OS.Color k) x
+    (fun x f x_2 =>
+      (match (motive :=
+          (x : List YangMills.OS.SpatialGraph.Thermo.Letter) →
+            YangMills.OS.SpatialGraph.Thermo.Config k →
+              List.below (motive := fun x => YangMills.OS.SpatialGraph.Thermo.Config k → YangMills.OS.Color k) x →
+                YangMills.OS.Color k)
+          x, x_2 with
+        | [], x => fun x => 1
+        | l :: ls, w => fun x => l.eval w * x.1 w)
+        f)
+    x_1
+def YangMills.OS.SpatialGraph.Thermo.wilsonWord : (k : ℕ) →
+  [NeZero k] → List YangMills.OS.SpatialGraph.Thermo.Letter → C(YangMills.OS.SpatialGraph.Thermo.Config k, ℂ) :=
+fun k [NeZero k] ls =>
+  { toFun := fun w => (↑(YangMills.OS.SpatialGraph.Thermo.transport ls w)).trace / ↑k, continuous_toFun := ⋯ }
+structure YangMills.OS.SpatialMassGap.{u_1} {A : Type u_1} [AddCommGroup A] [Module ℂ A] {d : ℕ}
+  (S : YangMills.OS.SpatialOSData A d) (m : ℝ) : Prop
+number of parameters: 6
+fields:
+  YangMills.OS.SpatialMassGap.clustering : YangMills.OS.OSExpClustering S.toOSData m
+  YangMills.OS.SpatialMassGap.time : YangMills.OS.OSTimeEvolutionGapPackage S.toOSData m
+  YangMills.OS.SpatialMassGap.selfAdjoint : IsSelfAdjoint (YangMills.OS.osHamiltonian S.toOSData)
+  YangMills.OS.SpatialMassGap.dense : Dense ↑(YangMills.OS.osHamiltonian S.toOSData).domain
+  YangMills.OS.SpatialMassGap.proper : (YangMills.OS.osHamiltonian S.toOSData).domain ≠ ⊤
+  YangMills.OS.SpatialMassGap.unbounded : ∀ (C : ℝ),
+      ∃ v, C * ‖↑v‖ ^ 2 < (inner ℂ (↑v) ((YangMills.OS.osHam S.toOSData) v)).re
+  YangMills.OS.SpatialMassGap.infinite : ¬FiniteDimensional ℂ (YangMills.OS.OSHilbert S.B)
+  YangMills.OS.SpatialMassGap.generator : ∀ (v : ↥(YangMills.OS.osHamDomain S.toOSData)) (t : ℝ),
+      HasDerivAt (fun r => (YangMills.OS.osUnitaryGroup S.toOSData r) ↑v)
+        (-Complex.I • (YangMills.OS.osUnitaryGroup S.toOSData t) ((YangMills.OS.osHam S.toOSData) v)) t
+  YangMills.OS.SpatialMassGap.exactDomain : ∀ (v : YangMills.OS.OSHilbert S.B),
+      DifferentiableAt ℝ (fun t => (YangMills.OS.osUnitaryGroup S.toOSData t) v) 0 ↔
+        v ∈ (YangMills.OS.osHamiltonian S.toOSData).domain
+  YangMills.OS.SpatialMassGap.hamiltonian : ∀ (a : YangMills.OS.Lattice d) (v : ↥(YangMills.OS.osHamDomain S.toOSData)),
+      ∃ (h : (S.V a) ↑v ∈ (YangMills.OS.osHamiltonian S.toOSData).domain),
+        ↑(YangMills.OS.osHamiltonian S.toOSData) ⟨(S.V a) ↑v, h⟩ = (S.V a) (↑(YangMills.OS.osHamiltonian S.toOSData) v)
+  YangMills.OS.SpatialMassGap.real_time : ∀ (a : YangMills.OS.Lattice d) (t : ℝ) (v : YangMills.OS.OSHilbert S.B),
+      (YangMills.OS.osUnitaryGroup S.toOSData t) ((S.V a) v) = (S.V a) ((YangMills.OS.osUnitaryGroup S.toOSData t) v)
+  YangMills.OS.SpatialMassGap.joint_gap : ∀ {χ : AddChar (YangMills.OS.Lattice d) Circle} {E : ℝ},
+      S.JointSpectrum χ E → χ = 0 ∧ E = 0 ∨ m ≤ E
+constructor:
+  YangMills.OS.SpatialMassGap.mk.{u_1} {A : Type u_1} [AddCommGroup A] [Module ℂ A] {d : ℕ}
+    {S : YangMills.OS.SpatialOSData A d} {m : ℝ} (clustering : YangMills.OS.OSExpClustering S.toOSData m)
+    (time : YangMills.OS.OSTimeEvolutionGapPackage S.toOSData m)
+    (selfAdjoint : IsSelfAdjoint (YangMills.OS.osHamiltonian S.toOSData))
+    (dense : Dense ↑(YangMills.OS.osHamiltonian S.toOSData).domain)
+    (proper : (YangMills.OS.osHamiltonian S.toOSData).domain ≠ ⊤)
+    (unbounded : ∀ (C : ℝ), ∃ v, C * ‖↑v‖ ^ 2 < (inner ℂ (↑v) ((YangMills.OS.osHam S.toOSData) v)).re)
+    (infinite : ¬FiniteDimensional ℂ (YangMills.OS.OSHilbert S.B))
+    (generator :
+      ∀ (v : ↥(YangMills.OS.osHamDomain S.toOSData)) (t : ℝ),
+        HasDerivAt (fun r => (YangMills.OS.osUnitaryGroup S.toOSData r) ↑v)
+          (-Complex.I • (YangMills.OS.osUnitaryGroup S.toOSData t) ((YangMills.OS.osHam S.toOSData) v)) t)
+    (exactDomain :
+      ∀ (v : YangMills.OS.OSHilbert S.B),
+        DifferentiableAt ℝ (fun t => (YangMills.OS.osUnitaryGroup S.toOSData t) v) 0 ↔
+          v ∈ (YangMills.OS.osHamiltonian S.toOSData).domain)
+    (hamiltonian :
+      ∀ (a : YangMills.OS.Lattice d) (v : ↥(YangMills.OS.osHamDomain S.toOSData)),
+        ∃ (h : (S.V a) ↑v ∈ (YangMills.OS.osHamiltonian S.toOSData).domain),
+          ↑(YangMills.OS.osHamiltonian S.toOSData) ⟨(S.V a) ↑v, h⟩ =
+            (S.V a) (↑(YangMills.OS.osHamiltonian S.toOSData) v))
+    (real_time :
+      ∀ (a : YangMills.OS.Lattice d) (t : ℝ) (v : YangMills.OS.OSHilbert S.B),
+        (YangMills.OS.osUnitaryGroup S.toOSData t) ((S.V a) v) = (S.V a) ((YangMills.OS.osUnitaryGroup S.toOSData t) v))
+    (joint_gap : ∀ {χ : AddChar (YangMills.OS.Lattice d) Circle} {E : ℝ}, S.JointSpectrum χ E → χ = 0 ∧ E = 0 ∨ m ≤ E) :
+    YangMills.OS.SpatialMassGap S m
+structure YangMills.OS.SpatialOSData.{u_1} (A : Type u_1) [AddCommGroup A] [Module ℂ A] (d : ℕ) : Type u_1
+number of parameters: 4
+parents:
+  YangMills.OS.SpatialOSData.toOSData : YangMills.OS.OSData A
+fields:
+  YangMills.OS.OSData.B : YangMills.OS.OSSesquilinearForm A
+  YangMills.OS.OSData.vac : A
+  YangMills.OS.OSData.vac_norm : self.B.form self.vac self.vac = 1
+  YangMills.OS.OSData.shift : NNReal → A →ₗ[ℂ] A
+  YangMills.OS.OSData.shift_zero : self.shift 0 = LinearMap.id
+  YangMills.OS.OSData.shift_add : ∀ (s t : NNReal), self.shift (s + t) = self.shift s ∘ₗ self.shift t
+  YangMills.OS.OSData.shift_vac : ∀ (t : NNReal), (self.shift t) self.vac = self.vac
+  YangMills.OS.OSData.shift_symm : ∀ (t : NNReal) (f g : A),
+      self.B.form ((self.shift t) f) g = self.B.form f ((self.shift t) g)
+  YangMills.OS.OSData.os0_growth : ∀ (t : NNReal) (f : A) (ε : ℝ),
+      0 < ε → ∃ C, ∀ (n : ℕ), ‖(YangMills.OS.osEmbed self.B) ((self.shift (n • t)) f)‖ ≤ C * (1 + ε) ^ n
+  YangMills.OS.OSData.time_cont : ∀ (f g : A), Continuous fun t => self.B.form f ((self.shift t) g)
+  YangMills.OS.SpatialOSData.V : YangMills.OS.Lattice d →
+      YangMills.OS.OSHilbert self.B ≃ₗᵢ[ℂ] YangMills.OS.OSHilbert self.B
+  YangMills.OS.SpatialOSData.zero : ∀ (v : YangMills.OS.OSHilbert self.B), (self.V 0) v = v
+  YangMills.OS.SpatialOSData.add : ∀ (a b : YangMills.OS.Lattice d) (v : YangMills.OS.OSHilbert self.B),
+      (self.V (a + b)) v = (self.V a) ((self.V b) v)
+  YangMills.OS.SpatialOSData.vac_fixed : ∀ (a : YangMills.OS.Lattice d),
+      (self.V a) (YangMills.OS.osVacuum self.toOSData) = YangMills.OS.osVacuum self.toOSData
+  YangMills.OS.SpatialOSData.transfer : ∀ (a : YangMills.OS.Lattice d) (t : NNReal) (v : YangMills.OS.OSHilbert self.B),
+      (YangMills.OS.osTransfer self.toOSData t) ((self.V a) v) =
+        (self.V a) ((YangMills.OS.osTransfer self.toOSData t) v)
+constructor:
+  YangMills.OS.SpatialOSData.mk.{u_1} {A : Type u_1} [AddCommGroup A] [Module ℂ A] {d : ℕ}
+    (toOSData : YangMills.OS.OSData A)
+    (V : YangMills.OS.Lattice d → YangMills.OS.OSHilbert toOSData.B ≃ₗᵢ[ℂ] YangMills.OS.OSHilbert toOSData.B)
+    (zero : ∀ (v : YangMills.OS.OSHilbert toOSData.B), (V 0) v = v)
+    (add : ∀ (a b : YangMills.OS.Lattice d) (v : YangMills.OS.OSHilbert toOSData.B), (V (a + b)) v = (V a) ((V b) v))
+    (vac_fixed :
+      ∀ (a : YangMills.OS.Lattice d), (V a) (YangMills.OS.osVacuum toOSData) = YangMills.OS.osVacuum toOSData)
+    (transfer :
+      ∀ (a : YangMills.OS.Lattice d) (t : NNReal) (v : YangMills.OS.OSHilbert toOSData.B),
+        (YangMills.OS.osTransfer toOSData t) ((V a) v) = (V a) ((YangMills.OS.osTransfer toOSData t) v)) :
+    YangMills.OS.SpatialOSData A d
+field notation resolution order:
+  YangMills.OS.SpatialOSData, YangMills.OS.OSData
+def YangMills.OS.SpatialOSData.JointSpectrum.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] →
+    [inst_1 : Module ℂ A] →
+      {d : ℕ} → YangMills.OS.SpatialOSData A d → AddChar (YangMills.OS.Lattice d) Circle → ℝ → Prop :=
+fun {A} [AddCommGroup A] [Module ℂ A] {d} S χ E =>
+  ∃ u,
+    (∀ (n : ℕ), ‖↑(u n)‖ = 1) ∧
+      Filter.Tendsto (fun n => (YangMills.OS.osHam S.toOSData) (u n) - ↑E • ↑(u n)) Filter.atTop (nhds 0) ∧
+        ∀ (a : YangMills.OS.Lattice d), Filter.Tendsto (fun n => (S.V a) ↑(u n) - ↑(χ a) • ↑(u n)) Filter.atTop (nhds 0)
+def YangMills.OS.SpatialOSData.euclidean.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] →
+    [inst_1 : Module ℂ A] →
+      {d : ℕ} →
+        (S : YangMills.OS.SpatialOSData A d) →
+          YangMills.OS.Lattice d × NNReal → YangMills.OS.OSHilbert S.B →L[ℂ] YangMills.OS.OSHilbert S.B :=
+fun {A} [AddCommGroup A] [Module ℂ A] {d} S p =>
+  (S.V p.1).toLinearIsometry.toContinuousLinearMap.comp (YangMills.OS.osTransfer S.toOSData p.2)
+@[reducible] def YangMills.OS.TwoSided.World : Type → Type → Type :=
+fun X A => (ℤ → X) × (ℤ → A)
+def YangMills.OS.TwoSided.connected : {X A : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : TopologicalSpace A] →
+      [inst_2 : MeasurableSpace X] →
+        [inst_3 : MeasurableSpace A] →
+          [Group A] →
+            MeasureTheory.ProbabilityMeasure (YangMills.OS.TwoSided.World X A) →
+              C(YangMills.OS.TwoSided.Half X A, ℝ) → ℕ → ℝ :=
+fun {X A} [TopologicalSpace X] [TopologicalSpace A] [MeasurableSpace X] [MeasurableSpace A] [Group A] μ f n =>
+  YangMills.OS.TwoSided.reflected μ f f n - YangMills.OS.TwoSided.mean μ f ^ 2
+def YangMills.OS.TwoSided.expect : {X : Type} →
+  [inst : MeasurableSpace X] → MeasureTheory.ProbabilityMeasure X → (X → ℝ) → ℝ :=
+fun {X} [MeasurableSpace X] μ F => ∫ (x : X), F x ∂↑μ
+def YangMills.OS.TwoSided.future : {X A : Type} → YangMills.OS.TwoSided.World X A → YangMills.OS.TwoSided.Half X A :=
+fun {X A} w => (w.1 0, fun i => (w.2 ↑i, w.1 (↑i + 1)))
+def YangMills.OS.TwoSided.past : {X A : Type} →
+  [Inv A] → YangMills.OS.TwoSided.World X A → YangMills.OS.TwoSided.Half X A :=
+fun {X A} [Inv A] w => (w.1 0, fun i => ((w.2 (-(↑i + 1)))⁻¹, w.1 (-(↑i + 1))))
+def YangMills.OS.TwoSided.reflected : {X A : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : TopologicalSpace A] →
+      [inst_2 : MeasurableSpace X] →
+        [inst_3 : MeasurableSpace A] →
+          [Group A] →
+            MeasureTheory.ProbabilityMeasure (YangMills.OS.TwoSided.World X A) →
+              C(YangMills.OS.TwoSided.Half X A, ℝ) → C(YangMills.OS.TwoSided.Half X A, ℝ) → ℕ → ℝ :=
+fun {X A} [TopologicalSpace X] [TopologicalSpace A] [MeasurableSpace X] [MeasurableSpace A] [Group A] μ f g n =>
+  YangMills.OS.TwoSided.expect μ fun w =>
+    f (YangMills.OS.TwoSided.past w) * g (YangMills.OS.TwoSided.delay n (YangMills.OS.TwoSided.future w))
+def YangMills.OS.osHamiltonian.{u} : {A : Type u} →
+  [inst : AddCommGroup A] →
+    [inst_1 : Module ℂ A] →
+      (D : YangMills.OS.OSData A) → YangMills.OS.OSHilbert D.B →ₗ.[ℂ] YangMills.OS.OSHilbert D.B :=
+fun {A} [AddCommGroup A] [Module ℂ A] D => { domain := YangMills.OS.osHamDomain D, toFun := YangMills.OS.osHam D }
+def YangMills.OS.osTransfer.{u} : {A : Type u} →
+  [inst : AddCommGroup A] →
+    [inst_1 : Module ℂ A] →
+      (D : YangMills.OS.OSData A) → NNReal → YangMills.OS.OSHilbert D.B →L[ℂ] YangMills.OS.OSHilbert D.B :=
+fun {A} [AddCommGroup A] [Module ℂ A] D t => (D.preTransfer t).extend UniformSpace.Completion.toComplL
+def YangMills.OS.osVacuum.{u} : {A : Type u} →
+  [inst : AddCommGroup A] → [inst_1 : Module ℂ A] → (D : YangMills.OS.OSData A) → YangMills.OS.OSHilbert D.B :=
+fun {A} [AddCommGroup A] [Module ℂ A] D => (YangMills.OS.osEmbed D.B) D.vac
+def YangMills.OS.traceProbe : (k : ℕ) → [NeZero k] → YangMills.OS.Color k → ℝ :=
+fun k [NeZero k] g => YangMills.fundamentalObservable k g / ↑k
+def YangMills.OS.SpatialGraph.Thermo.LatticeFrame.pairing : YangMills.OS.SpatialGraph.Thermo.LatticeFrame →
+  {k : ℕ} →
+    MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k) →
+      YangMills.OS.SpatialGraph.Thermo.Test k →
+        YangMills.OS.SpatialGraph.Thermo.Test k → YangMills.OS.Lattice 3 → ℕ → ℝ :=
+fun b {k} μ f g a n =>
+  YangMills.OS.TwoSided.expect μ fun w =>
+    f (YangMills.OS.TwoSided.past (b.field w)) *
+      g
+        (YangMills.OS.TwoSided.future
+          (b.field (YangMills.OS.SpatialGraph.Thermo.spacetimeShift (b.displacement (a, ↑n)) w)))
+def YangMills.OS.SpatialGraph.Thermo.LatticeFrame.letter : YangMills.OS.SpatialGraph.Thermo.LatticeFrame →
+  YangMills.OS.SpatialGraph.Thermo.Letter → YangMills.OS.SpatialGraph.Thermo.Letter :=
+fun b l =>
+  have i := b.axes l.direction;
+  have y := b.displacement l.site + b.origin;
+  if l.direction ∈ b.reversed then
+    { site := y - YangMills.OS.SpatialGraph.Thermo.basis i, direction := i, positive := !l.positive }
+  else { site := y, direction := i, positive := l.positive }
+@[reducible] def YangMills.OS.SpatialGraph.Thermo.Axis : Type :=
+Option (Fin 3)
+def YangMills.OS.SpatialGraph.Thermo.basis : YangMills.OS.SpatialGraph.Thermo.Axis →
+  YangMills.OS.SpatialGraph.Thermo.Point :=
+fun x =>
+  match x with
+  | none => YangMills.OS.SpatialGraph.Thermo.up
+  | some i => (YangMills.OS.SpatialGraph.Thermo.unitDir i, 0)
+def YangMills.OS.SpatialGraph.Thermo.coordAt : YangMills.OS.SpatialGraph.Thermo.Point →
+  YangMills.OS.SpatialGraph.Thermo.Axis → ℤ :=
+fun x x_1 =>
+  match x_1 with
+  | none => x.2
+  | some i => x.1 i
+def YangMills.OS.SpatialGraph.Thermo.component : {k : ℕ} →
+  YangMills.OS.SpatialGraph.Thermo.Block k → YangMills.OS.SpatialGraph.Thermo.Axis → YangMills.OS.Color k :=
+fun {k} b x =>
+  match x with
+  | none => b.2
+  | some i => b.1 i
+@[reducible] def YangMills.OS.SpatialGraph.Thermo.Space : ℕ → Type :=
+fun k => YangMills.OS.Lattice 3 × Fin 3 → YangMills.OS.Color k
+@[reducible] def YangMills.OS.SpatialGraph.Thermo.TimeLinks : ℕ → Type :=
+fun k => YangMills.OS.Lattice 3 → YangMills.OS.Color k
+@[reducible] def YangMills.OS.SpatialGraph.Thermo.Positive : ℕ → Type :=
+fun k =>
+  YangMills.OS.TwoSided.Half (YangMills.OS.SpatialGraph.Thermo.Space k) (YangMills.OS.SpatialGraph.Thermo.TimeLinks k)
+@[reducible] def YangMills.OS.SpatialGraph.Thermo.Tail : ℕ → Type :=
+fun k => ℕ → YangMills.OS.SpatialGraph.Thermo.TimeLinks k × YangMills.OS.SpatialGraph.Thermo.Space k
+def YangMills.OS.SpatialGraph.Thermo.act : {k : ℕ} →
+  YangMills.OS.SpatialGraph.Thermo.TimeLinks k →
+    YangMills.OS.SpatialGraph.Thermo.Space k → YangMills.OS.SpatialGraph.Thermo.Space k :=
+fun {k} b x e => b e.1 * x e * (b (e.1 + Pi.single e.2 1))⁻¹
+@[reducible] def YangMills.OS.SpatialGraph.Thermo.Reconstruction.system : {k : ℕ} →
+  [inst : NeZero k] →
+    {β : ℝ} →
+      {hb : 0 < β} →
+        {φ : ℕ → ℕ} →
+          {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} →
+            {H : Type} →
+              [inst_1 : NormedAddCommGroup H] →
+                [inst_2 : InnerProductSpace ℝ H] →
+                  [inst_3 : CompleteSpace H] →
+                    (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H) →
+                      (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) →
+                        YangMills.OS.SpatialOSData (A.step L).Tests 3 :=
+fun {k} [NeZero k] {β} {hb} {φ} {μ} {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] A L =>
+  (A.geometry L).spatial
+def YangMills.OS.SpatialGraph.Thermo.Reconstruction.J : {k : ℕ} →
+  [inst : NeZero k] →
+    {β : ℝ} →
+      {hb : 0 < β} →
+        {φ : ℕ → ℕ} →
+          {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} →
+            {H : Type} →
+              [inst_1 : NormedAddCommGroup H] →
+                [inst_2 : InnerProductSpace ℝ H] →
+                  [inst_3 : CompleteSpace H] →
+                    (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H) →
+                      (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) →
+                        ↥(YangMills.OS.SpatialGraph.Thermo.physical k) →ₗ[ℝ] YangMills.OS.OSHilbert (A.system L).B :=
+fun {k} [NeZero k] {β} {hb} {φ} {μ} {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] A L =>
+  (A.step L).inclusion.toLinearMap ∘ₗ A.state
+def YangMills.OS.SpatialGraph.Thermo.Reconstruction.link : {k : ℕ} →
+  [inst : NeZero k] →
+    {β : ℝ} →
+      {hb : 0 < β} →
+        {φ : ℕ → ℕ} →
+          {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} →
+            {H : Type} →
+              [inst_1 : NormedAddCommGroup H] →
+                [inst_2 : InnerProductSpace ℝ H] →
+                  [inst_3 : CompleteSpace H] →
+                    (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H) →
+                      (L : YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ) →
+                        YangMills.OS.SpatialGraph.Thermo.Test k →ₗ[ℝ] YangMills.OS.OSHilbert (A.system L).B :=
+fun {k} [NeZero k] {β} {hb} {φ} {μ} {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] A L =>
+  ↑(ContinuousLinearMap.restrictScalars ℝ (YangMills.OS.osTransfer (A.system L).toOSData (1 / 2))) ∘ₗ
+    (A.step L).inclusion.toLinearMap ∘ₗ A.project
+def YangMills.OS.SpatialGraph.Thermo.stepFactor : ℝ → ℝ :=
+fun β => 25 * (Real.exp (24 * β) - 1)
+structure YangMills.OS.OSData.{u_1} (A : Type u_1) [AddCommGroup A] [Module ℂ A] : Type u_1
+number of parameters: 3
+fields:
+  YangMills.OS.OSData.B : YangMills.OS.OSSesquilinearForm A
+  YangMills.OS.OSData.vac : A
+  YangMills.OS.OSData.vac_norm : self.B.form self.vac self.vac = 1
+  YangMills.OS.OSData.shift : NNReal → A →ₗ[ℂ] A
+  YangMills.OS.OSData.shift_zero : self.shift 0 = LinearMap.id
+  YangMills.OS.OSData.shift_add : ∀ (s t : NNReal), self.shift (s + t) = self.shift s ∘ₗ self.shift t
+  YangMills.OS.OSData.shift_vac : ∀ (t : NNReal), (self.shift t) self.vac = self.vac
+  YangMills.OS.OSData.shift_symm : ∀ (t : NNReal) (f g : A),
+      self.B.form ((self.shift t) f) g = self.B.form f ((self.shift t) g)
+  YangMills.OS.OSData.os0_growth : ∀ (t : NNReal) (f : A) (ε : ℝ),
+      0 < ε → ∃ C, ∀ (n : ℕ), ‖(YangMills.OS.osEmbed self.B) ((self.shift (n • t)) f)‖ ≤ C * (1 + ε) ^ n
+  YangMills.OS.OSData.time_cont : ∀ (f g : A), Continuous fun t => self.B.form f ((self.shift t) g)
+constructor:
+  YangMills.OS.OSData.mk.{u_1} {A : Type u_1} [AddCommGroup A] [Module ℂ A] (B : YangMills.OS.OSSesquilinearForm A)
+    (vac : A) (vac_norm : B.form vac vac = 1) (shift : NNReal → A →ₗ[ℂ] A) (shift_zero : shift 0 = LinearMap.id)
+    (shift_add : ∀ (s t : NNReal), shift (s + t) = shift s ∘ₗ shift t) (shift_vac : ∀ (t : NNReal), (shift t) vac = vac)
+    (shift_symm : ∀ (t : NNReal) (f g : A), B.form ((shift t) f) g = B.form f ((shift t) g))
+    (os0_growth :
+      ∀ (t : NNReal) (f : A) (ε : ℝ),
+        0 < ε → ∃ C, ∀ (n : ℕ), ‖(YangMills.OS.osEmbed B) ((shift (n • t)) f)‖ ≤ C * (1 + ε) ^ n)
+    (time_cont : ∀ (f g : A), Continuous fun t => B.form f ((shift t) g)) : YangMills.OS.OSData A
+structure YangMills.OS.OSExpClustering.{u} {A : Type u} [AddCommGroup A] [Module ℂ A] (D : YangMills.OS.OSData A)
+  (m : ℝ) : Prop
+number of parameters: 5
+fields:
+  YangMills.OS.OSExpClustering.mass_pos : 0 < m
+  YangMills.OS.OSExpClustering.decay : ∀ (f : A),
+      ∃ C, ∀ (t : NNReal), ‖D.B.form f ((D.shift t) f) - D.B.form f D.vac * D.B.form D.vac f‖ ≤ C * Real.exp (-m * ↑t)
+constructor:
+  YangMills.OS.OSExpClustering.mk.{u} {A : Type u} [AddCommGroup A] [Module ℂ A] {D : YangMills.OS.OSData A} {m : ℝ}
+    (mass_pos : 0 < m)
+    (decay :
+      ∀ (f : A),
+        ∃ C,
+          ∀ (t : NNReal), ‖D.B.form f ((D.shift t) f) - D.B.form f D.vac * D.B.form D.vac f‖ ≤ C * Real.exp (-m * ↑t)) :
+    YangMills.OS.OSExpClustering D m
+structure YangMills.OS.OSTimeEvolutionGapPackage.{u} {A : Type u} [AddCommGroup A] [Module ℂ A]
+  (D : YangMills.OS.OSData A) (m : ℝ) : Prop
+number of parameters: 5
+fields:
+  YangMills.OS.OSTimeEvolutionGapPackage.mass_pos : 0 < m
+  YangMills.OS.OSTimeEvolutionGapPackage.transfer_gap : ∀ (t : NNReal),
+      ‖YangMills.OS.projectedTransferC (YangMills.OS.osTransfer D t) (YangMills.OS.osVacuum D)‖ ≤ Real.exp (-m * ↑t)
+  YangMills.OS.OSTimeEvolutionGapPackage.vacuum_unique : ∀ (v : YangMills.OS.OSHilbert D.B),
+      (∀ (t : NNReal), (YangMills.OS.osTransfer D t) v = v) ↔ v ∈ ℂ ∙ YangMills.OS.osVacuum D
+  YangMills.OS.OSTimeEvolutionGapPackage.transfer_spectrum : ∀ (t : NNReal),
+      0 < ↑t → spectrum ℝ (YangMills.OS.osTransfer D t) ⊆ {1} ∪ Set.Icc 0 (Real.exp (-m * ↑t))
+  YangMills.OS.OSTimeEvolutionGapPackage.ham_vacuum : (YangMills.OS.osHam D) ⟨YangMills.OS.osVacuum D, ⋯⟩ = 0
+  YangMills.OS.OSTimeEvolutionGapPackage.ham_symm : ∀ (u v : ↥(YangMills.OS.osHamDomain D)),
+      inner ℂ (↑u) ((YangMills.OS.osHam D) v) = inner ℂ ((YangMills.OS.osHam D) u) ↑v
+  YangMills.OS.OSTimeEvolutionGapPackage.ham_nonneg : ∀ (v : ↥(YangMills.OS.osHamDomain D)),
+      0 ≤ (inner ℂ (↑v) ((YangMills.OS.osHam D) v)).re
+  YangMills.OS.OSTimeEvolutionGapPackage.ham_gap : ∀ (v : ↥(YangMills.OS.osHamDomain D)),
+      inner ℂ (YangMills.OS.osVacuum D) ↑v = 0 → m * ‖↑v‖ ^ 2 ≤ (inner ℂ (↑v) ((YangMills.OS.osHam D) v)).re
+  YangMills.OS.OSTimeEvolutionGapPackage.ham_no_eigenvalue : ∀ lam < m,
+      lam ≠ 0 → ∀ (v : ↥(YangMills.OS.osHamDomain D)), (YangMills.OS.osHam D) v = ↑lam • ↑v → ↑v = 0
+  YangMills.OS.OSTimeEvolutionGapPackage.ham_resolvent : ∀ (z : ℂ),
+      -m < z.re →
+        ∃ R,
+          ‖R‖ ≤ 1 / (z.re + m) ∧
+            (∀ (v : YangMills.OS.OSHilbert D.B),
+                inner ℂ (YangMills.OS.osVacuum D) v = 0 →
+                  ∃ (h : R v ∈ YangMills.OS.osHamDomain D), (YangMills.OS.osHam D) ⟨R v, h⟩ + z • R v = v) ∧
+              ∀ (v : ↥(YangMills.OS.osHamDomain D)),
+                inner ℂ (YangMills.OS.osVacuum D) ↑v = 0 → R ((YangMills.OS.osHam D) v + z • ↑v) = ↑v
+  YangMills.OS.OSTimeEvolutionGapPackage.hol_real : ∀ (t : ℝ),
+      0 < t → YangMills.OS.osHolomorphicSemigroup D ↑t = YangMills.OS.osTransfer D t.toNNReal
+  YangMills.OS.OSTimeEvolutionGapPackage.hol_add : ∀ (z₁ z₂ : ℂ),
+      0 < z₁.re →
+        0 < z₂.re →
+          YangMills.OS.osHolomorphicSemigroup D (z₁ + z₂) =
+            YangMills.OS.osHolomorphicSemigroup D z₁ * YangMills.OS.osHolomorphicSemigroup D z₂
+  YangMills.OS.OSTimeEvolutionGapPackage.hol_differentiable : DifferentiableOn ℂ (YangMills.OS.osHolomorphicSemigroup D)
+      {z | 0 < z.re}
+  YangMills.OS.OSTimeEvolutionGapPackage.hol_gap : ∀ (z : ℂ),
+      0 < z.re →
+        ‖YangMills.OS.osHolomorphicSemigroup D z - YangMills.OS.vacuumProjectionC (YangMills.OS.osVacuum D)‖ ≤
+          Real.exp (-m * z.re)
+  YangMills.OS.OSTimeEvolutionGapPackage.unitary_add : ∀ (s t : ℝ) (v : YangMills.OS.OSHilbert D.B),
+      (YangMills.OS.osUnitaryGroup D (s + t)) v =
+        (YangMills.OS.osUnitaryGroup D s) ((YangMills.OS.osUnitaryGroup D t) v)
+  YangMills.OS.OSTimeEvolutionGapPackage.unitary_vac : ∀ (t : ℝ),
+      (YangMills.OS.osUnitaryGroup D t) (YangMills.OS.osVacuum D) = YangMills.OS.osVacuum D
+  YangMills.OS.OSTimeEvolutionGapPackage.unitary_continuous : ∀ (v : YangMills.OS.OSHilbert D.B),
+      Continuous fun t => (YangMills.OS.osUnitaryGroup D t) v
+  YangMills.OS.OSTimeEvolutionGapPackage.wick_rotation : ∀ (v : YangMills.OS.OSHilbert D.B) (t : ℝ),
+      Filter.Tendsto (fun ε => (YangMills.OS.osHolomorphicSemigroup D (↑ε + ↑t * Complex.I)) v)
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds ((YangMills.OS.osUnitaryGroup D t) v))
+  YangMills.OS.OSTimeEvolutionGapPackage.realTime_holomorphic : ∀ (f g : A),
+      DifferentiableOn ℂ (YangMills.OS.osRealTimeTwoPointHol D f g) {z | z.im < 0}
+  YangMills.OS.OSTimeEvolutionGapPackage.realTime_boundary : ∀ (f g : A) (t : ℝ),
+      Filter.Tendsto (fun ε => YangMills.OS.osRealTimeTwoPointHol D f g (↑t - ↑ε * Complex.I))
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds (YangMills.OS.osRealTimeTwoPoint D f g t))
+  YangMills.OS.OSTimeEvolutionGapPackage.realTime_euclidean : ∀ (f g : A) (τ : ℝ),
+      0 < τ → YangMills.OS.osRealTimeTwoPointHol D f g (-↑τ * Complex.I) = D.B.form f ((D.shift τ.toNNReal) g)
+  YangMills.OS.OSTimeEvolutionGapPackage.realTime_positive : ∀ (n : ℕ) (c : Fin n → ℂ) (f : Fin n → A) (t : Fin n → ℝ),
+      0 ≤ (∑ j, ∑ k, (starRingEnd ℂ) (c j) * c k * YangMills.OS.osRealTimeTwoPoint D (f j) (f k) (t k - t j)).re
+  YangMills.OS.OSTimeEvolutionGapPackage.realTime_vacuum : ∀ (t : ℝ),
+      YangMills.OS.osRealTimeTwoPoint D D.vac D.vac t = 1
+  YangMills.OS.OSTimeEvolutionGapPackage.chain_holomorphic : ∀ (n : ℕ)
+      (Φ : Fin (n + 1) → YangMills.OS.OSHilbert D.B →L[ℂ] YangMills.OS.OSHilbert D.B),
+      DifferentiableOn ℂ (YangMills.OS.vacuumChainFunctionalHol D Φ) {ζ | ∀ (k : Fin n), 0 < (ζ k).re}
+  YangMills.OS.OSTimeEvolutionGapPackage.chain_boundary : ∀ (n : ℕ)
+      (Φ : Fin (n + 1) → YangMills.OS.OSHilbert D.B →L[ℂ] YangMills.OS.OSHilbert D.B) (t : Fin n → ℝ),
+      Filter.Tendsto (fun ε => YangMills.OS.vacuumChainFunctionalHol D Φ fun k => ↑ε + ↑(t k) * Complex.I)
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds (YangMills.OS.vacuumChainFunctional D Φ t))
+constructor:
+  YangMills.OS.OSTimeEvolutionGapPackage.mk.{u} {A : Type u} [AddCommGroup A] [Module ℂ A] {D : YangMills.OS.OSData A}
+    {m : ℝ} (mass_pos : 0 < m)
+    (transfer_gap :
+      ∀ (t : NNReal),
+        ‖YangMills.OS.projectedTransferC (YangMills.OS.osTransfer D t) (YangMills.OS.osVacuum D)‖ ≤ Real.exp (-m * ↑t))
+    (vacuum_unique :
+      ∀ (v : YangMills.OS.OSHilbert D.B),
+        (∀ (t : NNReal), (YangMills.OS.osTransfer D t) v = v) ↔ v ∈ ℂ ∙ YangMills.OS.osVacuum D)
+    (transfer_spectrum :
+      ∀ (t : NNReal), 0 < ↑t → spectrum ℝ (YangMills.OS.osTransfer D t) ⊆ {1} ∪ Set.Icc 0 (Real.exp (-m * ↑t)))
+    (ham_vacuum : (YangMills.OS.osHam D) ⟨YangMills.OS.osVacuum D, ⋯⟩ = 0)
+    (ham_symm :
+      ∀ (u v : ↥(YangMills.OS.osHamDomain D)),
+        inner ℂ (↑u) ((YangMills.OS.osHam D) v) = inner ℂ ((YangMills.OS.osHam D) u) ↑v)
+    (ham_nonneg : ∀ (v : ↥(YangMills.OS.osHamDomain D)), 0 ≤ (inner ℂ (↑v) ((YangMills.OS.osHam D) v)).re)
+    (ham_gap :
+      ∀ (v : ↥(YangMills.OS.osHamDomain D)),
+        inner ℂ (YangMills.OS.osVacuum D) ↑v = 0 → m * ‖↑v‖ ^ 2 ≤ (inner ℂ (↑v) ((YangMills.OS.osHam D) v)).re)
+    (ham_no_eigenvalue :
+      ∀ lam < m, lam ≠ 0 → ∀ (v : ↥(YangMills.OS.osHamDomain D)), (YangMills.OS.osHam D) v = ↑lam • ↑v → ↑v = 0)
+    (ham_resolvent :
+      ∀ (z : ℂ),
+        -m < z.re →
+          ∃ R,
+            ‖R‖ ≤ 1 / (z.re + m) ∧
+              (∀ (v : YangMills.OS.OSHilbert D.B),
+                  inner ℂ (YangMills.OS.osVacuum D) v = 0 →
+                    ∃ (h : R v ∈ YangMills.OS.osHamDomain D), (YangMills.OS.osHam D) ⟨R v, h⟩ + z • R v = v) ∧
+                ∀ (v : ↥(YangMills.OS.osHamDomain D)),
+                  inner ℂ (YangMills.OS.osVacuum D) ↑v = 0 → R ((YangMills.OS.osHam D) v + z • ↑v) = ↑v)
+    (hol_real : ∀ (t : ℝ), 0 < t → YangMills.OS.osHolomorphicSemigroup D ↑t = YangMills.OS.osTransfer D t.toNNReal)
+    (hol_add :
+      ∀ (z₁ z₂ : ℂ),
+        0 < z₁.re →
+          0 < z₂.re →
+            YangMills.OS.osHolomorphicSemigroup D (z₁ + z₂) =
+              YangMills.OS.osHolomorphicSemigroup D z₁ * YangMills.OS.osHolomorphicSemigroup D z₂)
+    (hol_differentiable : DifferentiableOn ℂ (YangMills.OS.osHolomorphicSemigroup D) {z | 0 < z.re})
+    (hol_gap :
+      ∀ (z : ℂ),
+        0 < z.re →
+          ‖YangMills.OS.osHolomorphicSemigroup D z - YangMills.OS.vacuumProjectionC (YangMills.OS.osVacuum D)‖ ≤
+            Real.exp (-m * z.re))
+    (unitary_add :
+      ∀ (s t : ℝ) (v : YangMills.OS.OSHilbert D.B),
+        (YangMills.OS.osUnitaryGroup D (s + t)) v =
+          (YangMills.OS.osUnitaryGroup D s) ((YangMills.OS.osUnitaryGroup D t) v))
+    (unitary_vac : ∀ (t : ℝ), (YangMills.OS.osUnitaryGroup D t) (YangMills.OS.osVacuum D) = YangMills.OS.osVacuum D)
+    (unitary_continuous : ∀ (v : YangMills.OS.OSHilbert D.B), Continuous fun t => (YangMills.OS.osUnitaryGroup D t) v)
+    (wick_rotation :
+      ∀ (v : YangMills.OS.OSHilbert D.B) (t : ℝ),
+        Filter.Tendsto (fun ε => (YangMills.OS.osHolomorphicSemigroup D (↑ε + ↑t * Complex.I)) v)
+          (nhdsWithin 0 (Set.Ioi 0)) (nhds ((YangMills.OS.osUnitaryGroup D t) v)))
+    (realTime_holomorphic : ∀ (f g : A), DifferentiableOn ℂ (YangMills.OS.osRealTimeTwoPointHol D f g) {z | z.im < 0})
+    (realTime_boundary :
+      ∀ (f g : A) (t : ℝ),
+        Filter.Tendsto (fun ε => YangMills.OS.osRealTimeTwoPointHol D f g (↑t - ↑ε * Complex.I))
+          (nhdsWithin 0 (Set.Ioi 0)) (nhds (YangMills.OS.osRealTimeTwoPoint D f g t)))
+    (realTime_euclidean :
+      ∀ (f g : A) (τ : ℝ),
+        0 < τ → YangMills.OS.osRealTimeTwoPointHol D f g (-↑τ * Complex.I) = D.B.form f ((D.shift τ.toNNReal) g))
+    (realTime_positive :
+      ∀ (n : ℕ) (c : Fin n → ℂ) (f : Fin n → A) (t : Fin n → ℝ),
+        0 ≤ (∑ j, ∑ k, (starRingEnd ℂ) (c j) * c k * YangMills.OS.osRealTimeTwoPoint D (f j) (f k) (t k - t j)).re)
+    (realTime_vacuum : ∀ (t : ℝ), YangMills.OS.osRealTimeTwoPoint D D.vac D.vac t = 1)
+    (chain_holomorphic :
+      ∀ (n : ℕ) (Φ : Fin (n + 1) → YangMills.OS.OSHilbert D.B →L[ℂ] YangMills.OS.OSHilbert D.B),
+        DifferentiableOn ℂ (YangMills.OS.vacuumChainFunctionalHol D Φ) {ζ | ∀ (k : Fin n), 0 < (ζ k).re})
+    (chain_boundary :
+      ∀ (n : ℕ) (Φ : Fin (n + 1) → YangMills.OS.OSHilbert D.B →L[ℂ] YangMills.OS.OSHilbert D.B) (t : Fin n → ℝ),
+        Filter.Tendsto (fun ε => YangMills.OS.vacuumChainFunctionalHol D Φ fun k => ↑ε + ↑(t k) * Complex.I)
+          (nhdsWithin 0 (Set.Ioi 0)) (nhds (YangMills.OS.vacuumChainFunctional D Φ t))) :
+    YangMills.OS.OSTimeEvolutionGapPackage D m
+def YangMills.OS.osHamDomain.{u} : {A : Type u} →
+  [inst : AddCommGroup A] →
+    [inst_1 : Module ℂ A] → (D : YangMills.OS.OSData A) → Submodule ℂ (YangMills.OS.OSHilbert D.B) :=
+fun {A} [AddCommGroup A] [Module ℂ A] D =>
+  { carrier := {v | ∃ w, HasDerivWithinAt (fun t => (YangMills.OS.osTransfer D t.toNNReal) v) (-w) (Set.Ici 0) 0},
+    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+def YangMills.OS.osHam.{u} : {A : Type u} →
+  [inst : AddCommGroup A] →
+    [inst_1 : Module ℂ A] →
+      (D : YangMills.OS.OSData A) → ↥(YangMills.OS.osHamDomain D) →ₗ[ℂ] YangMills.OS.OSHilbert D.B :=
+fun {A} [AddCommGroup A] [Module ℂ A] D => { toFun := YangMills.OS.osHamFun D, map_add' := ⋯, map_smul' := ⋯ }
+def YangMills.OS.osUnitaryGroup.{u} : {A : Type u} →
+  [inst : AddCommGroup A] →
+    [inst_1 : Module ℂ A] →
+      (D : YangMills.OS.OSData A) → ℝ → YangMills.OS.OSHilbert D.B ≃ₗᵢ[ℂ] YangMills.OS.OSHilbert D.B :=
+fun {A} [AddCommGroup A] [Module ℂ A] D t =>
+  let __LinearEquiv := LinearEquiv.ofLinear ↑(YangMills.OS.osUnitaryCLM D t) ↑(YangMills.OS.osUnitaryCLM D (-t)) ⋯ ⋯;
+  { toLinearEquiv := __LinearEquiv, norm_map' := ⋯ }
+@[reducible] def YangMills.OS.SpatialOSData.V.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] →
+    [inst_1 : Module ℂ A] →
+      {d : ℕ} →
+        (self : YangMills.OS.SpatialOSData A d) →
+          YangMills.OS.Lattice d → YangMills.OS.OSHilbert self.B ≃ₗᵢ[ℂ] YangMills.OS.OSHilbert self.B :=
+fun A [AddCommGroup A] [Module ℂ A] d self => self.2
+@[reducible] def YangMills.OS.TwoSided.Half : Type → Type → Type :=
+fun X A => X × (ℕ → A × X)
+@[reducible] def YangMills.OS.OSData.B.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] → [inst_1 : Module ℂ A] → YangMills.OS.OSData A → YangMills.OS.OSSesquilinearForm A :=
+fun A [AddCommGroup A] [Module ℂ A] self => self.1
+def YangMills.OS.OSPreHilbert.{u} : {A : Type u} →
+  [inst : AddCommGroup A] → [inst_1 : Module ℂ A] → YangMills.OS.OSSesquilinearForm A → Type u :=
+fun {A} [AddCommGroup A] [Module ℂ A] B => A ⧸ YangMills.OS.osNullSpace B
+def YangMills.OS.RealStep.Tests.{u_1} : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℝ H] → {q : ℝ} → YangMills.OS.RealStep H q → Type (max 0 u_1) :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {q} R => ℂ × YangMills.OS.ComplexPair R.Perp
+@[implicit_reducible] def YangMills.OS.RealStep.instAddCommGroupTests.{u_1} : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℝ H] → {q : ℝ} → (R : YangMills.OS.RealStep H q) → AddCommGroup R.Tests :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {q} R =>
+  inferInstanceAs (AddCommGroup (ℂ × YangMills.OS.ComplexPair R.Perp))
+@[implicit_reducible] def YangMills.OS.RealStep.instModuleComplexTests.{u_1} : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℝ H] → {q : ℝ} → (R : YangMills.OS.RealStep H q) → Module ℂ R.Tests :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {q} R =>
+  inferInstanceAs (Module ℂ (ℂ × YangMills.OS.ComplexPair R.Perp))
+def YangMills.OS.SpatialGraph.Thermo.Reconstruction.step : {k : ℕ} →
+  [inst : NeZero k] →
+    {β : ℝ} →
+      {hb : 0 < β} →
+        {φ : ℕ → ℕ} →
+          {μ : MeasureTheory.ProbabilityMeasure (YangMills.OS.SpatialGraph.Thermo.Config k)} →
+            {H : Type} →
+              [inst_1 : NormedAddCommGroup H] →
+                [inst_2 : InnerProductSpace ℝ H] →
+                  [inst_3 : CompleteSpace H] →
+                    (A : YangMills.OS.SpatialGraph.Thermo.Reconstruction μ H) →
+                      YangMills.OS.SpatialGraph.Thermo.Limit hb φ μ → YangMills.OS.RealStep (↥A.space) (1 / 2) :=
+fun {k} [NeZero k] {β} {hb} {φ} {μ} {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] A L =>
+  { T := A.transfer, Ω := A.vac, vac := ⋯, strict := ⋯, bound := ⋯,
+    rate_pos := YangMills.OS.SpatialGraph.Thermo.Reconstruction.step._proof_2,
+    rate_lt := YangMills.OS.SpatialGraph.Thermo.Reconstruction.step._proof_3 }
+@[reducible] def YangMills.OS.SpatialOSData.toOSData.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] → [inst_1 : Module ℂ A] → {d : ℕ} → YangMills.OS.SpatialOSData A d → YangMills.OS.OSData A :=
+fun A [AddCommGroup A] [Module ℂ A] d self => self.1
+@[implicit_reducible] def YangMills.OS.instAddCommGroupOSPreHilbert.{u} : {A : Type u} →
+  [inst : AddCommGroup A] →
+    [inst_1 : Module ℂ A] → (B : YangMills.OS.OSSesquilinearForm A) → AddCommGroup (YangMills.OS.OSPreHilbert B) :=
+fun {A} [AddCommGroup A] [Module ℂ A] B => inferInstanceAs (AddCommGroup (A ⧸ YangMills.OS.osNullSpace B))
+@[implicit_reducible] def YangMills.OS.instInnerProductSpaceComplexOSPreHilbert.{u} : {A : Type u} →
+  [inst : AddCommGroup A] →
+    [inst_1 : Module ℂ A] →
+      (B : YangMills.OS.OSSesquilinearForm A) → InnerProductSpace ℂ (YangMills.OS.OSPreHilbert B) :=
+fun {A} [AddCommGroup A] [Module ℂ A] B => InnerProductSpace.ofCore (YangMills.OS.osCore B).toCore
+@[implicit_reducible] def YangMills.OS.instModuleComplexOSPreHilbert.{u} : {A : Type u} →
+  [inst : AddCommGroup A] →
+    [inst_1 : Module ℂ A] → (B : YangMills.OS.OSSesquilinearForm A) → Module ℂ (YangMills.OS.OSPreHilbert B) :=
+fun {A} [AddCommGroup A] [Module ℂ A] B => inferInstanceAs (Module ℂ (A ⧸ YangMills.OS.osNullSpace B))
+@[implicit_reducible] def YangMills.OS.instNormedAddCommGroupOSPreHilbert.{u} : {A : Type u} →
+  [inst : AddCommGroup A] →
+    [inst_1 : Module ℂ A] →
+      (B : YangMills.OS.OSSesquilinearForm A) → NormedAddCommGroup (YangMills.OS.OSPreHilbert B) :=
+fun {A} [AddCommGroup A] [Module ℂ A] B => InnerProductSpace.Core.toNormedAddCommGroup
+theorem YangMills.instCompactSpaceSUN : ∀ (n : ℕ) [NeZero n], CompactSpace ↥(Matrix.specialUnitaryGroup (Fin n) ℂ) :=
+fun n [NeZero n] => YangMills.instCompactSpaceSUN_concrete n
+@[implicit_reducible] def YangMills.instMeasurableSpaceSUN : (n : ℕ) →
+  MeasurableSpace ↥(Matrix.specialUnitaryGroup (Fin n) ℂ) :=
+fun n => inferInstance

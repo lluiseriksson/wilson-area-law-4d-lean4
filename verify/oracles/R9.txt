@@ -1,0 +1,48 @@
+'YangMills.OS.SpatialGraph.Thermo.twice_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.action_permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.LocalLaw.permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.DLR.permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.timeMirror_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.link_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Limit.mirrors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Limit.hypercubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.DLR.hypercubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.LatticeFrame.field_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.LatticeFrame.transport_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.LatticeFrame.word_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.LatticeFrame.pairing_reflected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.DLR.mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.joint_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.joint_covariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.joint_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.frame_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.frame_link_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.OS.SpatialOSData.cluster_of_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialOSData.cluster_fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialOSData.joint_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.joint_clustering' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.JointClustering.spatial_eigen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.excitation_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.excitation_orth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.excitation_time' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.excitation_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YangMills.OS.SpatialGraph.Thermo.Reconstruction.euclideanOS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.OS.SpatialGraph.sun_3d_euclidean_os' depends on axioms: [propext, Classical.choice, Quot.sound]

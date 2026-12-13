@@ -1,0 +1,12 @@
+import YangMills.OS.WilsonAreaLaw
+#check YangMills.OS.SpatialGraph.sun_3d_area_law
+#check YangMills.OS.SpatialGraph.Thermo.Center.word_twist
+#check YangMills.OS.SpatialGraph.Thermo.Center.rectangle_charged
+#check YangMills.OS.SpatialGraph.Thermo.Center.Charged.detect
+#check YangMills.OS.SpatialGraph.Thermo.Center.Charged.face
+#check YangMills.OS.SpatialGraph.Thermo.Center.tilt_zero
+#check YangMills.OS.SpatialGraph.Thermo.Center.charge_moments
+#check YangMills.OS.SpatialGraph.Thermo.DLR.rectangle_power
+#check YangMills.OS.SpatialGraph.Thermo.stringTension_lower
+#check YangMills.OS.SpatialGraph.Thermo.DLR.unit_rectangle_positive
+#check YangMills.OS.SpatialGraph.su3_area_law
