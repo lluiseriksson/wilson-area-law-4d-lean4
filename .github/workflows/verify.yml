@@ -12,14 +12,18 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
       LC_ALL: C.UTF-8
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y poppler-utils
+          if ! command -v pdftotext >/dev/null; then
+            sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+            sudo apt-get update || true
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          pdftotext -v 2>&1 | head -1
           python -m pip install --upgrade pip
           python -m pip install "pytest>=8"
       - name: Zero-float exact verifier
