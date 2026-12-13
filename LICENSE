@@ -2,11 +2,6 @@ MIT License
 
 Copyright (c) 2026 Lluís Eriksson
 
-Scope: this licence covers the manuscript (paper/), the verification scripts
-and evidence (verify/), and the top-level packaging files of this repository.
-The archived Lean sources under lean/ are excluded and remain under the GNU
-Affero General Public License, version 3, as stated in each lean/R*/LICENSE.
-
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
